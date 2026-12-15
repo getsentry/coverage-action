@@ -19,10 +19,18 @@ const pullsGet = vi.fn();
 
 vi.mock("@actions/github", () => ({
   getOctokit: () => ({
-    paginate: (
-      fn: (params: unknown) => Promise<{ data: unknown[] }>,
-      params: unknown,
-    ) => fn(params).then((r) => r.data),
+    // Fetch pages until one comes back short, like Octokit's paginate.
+    paginate: async (
+      fn: (params: object) => Promise<{ data: unknown[] }>,
+      params: { per_page?: number },
+    ) => {
+      const items: unknown[] = [];
+      for (let page = 1; ; page++) {
+        const { data } = await fn({ ...params, page });
+        items.push(...data);
+        if (data.length < (params.per_page ?? 30)) return items;
+      }
+    },
     rest: {
       issues: { listComments, updateComment, createComment },
       repos: { createCommitStatus, getCommit, compareCommitsWithBasehead },
@@ -97,19 +105,19 @@ describe("GitHubClient.postOrUpdateComment", () => {
 
   it("finds the existing comment beyond the first page", async () => {
     const identifier = ReportFormatter.getCommentIdentifier();
-    const others = Array.from({ length: 30 }, (_, i) => ({
+    const firstPage = Array.from({ length: 100 }, (_, i) => ({
       id: i,
       body: "noise",
     }));
-    listComments.mockResolvedValue({
-      data: [...others, { id: 77, body: `${identifier}\nold content` }],
-    });
+    listComments
+      .mockResolvedValueOnce({ data: firstPage })
+      .mockResolvedValueOnce({
+        data: [{ id: 77, body: `${identifier}\nold content` }],
+      });
 
     await client.postOrUpdateComment("new content");
 
-    expect(listComments).toHaveBeenCalledWith(
-      expect.objectContaining({ per_page: 100 }),
-    );
+    expect(listComments).toHaveBeenCalledTimes(2);
     expect(updateComment).toHaveBeenCalledWith(
       expect.objectContaining({ comment_id: 77 }),
     );
