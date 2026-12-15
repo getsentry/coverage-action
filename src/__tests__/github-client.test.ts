@@ -16,6 +16,7 @@ const createCommitStatus = vi.fn();
 const getCommit = vi.fn();
 const compareCommitsWithBasehead = vi.fn();
 const pullsGet = vi.fn();
+const reposGet = vi.fn();
 
 vi.mock("@actions/github", () => ({
   getOctokit: () => ({
@@ -25,7 +26,12 @@ vi.mock("@actions/github", () => ({
     ) => fn(params).then((r) => r.data),
     rest: {
       issues: { listComments, updateComment, createComment },
-      repos: { createCommitStatus, getCommit, compareCommitsWithBasehead },
+      repos: {
+        get: reposGet,
+        createCommitStatus,
+        getCommit,
+        compareCommitsWithBasehead,
+      },
       pulls: { get: pullsGet },
     },
   }),
@@ -121,6 +127,35 @@ describe("GitHubClient.postOrUpdateComment", () => {
       baseCommit: "0123456789abcdef",
       headCommit: "abcdef0123456789",
     });
+  });
+});
+
+describe("GitHubClient.getDefaultBranch", () => {
+  const payload = github.context.payload as {
+    repository?: { default_branch: string };
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    delete payload.repository;
+  });
+
+  it("reads the default branch from the event payload", async () => {
+    payload.repository = { default_branch: "trunk" };
+
+    await expect(new GitHubClient("token").getDefaultBranch()).resolves.toBe(
+      "trunk",
+    );
+    expect(reposGet).not.toHaveBeenCalled();
+  });
+
+  it("asks the API when the payload has no repository", async () => {
+    reposGet.mockResolvedValue({ data: { default_branch: "develop" } });
+
+    await expect(new GitHubClient("token").getDefaultBranch()).resolves.toBe(
+      "develop",
+    );
+    expect(reposGet).toHaveBeenCalledOnce();
   });
 });
 

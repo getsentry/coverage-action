@@ -2,13 +2,14 @@ import { execSync } from "node:child_process";
 import * as core from "@actions/core";
 import * as github from "@actions/github";
 import { ReportFormatter } from "../formatters/report-formatter.js";
+import { createOctokit } from "./octokit.js";
 
 export class GitHubClient {
-  private octokit: ReturnType<typeof github.getOctokit>;
+  private octokit: ReturnType<typeof createOctokit>;
   private context: typeof github.context;
 
   constructor(token: string) {
-    this.octokit = github.getOctokit(token);
+    this.octokit = createOctokit(token);
     this.context = github.context;
   }
 
@@ -115,9 +116,15 @@ export class GitHubClient {
   }
 
   /**
-   * Get the repository's default branch name via the GitHub API
+   * Get the repository's default branch name from the event payload, or the GitHub API
    */
   async getDefaultBranch(): Promise<string> {
+    // Push and pull_request payloads already include it, which saves an API call.
+    const fromPayload = this.context.payload.repository?.default_branch;
+    if (fromPayload) {
+      return fromPayload;
+    }
+
     try {
       const { owner, repo } = this.context.repo;
       const { data } = await this.octokit.rest.repos.get({ owner, repo });
