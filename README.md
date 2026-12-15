@@ -324,7 +324,7 @@ When using the `name` input, it is appended to the artifact name to avoid confli
 
 On PRs or feature branches:
 1. Auto-detects the repository's default branch (or uses the explicit `base-branch` input)
-2. Downloads latest results from base branch
+2. Downloads results from the latest completed run of the same workflow on the base branch
 3. Compares current vs baseline
 4. Calculates deltas
 
