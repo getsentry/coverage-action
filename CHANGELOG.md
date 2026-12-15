@@ -1,3 +1,38 @@
+## 0.5.0
+
+This release optionally reports action failures to Sentry and updates dependency overrides plus lockfiles to address advisories, improving coverage baseline and comment lookup behavior.
+
+### New Features ✨
+
+- (telemetry) Report action errors to Sentry by @MathurAditya724 with @sentry-junior in [#138](https://github.com/getsentry/coverage-action/pull/138)
+
+### Bug Fixes 🐛
+
+#### Deps
+
+- Bump glob override to 14.0.9 for new security alerts by @sentry-junior in [#133](https://github.com/getsentry/coverage-action/pull/133)
+- Bump packages to resolve Dependabot security alerts by @MathurAditya724 with @sentry-junior in [#132](https://github.com/getsentry/coverage-action/pull/132)
+- Patch glob and HTTP client security advisories by @MathurAditya724 in [#122](https://github.com/getsentry/coverage-action/pull/122)
+
+#### Other
+
+- (artifacts) Look up base results in the current workflow's runs by @jamescrosswell with @claude in [#131](https://github.com/getsentry/coverage-action/pull/131)
+- (comment) Find existing comment beyond first 30 by @dotsem in [#128](https://github.com/getsentry/coverage-action/pull/128)
+
+### Internal Changes 🔧
+
+#### Release
+
+- Add AI summaries to release changelogs by @MathurAditya724 with @sentry-junior in [#139](https://github.com/getsentry/coverage-action/pull/139)
+- Update .craft.yml for craft 3.9.0 by @BYK with @sentry-junior in [#126](https://github.com/getsentry/coverage-action/pull/126)
+- Bump getsentry/craft to v3 by @BYK with @sentry-junior in [#125](https://github.com/getsentry/coverage-action/pull/125)
+
+#### Other
+
+- (artifacts) Download base results with the artifact client by @sentry-junior in [#137](https://github.com/getsentry/coverage-action/pull/137)
+- (comment) Cover the existing comment on a second page by @sentry-junior in [#135](https://github.com/getsentry/coverage-action/pull/135)
+- (github) Cut repeated API calls and retry failed ones by @MathurAditya724 with @sentry-junior in [#136](https://github.com/getsentry/coverage-action/pull/136)
+
 ## 0.4.4
 
 ### New Features ✨
