@@ -1,3 +1,4 @@
+import * as core from "@actions/core";
 import AdmZip from "adm-zip";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ArtifactManager } from "../utils/artifact-manager.js";
@@ -74,7 +75,9 @@ describe("ArtifactManager base lookup", () => {
     vi.stubEnv("GITHUB_REPOSITORY", "owner/repo");
     vi.stubEnv("GITHUB_RUN_ID", "1234");
     vi.stubEnv("GITHUB_JOB", "test");
-    getWorkflowRun.mockResolvedValue({ data: { workflow_id: 42 } });
+    getWorkflowRun.mockResolvedValue({
+      data: { workflow_id: 42, path: ".github/workflows/ci.yml" },
+    });
     givenBaseRuns([]);
     givenArtifacts({});
     manager = new ArtifactManager("token");
@@ -100,6 +103,9 @@ describe("ArtifactManager base lookup", () => {
         branch: "main",
         status: "completed",
       }),
+    );
+    expect(core.info).toHaveBeenCalledWith(
+      expect.stringContaining(".github/workflows/ci.yml"),
     );
   });
 

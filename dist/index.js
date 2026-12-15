@@ -145638,6 +145638,7 @@ class ArtifactManager {
             repo: this.repo,
             run_id: Number(process.env.GITHUB_RUN_ID),
         });
+        info(`   Searching completed runs of ${currentRun.data.path} on '${baseBranch}'`);
         // Find the latest completed runs of the current workflow on the base branch.
         // We use "completed" instead of "success" because the overall workflow
         // conclusion may be "failure" due to unrelated jobs failing, even when
