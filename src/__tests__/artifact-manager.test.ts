@@ -1,5 +1,6 @@
+import * as fs from "node:fs";
+import * as path from "node:path";
 import * as core from "@actions/core";
-import AdmZip from "adm-zip";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ArtifactManager } from "../utils/artifact-manager.js";
 
@@ -27,7 +28,6 @@ vi.mock("@actions/github", () => ({
         getWorkflowRun,
         listWorkflowRuns,
         listWorkflowRunArtifacts,
-        downloadArtifact,
       },
     },
   }),
@@ -41,6 +41,7 @@ vi.mock("@actions/core", () => ({
 vi.mock("@actions/artifact", () => ({
   DefaultArtifactClient: class {
     uploadArtifact = vi.fn();
+    downloadArtifact = downloadArtifact;
   },
 }));
 
@@ -57,10 +58,17 @@ function run(id: number, overrides: Record<string, unknown> = {}) {
   };
 }
 
-function zipOf(fileName: string, content: unknown) {
-  const zip = new AdmZip();
-  zip.addFile(fileName, Buffer.from(JSON.stringify(content)));
-  return zip.toBuffer();
+/** Download writes the artifact's files into the requested directory, like the real client. */
+function givenDownload(fileName: string, content: unknown) {
+  downloadArtifact.mockImplementation(
+    async (_id: number, options: { path: string }) => {
+      fs.writeFileSync(
+        path.join(options.path, fileName),
+        JSON.stringify(content),
+      );
+      return { downloadPath: options.path };
+    },
+  );
 }
 
 function givenBaseRuns(runs: ReturnType<typeof run>[]) {
@@ -141,16 +149,17 @@ describe("ArtifactManager base lookup", () => {
     const coverage = { lineRate: 87.5, files: [] };
     givenBaseRuns([run(5), run(6), run(7)]);
     givenArtifacts({ 6: coverageArtifactName, 7: coverageArtifactName });
-    downloadArtifact.mockResolvedValue({
-      data: zipOf("coverage-results.json", coverage),
-    });
+    givenDownload("coverage-results.json", coverage);
 
     const result = await manager.downloadBaseCoverageResults("main");
 
     expect(result).toEqual(coverage);
     expect(downloadArtifact).toHaveBeenCalledOnce();
     expect(downloadArtifact).toHaveBeenCalledWith(
-      expect.objectContaining({ artifact_id: 60 }),
+      60,
+      expect.objectContaining({
+        findBy: expect.objectContaining({ token: "token", workflowRunId: 6 }),
+      }),
     );
     expect(listWorkflowRunArtifacts).not.toHaveBeenCalledWith(
       expect.objectContaining({ run_id: 7 }),
@@ -172,15 +181,29 @@ describe("ArtifactManager base lookup", () => {
           artifacts: [{ id: 500, name: coverageArtifactName, expired: false }],
         },
       });
-    downloadArtifact.mockResolvedValue({
-      data: zipOf("coverage-results.json", coverage),
-    });
+    givenDownload("coverage-results.json", coverage);
 
     const result = await manager.downloadBaseCoverageResults("main");
 
     expect(result).toEqual(coverage);
     expect(downloadArtifact).toHaveBeenCalledWith(
-      expect.objectContaining({ artifact_id: 500 }),
+      500,
+      expect.objectContaining({
+        findBy: expect.objectContaining({ token: "token", workflowRunId: 5 }),
+      }),
+    );
+  });
+
+  it("returns null when the artifact has no results file", async () => {
+    givenBaseRuns([run(5)]);
+    givenArtifacts({ 5: coverageArtifactName });
+    givenDownload("something-else.json", {});
+
+    const result = await manager.downloadBaseCoverageResults("main");
+
+    expect(result).toBeNull();
+    expect(core.warning).toHaveBeenCalledWith(
+      expect.stringContaining("coverage-results.json"),
     );
   });
 
@@ -201,9 +224,7 @@ describe("ArtifactManager base lookup", () => {
       run(9),
     ]);
     givenArtifacts({ 8: testArtifactName, 9: testArtifactName });
-    downloadArtifact.mockResolvedValue({
-      data: zipOf("test-results.json", testResults),
-    });
+    givenDownload("test-results.json", testResults);
 
     const result = await manager.downloadBaseResults("main");
 
@@ -212,7 +233,10 @@ describe("ArtifactManager base lookup", () => {
       expect.objectContaining({ workflow_id: 42, branch: "main" }),
     );
     expect(downloadArtifact).toHaveBeenCalledWith(
-      expect.objectContaining({ artifact_id: 90 }),
+      90,
+      expect.objectContaining({
+        findBy: expect.objectContaining({ token: "token", workflowRunId: 9 }),
+      }),
     );
   });
 });
