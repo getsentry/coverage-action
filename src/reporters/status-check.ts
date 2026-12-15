@@ -1,5 +1,6 @@
 import * as core from "@actions/core";
 import { GitHubClient } from "../utils/github-client.js";
+import { captureError } from "../utils/telemetry.js";
 
 export class StatusReporter {
   private client: GitHubClient;
@@ -47,6 +48,7 @@ export class StatusReporter {
         `✅ Reported status '${reportedContext}': ${state} - ${description}`,
       );
     } catch (error) {
+      captureError(error, "commit-status");
       core.warning(
         `Failed to report status '${reportedContext}': ${
           error instanceof Error ? error.message : String(error)

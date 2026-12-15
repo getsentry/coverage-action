@@ -6,6 +6,7 @@ import * as core from "@actions/core";
 import type { AggregatedCoverageResults } from "../types/coverage.js";
 import type { AggregatedTestResults } from "../types/test-results.js";
 import { createOctokit } from "./octokit.js";
+import { captureError } from "./telemetry.js";
 
 /**
  * Workflow run conclusions we consider valid for downloading base artifacts.
@@ -151,6 +152,7 @@ export class ArtifactManager {
       fs.rmdirSync(tmpDir);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
+      captureError(error, "upload-artifact");
       core.warning(`Failed to upload test artifact: ${message}`);
       // Don't throw - artifact upload failure shouldn't fail the action
     }
@@ -209,6 +211,7 @@ export class ArtifactManager {
       fs.rmdirSync(tmpDir);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
+      captureError(error, "upload-artifact");
       core.warning(`Failed to upload coverage artifact: ${message}`);
       // Don't throw - artifact upload failure shouldn't fail the action
     }
@@ -403,6 +406,7 @@ export class ArtifactManager {
       return null;
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
+      captureError(error, "download-base");
       core.warning(`Failed to download base ${type} artifact: ${message}`);
       return null;
     }

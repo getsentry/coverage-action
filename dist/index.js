@@ -1,61 +1,69 @@
 import * as fs$1 from 'node:fs';
-import fs__default from 'node:fs';
+import fs__default, { readFileSync as readFileSync$1, existsSync as existsSync$1 } from 'node:fs';
 import * as path$3 from 'node:path';
-import path__default$1 from 'node:path';
+import path__default, { posix, sep as sep$3, resolve, dirname as dirname$2, join } from 'node:path';
 import * as os from 'os';
 import os__default, { EOL as EOL$1 } from 'os';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import fs__default$1, { promises as promises$1, constants as constants$7, existsSync, readFileSync } from 'fs';
 import * as path$2 from 'path';
-import path__default, { normalize, resolve } from 'path';
+import path__default$1, { normalize as normalize$1, resolve as resolve$1 } from 'path';
 import * as http from 'http';
 import http__default from 'http';
 import * as https from 'https';
 import https__default from 'https';
-import require$$0$a from 'net';
+import require$$0$7 from 'net';
 import require$$1$1 from 'tls';
 import require$$1, { EventEmitter } from 'events';
 import assert$1 from 'assert';
 import require$$0$3 from 'util';
 import require$$0$5 from 'node:assert';
-import require$$0$7 from 'node:net';
-import http$1 from 'node:http';
-import require$$0$6, { Transform, Readable as Readable$1 } from 'node:stream';
+import * as net from 'node:net';
+import net__default from 'node:net';
+import * as http$1 from 'node:http';
+import http__default$1, { Agent as Agent$1 } from 'node:http';
+import require$$0$6, { Readable, Transform } from 'node:stream';
 import require$$0$4 from 'node:buffer';
-import require$$0$8, { inspect as inspect$1 } from 'node:util';
+import util$c, { format, inspect as inspect$1 } from 'node:util';
 import require$$7 from 'node:querystring';
 import require$$1$2 from 'node:events';
-import require$$0$9 from 'node:diagnostics_channel';
-import require$$5 from 'node:tls';
-import zlib from 'node:zlib';
-import require$$5$1 from 'node:perf_hooks';
+import * as nodeDiagnosticsChannel from 'node:diagnostics_channel';
+import nodeDiagnosticsChannel__default from 'node:diagnostics_channel';
+import * as tls from 'node:tls';
+import tls__default from 'node:tls';
+import zlib, { createGzip } from 'node:zlib';
+import require$$5 from 'node:perf_hooks';
 import require$$8 from 'node:util/types';
-import require$$1$3 from 'node:worker_threads';
-import require$$5$2 from 'node:url';
-import require$$5$3 from 'node:async_hooks';
+import require$$1$3, { MessageChannel, isMainThread as isMainThread$1, parentPort } from 'node:worker_threads';
+import require$$5$1, { fileURLToPath, pathToFileURL } from 'node:url';
+import require$$5$2, { AsyncLocalStorage } from 'node:async_hooks';
 import require$$1$4 from 'node:console';
 import require$$1$5 from 'node:dns';
-import require$$5$4 from 'string_decoder';
+import require$$5$3 from 'string_decoder';
 import 'child_process';
 import require$$4 from 'timers';
 import * as require$$0$2 from 'stream';
-import require$$0__default, { Readable } from 'stream';
+import require$$0__default, { Readable as Readable$1 } from 'stream';
 import { createHash, createHmac } from 'node:crypto';
 import * as fs$2 from 'node:fs/promises';
 import fs__default$2 from 'node:fs/promises';
 import { execSync } from 'node:child_process';
+import * as https$1 from 'node:https';
+import https__default$1 from 'node:https';
 import * as os$1 from 'node:os';
 import os__default$1, { EOL as EOL$2 } from 'node:os';
-import require$$0$c, { Buffer as Buffer$1 } from 'buffer';
+import * as __sentryRequire_module from 'node:module';
+import __sentryRequire_module__default from 'node:module';
+import { threadId, isMainThread } from 'worker_threads';
+import require$$0$9, { Buffer as Buffer$1 } from 'buffer';
 import process$2 from 'node:process';
-import https$1 from 'node:https';
 import require$$1$6 from 'tty';
-import require$$5$5 from 'url';
+import require$$5$4 from 'url';
 import fs$3, { realpath } from 'fs/promises';
-import require$$0$b from 'constants';
+import require$$0$8 from 'constants';
 import require$$3 from 'node:string_decoder';
-import require$$0$d from 'zlib';
+import require$$0$a from 'zlib';
 
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -1421,11 +1429,11 @@ function requireUtil$b () {
 
 	const assert = require$$0$5;
 	const { kDestroyed, kBodyUsed, kListeners, kBody } = requireSymbols$4();
-	const { IncomingMessage } = http$1;
+	const { IncomingMessage } = http__default$1;
 	const stream = require$$0$6;
-	const net = require$$0$7;
+	const net = net__default;
 	const { Blob } = require$$0$4;
-	const nodeUtil = require$$0$8;
+	const nodeUtil = util$c;
 	const { stringify } = require$$7;
 	const { EventEmitter: EE } = require$$1$2;
 	const { InvalidArgumentError } = requireErrors$2();
@@ -2145,8 +2153,8 @@ var hasRequiredDiagnostics;
 function requireDiagnostics () {
 	if (hasRequiredDiagnostics) return diagnostics;
 	hasRequiredDiagnostics = 1;
-	const diagnosticsChannel = require$$0$9;
-	const util = require$$0$8;
+	const diagnosticsChannel = nodeDiagnosticsChannel__default;
+	const util = util$c;
 
 	const undiciDebugLog = util.debuglog('undici');
 	const fetchDebuglog = util.debuglog('fetch');
@@ -3566,7 +3574,7 @@ function requireConnect () {
 	if (hasRequiredConnect) return connect;
 	hasRequiredConnect = 1;
 
-	const net = require$$0$7;
+	const net = net__default;
 	const assert = require$$0$5;
 	const util = requireUtil$b();
 	const { InvalidArgumentError, ConnectTimeoutError } = requireErrors$2();
@@ -3655,7 +3663,7 @@ function requireConnect () {
 	    let socket;
 	    if (protocol === 'https:') {
 	      if (!tls) {
-	        tls = require$$5;
+	        tls = tls__default;
 	      }
 	      servername = servername || options.servername || util.getServerName(host) || null;
 
@@ -5079,7 +5087,7 @@ function requireWebidl () {
 	if (hasRequiredWebidl) return webidl_1;
 	hasRequiredWebidl = 1;
 
-	const { types, inspect } = require$$0$8;
+	const { types, inspect } = util$c;
 	const { markAsUncloneable } = require$$1$3;
 	const { toUSVString } = requireUtil$b();
 
@@ -5787,7 +5795,7 @@ function requireUtil$a () {
 	const { redirectStatusSet, referrerPolicySet: referrerPolicyTokens, badPortsSet } = requireConstants$4();
 	const { getGlobalOrigin } = requireGlobal$1();
 	const { collectASequenceOfCodePoints, collectAnHTTPQuotedString, removeChars, parseMIMEType } = requireDataUrl();
-	const { performance } = require$$5$1;
+	const { performance } = require$$5;
 	const { isBlobLike, ReadableStreamFrom, isValidHTTPToken, normalizedMethodRecordsBase } = requireUtil$b();
 	const assert = require$$0$5;
 	const { isUint8Array } = require$$8;
@@ -7578,7 +7586,7 @@ function requireFormdata () {
 	const { FileLike, isFileLike } = requireFile$1();
 	const { webidl } = requireWebidl();
 	const { File: NativeFile } = require$$0$4;
-	const nodeUtil = require$$0$8;
+	const nodeUtil = util$c;
 
 	/** @type {globalThis['File']} */
 	const File = globalThis.File ?? NativeFile;
@@ -11453,8 +11461,8 @@ function requireClient () {
 	hasRequiredClient = 1;
 
 	const assert = require$$0$5;
-	const net = require$$0$7;
-	const http = http$1;
+	const net = net__default;
+	const http = http__default$1;
 	const util = requireUtil$b();
 	const { channels } = requireDiagnostics();
 	const Request = requireRequest$1();
@@ -12924,7 +12932,7 @@ function requireProxyAgent () {
 	hasRequiredProxyAgent = 1;
 
 	const { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = requireSymbols$4();
-	const { URL } = require$$5$2;
+	const { URL } = require$$5$1;
 	const Agent = requireAgent();
 	const Pool = requirePool();
 	const DispatcherBase = requireDispatcherBase();
@@ -14383,7 +14391,7 @@ function requireApiRequest () {
 	const { InvalidArgumentError, RequestAbortedError } = requireErrors$2();
 	const util = requireUtil$b();
 	const { getResolveErrorBodyCallback } = requireUtil$9();
-	const { AsyncResource } = require$$5$3;
+	const { AsyncResource } = require$$5$2;
 
 	class RequestHandler extends AsyncResource {
 	  constructor (opts, callback) {
@@ -14671,7 +14679,7 @@ function requireApiStream () {
 	const { InvalidArgumentError, InvalidReturnValueError } = requireErrors$2();
 	const util = requireUtil$b();
 	const { getResolveErrorBodyCallback } = requireUtil$9();
-	const { AsyncResource } = require$$5$3;
+	const { AsyncResource } = require$$5$2;
 	const { addSignal, removeSignal } = requireAbortSignal();
 
 	class StreamHandler extends AsyncResource {
@@ -14912,7 +14920,7 @@ function requireApiPipeline () {
 	  RequestAbortedError
 	} = requireErrors$2();
 	const util = requireUtil$b();
-	const { AsyncResource } = require$$5$3;
+	const { AsyncResource } = require$$5$2;
 	const { addSignal, removeSignal } = requireAbortSignal();
 	const assert = require$$0$5;
 
@@ -15161,7 +15169,7 @@ function requireApiUpgrade () {
 	hasRequiredApiUpgrade = 1;
 
 	const { InvalidArgumentError, SocketError } = requireErrors$2();
-	const { AsyncResource } = require$$5$3;
+	const { AsyncResource } = require$$5$2;
 	const util = requireUtil$b();
 	const { addSignal, removeSignal } = requireAbortSignal();
 	const assert = require$$0$5;
@@ -15277,7 +15285,7 @@ function requireApiConnect () {
 	hasRequiredApiConnect = 1;
 
 	const assert = require$$0$5;
-	const { AsyncResource } = require$$5$3;
+	const { AsyncResource } = require$$5$2;
 	const { InvalidArgumentError, SocketError } = requireErrors$2();
 	const util = requireUtil$b();
 	const { addSignal, removeSignal } = requireAbortSignal();
@@ -15482,12 +15490,12 @@ function requireMockUtils () {
 	  kGetNetConnect
 	} = requireMockSymbols();
 	const { buildURL } = requireUtil$b();
-	const { STATUS_CODES } = http$1;
+	const { STATUS_CODES } = http__default$1;
 	const {
 	  types: {
 	    isPromise
 	  }
-	} = require$$0$8;
+	} = util$c;
 
 	function matchValue (match, value) {
 	  if (typeof match === 'string') {
@@ -16064,7 +16072,7 @@ function requireMockClient () {
 	if (hasRequiredMockClient) return mockClient;
 	hasRequiredMockClient = 1;
 
-	const { promisify } = require$$0$8;
+	const { promisify } = util$c;
 	const Client = requireClient();
 	const { buildMockDispatch } = requireMockUtils();
 	const {
@@ -16131,7 +16139,7 @@ function requireMockPool () {
 	if (hasRequiredMockPool) return mockPool;
 	hasRequiredMockPool = 1;
 
-	const { promisify } = require$$0$8;
+	const { promisify } = util$c;
 	const Pool = requirePool();
 	const { buildMockDispatch } = requireMockUtils();
 	const {
@@ -16749,7 +16757,7 @@ var hasRequiredDns;
 function requireDns () {
 	if (hasRequiredDns) return dns;
 	hasRequiredDns = 1;
-	const { isIP } = require$$0$7;
+	const { isIP } = net__default;
 	const { lookup } = require$$1$5;
 	const DecoratorHandler = requireDecoratorHandler();
 	const { InvalidArgumentError, InformationalError } = requireErrors$2();
@@ -17142,7 +17150,7 @@ function requireHeaders$1 () {
 	} = requireUtil$a();
 	const { webidl } = requireWebidl();
 	const assert = require$$0$5;
-	const util = require$$0$8;
+	const util = util$c;
 
 	const kHeadersMap = Symbol('headers map');
 	const kHeadersSortedMap = Symbol('headers map sorted');
@@ -17829,7 +17837,7 @@ function requireResponse () {
 	const { Headers, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = requireHeaders$1();
 	const { extractBody, cloneBody, mixinBody, hasFinalizationRegistry, streamRegistry, bodyUnusable } = requireBody();
 	const util = requireUtil$b();
-	const nodeUtil = require$$0$8;
+	const nodeUtil = util$c;
 	const { kEnumerableProperty } = util;
 	const {
 	  isValidReasonPhrase,
@@ -17851,7 +17859,7 @@ function requireResponse () {
 	const { URLSerializer } = requireDataUrl();
 	const { kConstruct } = requireSymbols$4();
 	const assert = require$$0$5;
-	const { types } = require$$0$8;
+	const { types } = util$c;
 
 	const textEncoder = new TextEncoder('utf-8');
 
@@ -18504,7 +18512,7 @@ function requireRequest () {
 	const { Headers, fill: fillHeaders, HeadersList, setHeadersGuard, getHeadersGuard, setHeadersList, getHeadersList } = requireHeaders$1();
 	const { FinalizationRegistry } = requireDispatcherWeakref()();
 	const util = requireUtil$b();
-	const nodeUtil = require$$0$8;
+	const nodeUtil = util$c;
 	const {
 	  isValidHTTPToken,
 	  sameOrigin,
@@ -19604,7 +19612,7 @@ function requireFetch () {
 	const { dataURLProcessor, serializeAMimeType, minimizeSupportedMimeType } = requireDataUrl();
 	const { getGlobalDispatcher } = requireGlobal();
 	const { webidl } = requireWebidl();
-	const { STATUS_CODES } = http$1;
+	const { STATUS_CODES } = http__default$1;
 	const GET_OR_HEAD = ['GET', 'HEAD'];
 
 	const defaultUserAgent = typeof __UNDICI_IS_NODE__ !== 'undefined' || typeof esbuildDetection !== 'undefined'
@@ -22157,8 +22165,8 @@ function requireUtil$8 () {
 	const { ProgressEvent } = requireProgressevent();
 	const { getEncoding } = requireEncoding();
 	const { serializeAMimeType, parseMIMEType } = requireDataUrl();
-	const { types } = require$$0$8;
-	const { StringDecoder } = require$$5$4;
+	const { types } = util$c;
+	const { StringDecoder } = require$$5$3;
 	const { btoa } = require$$0$4;
 
 	/** @type {PropertyDescriptor} */
@@ -26924,7 +26932,7 @@ function requireWebsocket () {
 	const { ByteParser } = requireReceiver();
 	const { kEnumerableProperty, isBlobLike } = requireUtil$b();
 	const { getGlobalDispatcher } = requireGlobal();
-	const { types } = require$$0$8;
+	const { types } = util$c;
 	const { ErrorEvent, CloseEvent } = requireEvents();
 	const { SendQueue } = requireSender();
 
@@ -29958,13 +29966,13 @@ function setOutput(name, value) {
  */
 function setFailed(message) {
     process.exitCode = ExitCode.Failure;
-    error$1(message);
+    error$2(message);
 }
 /**
  * Writes debug message to user log
  * @param message debug message
  */
-function debug(message) {
+function debug$2(message) {
     issueCommand('debug', {}, message);
 }
 /**
@@ -29972,7 +29980,7 @@ function debug(message) {
  * @param message error issue message. Errors will be converted to string via toString()
  * @param properties optional properties to add to the annotation.
  */
-function error$1(message, properties = {}) {
+function error$2(message, properties = {}) {
     issueCommand('error', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
@@ -30005,23 +30013,23 @@ function getOptions(copy) {
     if (copy) {
         if (typeof copy.followSymbolicLinks === 'boolean') {
             result.followSymbolicLinks = copy.followSymbolicLinks;
-            debug(`followSymbolicLinks '${result.followSymbolicLinks}'`);
+            debug$2(`followSymbolicLinks '${result.followSymbolicLinks}'`);
         }
         if (typeof copy.implicitDescendants === 'boolean') {
             result.implicitDescendants = copy.implicitDescendants;
-            debug(`implicitDescendants '${result.implicitDescendants}'`);
+            debug$2(`implicitDescendants '${result.implicitDescendants}'`);
         }
         if (typeof copy.matchDirectories === 'boolean') {
             result.matchDirectories = copy.matchDirectories;
-            debug(`matchDirectories '${result.matchDirectories}'`);
+            debug$2(`matchDirectories '${result.matchDirectories}'`);
         }
         if (typeof copy.omitBrokenSymbolicLinks === 'boolean') {
             result.omitBrokenSymbolicLinks = copy.omitBrokenSymbolicLinks;
-            debug(`omitBrokenSymbolicLinks '${result.omitBrokenSymbolicLinks}'`);
+            debug$2(`omitBrokenSymbolicLinks '${result.omitBrokenSymbolicLinks}'`);
         }
         if (typeof copy.excludeHiddenFiles === 'boolean') {
             result.excludeHiddenFiles = copy.excludeHiddenFiles;
-            debug(`excludeHiddenFiles '${result.excludeHiddenFiles}'`);
+            debug$2(`excludeHiddenFiles '${result.excludeHiddenFiles}'`);
         }
     }
     return result;
@@ -30045,7 +30053,7 @@ const IS_WINDOWS$4 = process.platform === 'win32';
  * - `\\hello         => \\hello`
  * - `\\hello\world   => \\hello\world`
  */
-function dirname(p) {
+function dirname$1(p) {
     // Normalize slashes and trim unnecessary trailing slash
     p = safeTrimTrailingSeparator(p);
     // Windows UNC root, e.g. \\hello or \\hello\world
@@ -30233,14 +30241,14 @@ function getSearchPaths(patterns) {
         // Check for an ancestor search path
         let foundAncestor = false;
         let tempKey = key;
-        let parent = dirname(tempKey);
+        let parent = dirname$1(tempKey);
         while (parent !== tempKey) {
             if (searchPathMap[parent]) {
                 foundAncestor = true;
                 break;
             }
             tempKey = parent;
-            parent = dirname(tempKey);
+            parent = dirname$1(tempKey);
         }
         // Include the search pattern in the result
         if (!foundAncestor) {
@@ -32838,14 +32846,14 @@ class Path {
             else {
                 // Add all segments, while not at the root
                 let remaining = itemPath;
-                let dir = dirname(remaining);
+                let dir = dirname$1(remaining);
                 while (dir !== remaining) {
                     // Add the segment
                     const basename = path$2.basename(remaining);
                     this.segments.unshift(basename);
                     // Truncate the last segment
                     remaining = dir;
-                    dir = dirname(remaining);
+                    dir = dirname$1(remaining);
                 }
                 // Remainder is the root
                 this.segments.unshift(remaining);
@@ -32865,7 +32873,7 @@ class Path {
                 // Root segment
                 if (i === 0 && hasRoot(segment)) {
                     segment = safeTrimTrailingSeparator(segment);
-                    assert$1(segment === dirname(segment), `Parameter 'itemPath' root segment contains information for multiple segments`);
+                    assert$1(segment === dirname$1(segment), `Parameter 'itemPath' root segment contains information for multiple segments`);
                     this.segments.push(segment);
                 }
                 // All other segments
@@ -32990,7 +32998,7 @@ class Pattern {
         // Normalize slashes and trim unnecessary trailing slash
         itemPath = safeTrimTrailingSeparator(itemPath);
         // matchOne does not handle root path correctly
-        if (dirname(itemPath) === itemPath) {
+        if (dirname$1(itemPath) === itemPath) {
             return this.rootRegExp.test(itemPath);
         }
         return this.minimatch.matchOne(itemPath.split(IS_WINDOWS$1 ? /\\+/ : /\/+/), this.minimatch.set[0], true);
@@ -33205,7 +33213,7 @@ class DefaultGlobber {
             // Push the search paths
             const stack = [];
             for (const searchPath of getSearchPaths(patterns)) {
-                debug(`Search path '${searchPath}'`);
+                debug$2(`Search path '${searchPath}'`);
                 // Exists?
                 try {
                     // Intentionally using lstat. Detection for broken symlink
@@ -33304,7 +33312,7 @@ class DefaultGlobber {
                 catch (err) {
                     if (err.code === 'ENOENT') {
                         if (options.omitBrokenSymbolicLinks) {
-                            debug(`Broken symlink '${item.path}'`);
+                            debug$2(`Broken symlink '${item.path}'`);
                             return undefined;
                         }
                         throw new Error(`No information found for the path '${item.path}'. This may indicate a broken symbolic link.`);
@@ -33326,7 +33334,7 @@ class DefaultGlobber {
                 }
                 // Test for a cycle
                 if (traversalChain.some((x) => x === realPath)) {
-                    debug(`Symlink cycle detected for path '${item.path}' and realpath '${realPath}'`);
+                    debug$2(`Symlink cycle detected for path '${item.path}' and realpath '${realPath}'`);
                     return undefined;
                 }
                 // Update the traversal chain
@@ -33506,7 +33514,7 @@ const PatchAnalyzer = {
                                 // Skip comment/blank lines — zero-hit DA entries for these are
                                 // source-map artifacts from tools like bun, not real coverage gaps.
                                 if (isCommentOrBlankLine(change.content)) {
-                                    debug(`  Skipping ${diffFile.to}:${lineNumber} — DA count is 0 but line is comment/blank: ${change.content.trim()}`);
+                                    debug$2(`  Skipping ${diffFile.to}:${lineNumber} — DA count is 0 but line is comment/blank: ${change.content.trim()}`);
                                     continue;
                                 }
                                 missedLines.push(lineNumber);
@@ -34390,20 +34398,20 @@ function requireTimestamp() {
   });
   return timestamp;
 }
-var merge$1;
+var merge$2;
 var hasRequiredMerge;
 function requireMerge() {
-  if (hasRequiredMerge) return merge$1;
+  if (hasRequiredMerge) return merge$2;
   hasRequiredMerge = 1;
   const Type2 = requireType();
   function resolveYamlMerge(data) {
     return data === "<<" || data === null;
   }
-  merge$1 = new Type2("tag:yaml.org,2002:merge", {
+  merge$2 = new Type2("tag:yaml.org,2002:merge", {
     kind: "scalar",
     resolve: resolveYamlMerge
   });
-  return merge$1;
+  return merge$2;
 }
 var binary$1;
 var hasRequiredBinary$1;
@@ -36733,7 +36741,7 @@ class ConfigLoader {
             }
         }
         else {
-            debug("No configuration file found");
+            debug$2("No configuration file found");
         }
         return this.normalizeFullConfig(config);
     }
@@ -49257,7 +49265,7 @@ function requireSax () {
 		      Buffer.isBuffer(data)
 		    ) {
 		      if (!this._decoder) {
-		        var SD = require$$5$4.StringDecoder;
+		        var SD = require$$5$3.StringDecoder;
 		        this._decoder = new SD('utf8');
 		      }
 		      data = this._decoder.write(data);
@@ -53973,11 +53981,11 @@ var Hook = { Collection };
 // pkg/dist-src/defaults.js
 
 // pkg/dist-src/version.js
-var VERSION$7 = "0.0.0-development";
+var VERSION$8 = "0.0.0-development";
 
 // pkg/dist-src/defaults.js
-var userAgent = `octokit-endpoint.js/${VERSION$7} ${getUserAgent()}`;
-var DEFAULTS = {
+var userAgent = `octokit-endpoint.js/${VERSION$8} ${getUserAgent()}`;
+var DEFAULTS$1 = {
   method: "GET",
   baseUrl: "https://api.github.com",
   headers: {
@@ -54001,7 +54009,7 @@ function lowercaseKeys(object) {
 }
 
 // pkg/dist-src/util/is-plain-object.js
-function isPlainObject$1(value) {
+function isPlainObject$2(value) {
   if (typeof value !== "object" || value === null) return false;
   if (Object.prototype.toString.call(value) !== "[object Object]") return false;
   const proto = Object.getPrototypeOf(value);
@@ -54014,7 +54022,7 @@ function isPlainObject$1(value) {
 function mergeDeep(defaults, options) {
   const result = Object.assign({}, defaults);
   Object.keys(options).forEach((key) => {
-    if (isPlainObject$1(options[key])) {
+    if (isPlainObject$2(options[key])) {
       if (!(key in defaults)) Object.assign(result, { [key]: options[key] });
       else result[key] = mergeDeep(defaults[key], options[key]);
     } else {
@@ -54035,7 +54043,7 @@ function removeUndefinedProperties(obj) {
 }
 
 // pkg/dist-src/merge.js
-function merge(defaults, route, options) {
+function merge$1(defaults, route, options) {
   if (typeof route === "string") {
     let [method, url] = route.split(" ");
     options = Object.assign(url ? { method, url } : { url: method }, options);
@@ -54086,7 +54094,7 @@ function extractUrlVariableNames(url) {
 }
 
 // pkg/dist-src/util/omit.js
-function omit(object, keysToOmit) {
+function omit$1(object, keysToOmit) {
   const result = { __proto__: null };
   for (const key of Object.keys(object)) {
     if (keysToOmit.indexOf(key) === -1) {
@@ -54234,7 +54242,7 @@ function parse$2(options) {
   let url = (options.url || "/").replace(/:([a-z]\w+)/g, "{$1}");
   let headers = Object.assign({}, options.headers);
   let body;
-  let parameters = omit(options, [
+  let parameters = omit$1(options, [
     "method",
     "baseUrl",
     "url",
@@ -54248,7 +54256,7 @@ function parse$2(options) {
     url = options.baseUrl + url;
   }
   const omittedParameters = Object.keys(options).filter((option) => urlVariableNames.includes(option)).concat("baseUrl");
-  const remainingParameters = omit(parameters, omittedParameters);
+  const remainingParameters = omit$1(parameters, omittedParameters);
   const isBinaryRequest = /application\/octet-stream/i.test(headers.accept);
   if (!isBinaryRequest) {
     if (options.mediaType.format) {
@@ -54295,23 +54303,23 @@ function parse$2(options) {
 
 // pkg/dist-src/endpoint-with-defaults.js
 function endpointWithDefaults(defaults, route, options) {
-  return parse$2(merge(defaults, route, options));
+  return parse$2(merge$1(defaults, route, options));
 }
 
 // pkg/dist-src/with-defaults.js
 function withDefaults$2(oldDefaults, newDefaults) {
-  const DEFAULTS2 = merge(oldDefaults, newDefaults);
+  const DEFAULTS2 = merge$1(oldDefaults, newDefaults);
   const endpoint2 = endpointWithDefaults.bind(null, DEFAULTS2);
   return Object.assign(endpoint2, {
     DEFAULTS: DEFAULTS2,
     defaults: withDefaults$2.bind(null, DEFAULTS2),
-    merge: merge.bind(null, DEFAULTS2),
+    merge: merge$1.bind(null, DEFAULTS2),
     parse: parse$2
   });
 }
 
 // pkg/dist-src/index.js
-var endpoint = withDefaults$2(null, DEFAULTS);
+var endpoint = withDefaults$2(null, DEFAULTS$1);
 
 /*!
  * content-type
@@ -55045,17 +55053,17 @@ class RequestError extends Error {
 // pkg/dist-src/index.js
 
 // pkg/dist-src/version.js
-var VERSION$6 = "10.0.16";
+var VERSION$7 = "10.0.16";
 
 // pkg/dist-src/defaults.js
 var defaults_default = {
   headers: {
-    "user-agent": `octokit-request.js/${VERSION$6} ${getUserAgent()}`
+    "user-agent": `octokit-request.js/${VERSION$7} ${getUserAgent()}`
   }
 };
 
 // pkg/dist-src/is-plain-object.js
-function isPlainObject(value) {
+function isPlainObject$1(value) {
   if (typeof value !== "object" || value === null) return false;
   if (Object.prototype.toString.call(value) !== "[object Object]") return false;
   const proto = Object.getPrototypeOf(value);
@@ -55073,7 +55081,7 @@ async function fetchWrapper(requestOptions) {
   }
   const log = requestOptions.request?.log || console;
   const parseSuccessResponseBody = requestOptions.request?.parseSuccessResponseBody !== false;
-  const body = isPlainObject(requestOptions.body) || Array.isArray(requestOptions.body) ? JSONStringify(requestOptions.body) : requestOptions.body;
+  const body = isPlainObject$1(requestOptions.body) || Array.isArray(requestOptions.body) ? JSONStringify(requestOptions.body) : requestOptions.body;
   const requestHeaders = Object.fromEntries(
     Object.entries(requestOptions.headers).map(([name, value]) => [
       name,
@@ -55239,7 +55247,7 @@ var request = withDefaults$1(endpoint, defaults_default);
 // pkg/dist-src/index.js
 
 // pkg/dist-src/version.js
-var VERSION$5 = "0.0.0-development";
+var VERSION$6 = "0.0.0-development";
 
 // pkg/dist-src/error.js
 function _buildMessageForResponseErrors(data) {
@@ -55344,7 +55352,7 @@ function withDefaults(request2, newDefaults) {
 // pkg/dist-src/index.js
 withDefaults(request, {
   headers: {
-    "user-agent": `octokit-graphql.js/${VERSION$5} ${getUserAgent()}`
+    "user-agent": `octokit-graphql.js/${VERSION$6} ${getUserAgent()}`
   },
   method: "POST",
   url: "/graphql"
@@ -55410,7 +55418,7 @@ var createTokenAuth = function createTokenAuth2(token) {
   });
 };
 
-const VERSION$4 = "7.0.8";
+const VERSION$5 = "7.0.8";
 
 const noop = () => {
 };
@@ -55431,9 +55439,9 @@ function createLogger(logger = {}) {
   }
   return logger;
 }
-const userAgentTrail = `octokit-core.js/${VERSION$4} ${getUserAgent()}`;
+const userAgentTrail = `octokit-core.js/${VERSION$5} ${getUserAgent()}`;
 class Octokit {
-  static VERSION = VERSION$4;
+  static VERSION = VERSION$5;
   static defaults(defaults) {
     const OctokitWithDefaults = class extends this {
       constructor(...args) {
@@ -55545,7 +55553,7 @@ class Octokit {
   auth;
 }
 
-const VERSION$3 = "17.0.0";
+const VERSION$4 = "17.0.0";
 
 const Endpoints = {
   actions: {
@@ -57966,10 +57974,10 @@ function restEndpointMethods(octokit) {
     rest: api
   };
 }
-restEndpointMethods.VERSION = VERSION$3;
+restEndpointMethods.VERSION = VERSION$4;
 
 // pkg/dist-src/version.js
-var VERSION$2 = "0.0.0-development";
+var VERSION$3 = "0.0.0-development";
 
 // pkg/dist-src/normalize-paginated-list-response.js
 function normalizePaginatedListResponse(response) {
@@ -58092,7 +58100,7 @@ function paginateRest(octokit) {
     })
   };
 }
-paginateRest.VERSION = VERSION$2;
+paginateRest.VERSION = VERSION$3;
 
 new Context();
 const baseUrl = getApiBaseUrl();
@@ -58125,7 +58133,7 @@ function getOctokitOptions(token, options) {
     return opts;
 }
 
-const context$2 = new Context();
+const context$3 = new Context();
 /**
  * Returns a hydrated octokit ready to use for GitHub Actions
  *
@@ -59675,7 +59683,7 @@ var lightExports = requireLight();
 var Bottleneck = /*@__PURE__*/getDefaultExportFromCjs$1(lightExports);
 
 // pkg/dist-src/version.js
-var VERSION$1 = "0.0.0-development";
+var VERSION$2 = "0.0.0-development";
 
 // pkg/dist-src/error-request.js
 function isRequestError(error) {
@@ -59749,7 +59757,7 @@ function retry$1(octokit, octokitOptions) {
   }
   return retryPlugin;
 }
-retry$1.VERSION = VERSION$1;
+retry$1.VERSION = VERSION$2;
 
 /**
  * Octokit client that retries server errors and rate-limit responses,
@@ -59757,6 +59765,14496 @@ retry$1.VERSION = VERSION$1;
  */
 function createOctokit(token) {
     return getOctokit(token, {}, retry$1);
+}
+
+// src/debug-build.ts
+/**
+* This serves as a build time flag that will be true by default, but false in non-debug builds or if users replace `__SENTRY_DEBUG__` in their generated code.
+*
+* ATTENTION: This constant must never cross package boundaries (i.e. be exported) to guarantee that it can be used for tree shaking.
+*/
+const DEBUG_BUILD$1 = typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__;
+
+// src/utils/worldwide.ts
+/** Get's the global object for the current JavaScript runtime */
+const GLOBAL_OBJ = globalThis;
+
+// src/utils/version.ts
+const SDK_VERSION$2 = "11.27.0";
+
+// src/carrier.ts
+/**
+* Returns the global shim registry.
+*
+* FIXME: This function is problematic, because despite always returning a valid Carrier,
+* it has an optional `__SENTRY__` property, which then in turn requires us to always perform an unnecessary check
+* at the call-site. We always access the carrier through this function, so we can guarantee that `__SENTRY__` is there.
+**/
+function getMainCarrier() {
+	getSentryCarrier(GLOBAL_OBJ);
+	return GLOBAL_OBJ;
+}
+/** Will either get the existing sentry carrier, or create a new one. */
+function getSentryCarrier(carrier) {
+	const __SENTRY__ = carrier.__SENTRY__ = carrier.__SENTRY__ || {};
+	__SENTRY__.version = __SENTRY__.version || "11.27.0";
+	return __SENTRY__[SDK_VERSION$2] = __SENTRY__["11.27.0"] || {};
+}
+/**
+* Returns a global singleton contained in the global `__SENTRY__[]` object.
+*
+* If the singleton doesn't already exist in `__SENTRY__`, it will be created using the given factory
+* function and added to the `__SENTRY__` object.
+*
+* @param name name of the global singleton on __SENTRY__
+* @param creator creator Factory function to create the singleton if it doesn't already exist on `__SENTRY__`
+* @param obj (Optional) The global object on which to look for `__SENTRY__`, if not `GLOBAL_OBJ`'s return value
+* @returns the singleton
+*/
+function getGlobalSingleton(name, creator, obj = GLOBAL_OBJ) {
+	const __SENTRY__ = obj.__SENTRY__ = obj.__SENTRY__ || {};
+	const carrier = __SENTRY__[SDK_VERSION$2] = __SENTRY__["11.27.0"] || {};
+	return carrier[name] || (carrier[name] = creator());
+}
+
+/** Prefix for logging strings */
+const PREFIX = "Sentry Logger ";
+/** This may be mutated by the console instrumentation. */
+const originalConsoleMethods = {};
+/**
+* Temporarily disable sentry console instrumentations.
+*
+* @param callback The function to run against the original `console` messages
+* @returns The results of the callback
+*/
+function consoleSandbox(callback) {
+	if (!("console" in GLOBAL_OBJ)) return callback();
+	const console = GLOBAL_OBJ.console;
+	const wrappedFuncs = {};
+	const wrappedLevels = Object.keys(originalConsoleMethods);
+	wrappedLevels.forEach((level) => {
+		const originalConsoleMethod = originalConsoleMethods[level];
+		wrappedFuncs[level] = console[level];
+		console[level] = originalConsoleMethod;
+	});
+	try {
+		return callback();
+	} finally {
+		wrappedLevels.forEach((level) => {
+			console[level] = wrappedFuncs[level];
+		});
+	}
+}
+function enable$1() {
+	_getLoggerSettings().enabled = true;
+}
+function disable$1() {
+	_getLoggerSettings().enabled = false;
+}
+function isEnabled$1() {
+	return _getLoggerSettings().enabled;
+}
+function log$2(...args) {
+	_maybeLog("log", ...args);
+}
+function warn$1(...args) {
+	_maybeLog("warn", ...args);
+}
+function error$1(...args) {
+	_maybeLog("error", ...args);
+}
+function _maybeLog(level, ...args) {
+	if (!DEBUG_BUILD$1) return;
+	if (isEnabled$1()) consoleSandbox(() => {
+		GLOBAL_OBJ.console[level](`${PREFIX}[${level}]:`, ...args);
+	});
+}
+function _getLoggerSettings() {
+	if (!DEBUG_BUILD$1) return { enabled: false };
+	return getGlobalSingleton("loggerSettings", () => ({ enabled: false }));
+}
+/**
+* This is a logger singleton which either logs things or no-ops if logging is not enabled.
+*/
+const debug$1 = {
+	/** Enable logging. */
+	enable: enable$1,
+	/** Disable logging. */
+	disable: disable$1,
+	/** Check if logging is enabled. */
+	isEnabled: isEnabled$1,
+	/** Log a message. */
+	log: log$2,
+	/** Log a warning. */
+	warn: warn$1,
+	/** Log an error. */
+	error: error$1
+};
+
+const WEBPACK_ERROR_REGEXP = /\(error: (.*)\)/;
+const STRIP_FRAME_REGEXP = /captureMessage|captureException/;
+/**
+* Creates a stack parser with the supplied line parsers
+*
+* StackFrames are returned in the correct order for Sentry Exception
+* frames and with Sentry SDK internal frames removed from the top and bottom
+*
+*/
+function createStackParser(...parsers) {
+	const sortedParsers = parsers.sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+	return (stack, skipFirstLines = 0, framesToPop = 0) => {
+		const frames = [];
+		const lines = stack.split("\n");
+		for (let i = skipFirstLines; i < lines.length; i++) {
+			let line = lines[i];
+			if (line.length > 1024) line = line.slice(0, 1024);
+			const cleanedLine = WEBPACK_ERROR_REGEXP.test(line) ? line.replace(WEBPACK_ERROR_REGEXP, "$1") : line;
+			if (cleanedLine.includes("Error: ")) continue;
+			for (const parser of sortedParsers) {
+				const frame = parser(cleanedLine);
+				if (frame) {
+					frames.push(frame);
+					break;
+				}
+			}
+			if (frames.length >= 50 + framesToPop) break;
+		}
+		return stripSentryFramesAndReverse(frames.slice(framesToPop));
+	};
+}
+/**
+* Gets a stack parser implementation from Options.stackParser
+* @see Options
+*
+* If options contains an array of line parsers, it is converted into a parser
+*/
+function stackParserFromStackParserOptions(stackParser) {
+	if (Array.isArray(stackParser)) return createStackParser(...stackParser);
+	return stackParser;
+}
+/**
+* Removes Sentry frames from the top and bottom of the stack if present and enforces a limit of max number of frames.
+* Assumes stack input is ordered from top to bottom and returns the reverse representation so call site of the
+* function that caused the crash is the last frame in the array.
+* @hidden
+*/
+function stripSentryFramesAndReverse(stack) {
+	if (!stack.length) return [];
+	const localStack = Array.from(stack);
+	if (/sentryWrapped/.test(getLastStackFrame(localStack).function || "")) localStack.pop();
+	localStack.reverse();
+	if (STRIP_FRAME_REGEXP.test(getLastStackFrame(localStack).function || "")) {
+		localStack.pop();
+		if (STRIP_FRAME_REGEXP.test(getLastStackFrame(localStack).function || "")) localStack.pop();
+	}
+	return localStack.slice(0, 50).map((frame) => ({
+		...frame,
+		filename: frame.filename || getLastStackFrame(localStack).filename,
+		function: frame.function || "?"
+	}));
+}
+function getLastStackFrame(arr) {
+	return arr[arr.length - 1] || {};
+}
+const defaultFunctionName = "<anonymous>";
+/**
+* Safely extract function name from itself
+*/
+function getFunctionName(fn) {
+	try {
+		if (!fn || typeof fn !== "function") return defaultFunctionName;
+		return fn.name || defaultFunctionName;
+	} catch {
+		return defaultFunctionName;
+	}
+}
+/**
+* Get's stack frames from an event without needing to check for undefined properties.
+*/
+function getFramesFromEvent(event) {
+	const exception = event.exception;
+	if (exception) {
+		const frames = [];
+		try {
+			exception.values.forEach((value) => {
+				if (value.stacktrace.frames) frames.push(...value.stacktrace.frames);
+			});
+			return frames;
+		} catch {
+			return;
+		}
+	}
+}
+/**
+* Normalizes stack line paths by removing file:// prefix and leading slashes for Windows paths
+*/
+function normalizeStackTracePath(path) {
+	let filename = path?.startsWith("file://") ? path.slice(7) : path;
+	if (filename?.match(/\/[A-Z]:/)) filename = filename.slice(1);
+	return filename;
+}
+
+// src/utils/is.ts
+const objectToString = Object.prototype.toString;
+/**
+* Checks whether given value's type is one of a few Error or Error-like
+* {@link isError}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isError$2(wat) {
+	switch (objectToString.call(wat)) {
+		case "[object Error]":
+		case "[object Exception]":
+		case "[object DOMException]":
+		case "[object WebAssembly.Exception]": return true;
+		default: return isInstanceOf(wat, Error);
+	}
+}
+/**
+* Checks whether given value is an instance of the given built-in class.
+*
+* @param wat The value to be checked
+* @param className
+* @returns A boolean representing the result.
+*/
+function isBuiltin(wat, className) {
+	return objectToString.call(wat) === `[object ${className}]`;
+}
+/**
+* Checks whether given value's type is ErrorEvent
+* {@link isErrorEvent}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isErrorEvent$1(wat) {
+	return isBuiltin(wat, "ErrorEvent");
+}
+/**
+* Checks whether given value's type is a string
+* {@link isString}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isString(wat) {
+	return isBuiltin(wat, "String");
+}
+/**
+* Checks whether given string is parameterized
+* {@link isParameterizedString}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isParameterizedString(wat) {
+	return typeof wat === "object" && wat !== null && "__sentry_template_string__" in wat && "__sentry_template_values__" in wat;
+}
+/**
+* Checks whether given value is a primitive (undefined, null, number, boolean, string, bigint, symbol)
+* {@link isPrimitive}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isPrimitive(wat) {
+	return wat === null || isParameterizedString(wat) || typeof wat !== "object" && typeof wat !== "function";
+}
+/**
+* Checks whether given value's type is an object literal, or a class instance.
+* {@link isPlainObject}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isPlainObject(wat) {
+	return isBuiltin(wat, "Object");
+}
+/**
+* Checks whether given value is a non-null object (i.e. `typeof` is `'object'` and it is not `null`).
+* Unlike {@link isPlainObject}, this also accepts arrays and class instances - it only rules out
+* `null`, primitives, and functions.
+* {@link isObjectLike}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isObjectLike(wat) {
+	return typeof wat === "object" && wat !== null;
+}
+/**
+* Checks whether given value's type is an Event instance
+* {@link isEvent}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isEvent(wat) {
+	return typeof Event !== "undefined" && isInstanceOf(wat, Event);
+}
+/**
+* Checks whether given value's type is an regexp
+* {@link isRegExp}.
+*
+* @param wat A value to be checked.
+* @returns A boolean representing the result.
+*/
+function isRegExp(wat) {
+	return isBuiltin(wat, "RegExp");
+}
+/**
+* Checks whether given value has a then function.
+* @param wat A value to be checked.
+*/
+function isThenable(wat) {
+	return Boolean(wat?.then && typeof wat.then === "function");
+}
+function isInstanceOf(wat, base) {
+	try {
+		return wat instanceof base;
+	} catch {
+		return false;
+	}
+}
+
+/**
+* Defines a non-enumerable property on the given object.
+*
+* @param obj The object on which to set the property
+* @param name The name of the property to be set
+* @param value The value to which to set the property
+*/
+function addNonEnumerableProperty(obj, name, value) {
+	try {
+		Object.defineProperty(obj, name, {
+			value,
+			writable: true,
+			configurable: true
+		});
+	} catch {
+		DEBUG_BUILD$1 && debug$1.log(`Failed to add non-enumerable property "${String(name)}" to object`, obj);
+	}
+}
+/**
+* Transforms any `Error` or `Event` into a plain object with all of their enumerable properties, and some of their
+* non-enumerable properties attached.
+*
+* @param value Initial source that we have to transform in order for it to be usable by the serializer
+* @returns An Event or Error turned into an object - or the value argument itself, when value is neither an Event nor
+*  an Error.
+*/
+function convertToPlainObject(value) {
+	if (isError$2(value)) return {
+		message: value.message,
+		name: value.name,
+		stack: value.stack,
+		...getOwnProperties(value)
+	};
+	if (isEvent(value)) {
+		const { type, target, currentTarget, detail } = value;
+		return {
+			type,
+			target,
+			currentTarget,
+			...detail ? { detail } : {},
+			...getOwnProperties(value)
+		};
+	}
+	return value;
+}
+/** Filters out all but an object's own properties */
+function getOwnProperties(obj) {
+	if (isObjectLike(obj)) return Object.fromEntries(Object.entries(obj));
+	return {};
+}
+/**
+* Given any captured exception, extract its keys and create a sorted
+* and truncated list that will be used inside the event message.
+* eg. `Non-error exception captured with keys: foo, bar, baz`
+*/
+function extractExceptionKeysForMessage(exception) {
+	const keys = Object.keys(convertToPlainObject(exception));
+	keys.sort();
+	return !keys[0] ? "[object has no keys]" : keys.join(", ");
+}
+
+// src/utils/randomSafeContext.ts
+let RESOLVED_RUNNER;
+/**
+* Simple wrapper that allows SDKs to *secretly* set context wrapper to generate safe random IDs in cache components contexts
+*/
+function withRandomSafeContext(cb) {
+	if (RESOLVED_RUNNER !== void 0) return RESOLVED_RUNNER ? RESOLVED_RUNNER(cb) : cb();
+	const sym = Symbol.for("__SENTRY_SAFE_RANDOM_ID_WRAPPER__");
+	const globalWithSymbol = GLOBAL_OBJ;
+	if (sym in globalWithSymbol && typeof globalWithSymbol[sym] === "function") {
+		RESOLVED_RUNNER = globalWithSymbol[sym];
+		return RESOLVED_RUNNER(cb);
+	}
+	RESOLVED_RUNNER = null;
+	return cb();
+}
+/**
+* Identical to Math.random() but wrapped in withRandomSafeContext
+* to ensure safe random number generation in certain contexts (e.g., Next.js Cache Components).
+*/
+function safeMathRandom() {
+	return withRandomSafeContext(() => Math.random());
+}
+/**
+* Identical to Date.now() but wrapped in withRandomSafeContext
+* to ensure safe time value generation in certain contexts (e.g., Next.js Cache Components).
+*/
+function safeDateNow() {
+	return withRandomSafeContext(() => Date.now());
+}
+
+// src/utils/normalizationHints.ts
+/**
+* Internal symbols for normalization behavior. JSON and other structured user payloads cannot
+* carry these keys, so they cannot spoof SDK-only normalization hints.
+* We use Symbol.for to ensure that the symbols are the same across different modules/files.
+*/
+const SENTRY_SKIP_NORMALIZATION = Symbol.for("sentry.skipNormalization");
+const SENTRY_OVERRIDE_NORMALIZATION_DEPTH = Symbol.for("sentry.overrideNormalizationDepth");
+/** @internal */
+function hasSkipNormalizationHint(value) {
+	return Boolean(value[SENTRY_SKIP_NORMALIZATION]);
+}
+/** @internal */
+function getNormalizationDepthOverrideHint(value) {
+	const v = value[SENTRY_OVERRIDE_NORMALIZATION_DEPTH];
+	return typeof v === "number" ? v : void 0;
+}
+
+// src/utils/normalize.ts
+let stringifier;
+/**
+* Recursively normalizes the given object.
+*
+* - Creates a copy to prevent original input mutation
+* - Skips non-enumerable properties
+* - When stringifying, calls `toJSON` if implemented
+* - Removes circular references
+* - Translates non-serializable values (`undefined`/`NaN`/functions) to serializable format
+* - Translates known global objects/classes to a string representations
+* - Takes care of `Error` object serialization
+* - Optionally limits depth of final output
+* - Optionally limits number of properties/elements included in any single object/array
+*
+* @param input The object to be normalized.
+* @param depth The max depth to which to normalize the object. (Anything deeper stringified whole.)
+* @param maxProperties The max number of elements or properties to be included in any single array or
+* object in the normalized output.
+* @returns A normalized version of the object, or `"**non-serializable**"` if any errors are thrown during normalization.
+*/
+function normalize(input, depth = 100, maxProperties = 1e400) {
+	try {
+		return visit("", input, depth, maxProperties);
+	} catch (err) {
+		return { ERROR: `**non-serializable** (${stringifyCaughtValue(err)})` };
+	}
+}
+/**
+* Stringify a caught value for an error message. Template literals and other implicit
+* conversions throw on symbols and on objects with no usable `toString`, which is how
+* the values that end up here tend to be broken in the first place, so fall back to
+* fixed text instead of throwing again.
+*/
+function stringifyCaughtValue(err) {
+	try {
+		return String(err);
+	} catch {
+		return "unknown error";
+	}
+}
+/** JSDoc */
+function normalizeToSize(object, depth = 3, maxSize = 102400) {
+	const normalized = normalize(object, depth);
+	if (jsonSize(normalized) > maxSize) return normalizeToSize(object, depth - 1, maxSize);
+	return normalized;
+}
+/**
+* Visits a node to perform normalization on it
+*
+* @param key The key corresponding to the given node
+* @param value The node to be visited
+* @param depth Optional number indicating the maximum recursion depth
+* @param maxProperties Optional maximum number of properties/elements included in any single object/array
+* @param memo Optional Memo class handling decycling
+*/
+function visit(key, value, depth = 1e400, maxProperties = 1e400, memo = memoBuilder()) {
+	const [memoize, unmemoize] = memo;
+	if (value == null || ["boolean", "string"].includes(typeof value) || typeof value === "number" && Number.isFinite(value)) return value;
+	const stringified = stringifyValue(key, value);
+	if (!stringified.startsWith("[object ")) return stringified;
+	if (hasSkipNormalizationHint(value)) return value;
+	const overrideDepth = getNormalizationDepthOverrideHint(value);
+	const remainingDepth = overrideDepth !== void 0 ? overrideDepth : depth;
+	if (remainingDepth === 0) return stringified.replace("object ", "");
+	if (memoize(value)) return "[Circular ~]";
+	const valueWithToJSON = value;
+	if (valueWithToJSON && typeof valueWithToJSON.toJSON === "function") try {
+		return visit("", valueWithToJSON.toJSON(), remainingDepth - 1, maxProperties, memo);
+	} catch {}
+	const normalized = Array.isArray(value) ? [] : {};
+	let numAdded = 0;
+	const visitable = convertToPlainObject(value);
+	for (const visitKey in visitable) {
+		if (!Object.prototype.hasOwnProperty.call(visitable, visitKey)) continue;
+		if (numAdded >= maxProperties) {
+			normalized[visitKey] = "[MaxProperties ~]";
+			break;
+		}
+		normalized[visitKey] = visit(visitKey, visitable[visitKey], remainingDepth - 1, maxProperties, memo);
+		numAdded++;
+	}
+	unmemoize(value);
+	return normalized;
+}
+/**
+* Stringify the given value. Handles various known special values and types.
+*
+* Not meant to be used on simple primitives which already have a string representation, as it will, for example, turn
+* the number 1231 into "[Object Number]", nor on `null`, as it will throw.
+*
+* @param value The value to stringify
+* @returns A stringified representation of the given value
+*/
+function stringifyValue(key, value) {
+	try {
+		if (stringifier) ;
+		if (typeof global !== "undefined" && value === global) return "[Global]";
+		if (typeof value === "number" && !Number.isFinite(value)) return `[${value}]`;
+		if (typeof value === "function") return `[Function: ${getFunctionName(value)}]`;
+		if (typeof value === "symbol") return `[${String(value)}]`;
+		if (typeof value === "bigint") return `[BigInt: ${String(value)}]`;
+		return `[object ${getConstructorName(value)}]`;
+	} catch (err) {
+		return `**non-serializable** (${stringifyCaughtValue(err)})`;
+	}
+}
+function getConstructorName(value) {
+	const prototype = Object.getPrototypeOf(value);
+	return prototype?.constructor ? prototype.constructor.name : "null prototype";
+}
+/** Calculates bytes size of input string */
+function utf8Length(value) {
+	return ~-encodeURI(value).split(/%..|./).length;
+}
+/** Calculates bytes size of input object */
+function jsonSize(value) {
+	return utf8Length(JSON.stringify(value));
+}
+/**
+* Helper to decycle json objects
+*/
+function memoBuilder() {
+	const inner = /* @__PURE__ */ new WeakSet();
+	function memoize(obj) {
+		if (inner.has(obj)) return true;
+		inner.add(obj);
+		return false;
+	}
+	function unmemoize(obj) {
+		inner.delete(obj);
+	}
+	return [memoize, unmemoize];
+}
+
+// src/vendor/escapeStringForRegex.ts
+/**
+* Given a string, escape characters which have meaning in the regex grammar, such that the result is safe to feed to
+* `new RegExp()`.
+*
+* @param regexString The string to escape
+* @returns An version of the string with all special regex characters escaped
+*/
+function escapeStringForRegex(regexString) {
+	return regexString.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
+}
+
+// src/utils/string.ts
+/**
+* Coerce a value to a string without ever throwing. Strings pass through unchanged (so an
+* already-serialized value isn't double-encoded and a plain string isn't wrapped in quotes);
+* anything else is `JSON.stringify`-ed, falling back to `fallback` if that throws (e.g. on
+* circular references or `BigInt`). Returns `undefined` for values `JSON.stringify` itself drops
+* (top-level `undefined`, functions, symbols), matching `JSON.stringify`'s own runtime behavior.
+*
+* @param value the value to stringify
+* @param fallback returned when serialization throws, or, if a function, called with `value` to
+*   produce the fallback. Defaults to `'[unserializable]'`.
+*/
+function stringify(value, fallback = "[unserializable]") {
+	if (typeof value === "string") return value;
+	try {
+		return JSON.stringify(value);
+	} catch {
+		return typeof fallback === "function" ? fallback(value) : fallback;
+	}
+}
+/**
+* Truncates given string to the maximum characters count
+*
+* @param str An object that contains serializable values
+* @param max Maximum number of characters in truncated string (0 = unlimited)
+* @returns string Encoded
+*/
+function truncate(str, max = 0) {
+	if (typeof str !== "string" || max === 0) return str;
+	return str.length <= max ? str : `${str.slice(0, max)}...`;
+}
+/**
+* Checks if the given value matches a regex or string
+*
+* @param value The string to test
+* @param pattern Either a regex or a string against which `value` will be matched
+* @param requireExactStringMatch If true, `value` must match `pattern` exactly. If false, `value` will match
+* `pattern` if it contains `pattern`. Only applies to string-type patterns.
+*/
+function isMatchingPattern(value, pattern, requireExactStringMatch = false) {
+	if (!isString(value)) return false;
+	if (isRegExp(pattern)) return pattern.test(value);
+	if (isString(pattern)) return requireExactStringMatch ? value === pattern : value.includes(pattern);
+	if (typeof pattern === "function") return pattern(value);
+	return false;
+}
+
+// src/utils/misc.ts
+function getCrypto() {
+	const gbl = GLOBAL_OBJ;
+	return gbl.crypto || gbl.msCrypto;
+}
+let emptyUuid;
+function getRandomByte() {
+	return safeMathRandom() * 16;
+}
+/**
+* UUID4 generator
+* @param crypto Object that provides the crypto API.
+* @returns string Generated UUID4.
+*/
+function uuid4(crypto = getCrypto()) {
+	try {
+		if (crypto?.randomUUID) return withRandomSafeContext(() => crypto.randomUUID()).replace(/-/g, "");
+	} catch {}
+	if (!emptyUuid) emptyUuid = "10000000100040008000100000000000";
+	return emptyUuid.replace(/[018]/g, (c) => (c ^ (getRandomByte() & 15) >> c / 4).toString(16));
+}
+function getFirstException(event) {
+	return event.exception?.values?.[0];
+}
+/**
+* Adds exception values, type and value to an synthetic Exception.
+* @param event The event to modify.
+* @param value Value of the exception.
+* @param type Type of the exception.
+* @hidden
+*/
+function addExceptionTypeValue(event, value, type) {
+	const exception = event.exception = event.exception || {};
+	const values = exception.values = exception.values || [];
+	const firstException = values[0] = values[0] || {};
+	if (!firstException.value) firstException.value = "";
+	if (!firstException.type) firstException.type = "Error";
+}
+/**
+* Adds exception mechanism data to a given event. Uses defaults if the second parameter is not passed.
+*
+* @param event The event to modify.
+* @param newMechanism Mechanism data to add to the event.
+* @hidden
+*/
+function addExceptionMechanism(event, newMechanism) {
+	const firstException = getFirstException(event);
+	if (!firstException) return;
+	applyExceptionMechanism(firstException, newMechanism);
+}
+/**
+* Adds exception mechanism data to the originally captured (root) exception of a given event.
+*
+* @hidden
+*/
+function addExceptionMechanismToCapturedException(event, newMechanism) {
+	const exceptions = event.exception?.values;
+	const capturedException = exceptions?.find((exception) => exception.mechanism?.exception_id === 0) ?? exceptions?.[0];
+	if (!capturedException) return;
+	applyExceptionMechanism(capturedException, newMechanism);
+}
+function applyExceptionMechanism(exception, newMechanism) {
+	const defaultMechanism = {
+		type: "generic",
+		handled: true
+	};
+	const currentMechanism = exception.mechanism;
+	exception.mechanism = {
+		...defaultMechanism,
+		...currentMechanism,
+		...newMechanism
+	};
+	if (newMechanism && "data" in newMechanism) exception.mechanism.data = {
+		...currentMechanism?.data,
+		...newMechanism.data
+	};
+}
+const SEMVER_REGEXP = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
+function _parseInt(input) {
+	return parseInt(input || "", 10);
+}
+/**
+* Parses input into a SemVer interface
+* @param input string representation of a semver version
+*/
+function parseSemver(input) {
+	const match = input.match(SEMVER_REGEXP) || [];
+	const major = _parseInt(match[1]);
+	const minor = _parseInt(match[2]);
+	const patch = _parseInt(match[3]);
+	return {
+		buildmetadata: match[5],
+		major: isNaN(major) ? void 0 : major,
+		minor: isNaN(minor) ? void 0 : minor,
+		patch: isNaN(patch) ? void 0 : patch,
+		prerelease: match[4]
+	};
+}
+/**
+* Checks whether or not we've already captured the given exception (note: not an identical exception - the very object
+* in question), and marks it captured if not.
+*
+* This is useful because it's possible for an error to get captured by more than one mechanism. After we intercept and
+* record an error, we rethrow it (assuming we've intercepted it before it's reached the top-level global handlers), so
+* that we don't interfere with whatever effects the error might have had were the SDK not there. At that point, because
+* the error has been rethrown, it's possible for it to bubble up to some other code we've instrumented. If it's not
+* caught after that, it will bubble all the way up to the global handlers (which of course we also instrument). This
+* function helps us ensure that even if we encounter the same error more than once, we only record it the first time we
+* see it.
+*
+* The client runs this check for every captured exception, also when `dedupeIntegration` is not active.
+* `dedupeIntegration` drops equal events that come from different error objects.
+*
+* Note: It will ignore primitives (always return `false` and not mark them as seen), as properties can't be set on
+* them. {@link: Object.objectify} can be used on exceptions to convert any that are primitives into their equivalent
+* object wrapper forms so that this check will always work. However, because we need to flag the exact object which
+* will get rethrown, and because that rethrowing happens outside of the event processing pipeline, the objectification
+* must be done before the exception captured.
+*
+* @param A thrown exception to check or flag as having been seen
+* @returns `true` if the exception has already been captured, `false` if not (with the side effect of marking it seen)
+*/
+function checkOrSetAlreadyCaught(exception) {
+	if (isAlreadyCaptured(exception)) return true;
+	try {
+		addNonEnumerableProperty(exception, "__sentry_captured__", true);
+	} catch {}
+	return false;
+}
+/**
+* Checks whether we've already captured the given exception (note: not an identical exception - the very object).
+* It is considered already captured if it has the `__sentry_captured__` property set to `true`.
+*
+* @internal Only considered for internal usage
+*/
+function isAlreadyCaptured(exception) {
+	try {
+		return exception.__sentry_captured__;
+	} catch {}
+}
+
+// src/utils/time.ts
+const ONE_SECOND_IN_MS = 1e3;
+/**
+* If `performance.timeOrigin + performance.now()` and `Date.now()` differ by more than this, we correct the time origin.
+*/
+const CLOCK_DRIFT_THRESHOLD_MS = 1e3;
+/**
+* Max number of time origins we store. When we hit it, we drop the oldest one, except the page load origin, which
+* the pageload span uses.
+*/
+const MAX_TIME_ORIGIN_SEGMENTS = 100;
+/**
+* Returns a timestamp in seconds since the UNIX epoch using the Date API.
+*/
+function dateTimestampInSeconds() {
+	return safeDateNow() / ONE_SECOND_IN_MS;
+}
+/**
+* All time origins of the page, oldest first. Empty until the first `timestampInSeconds` call, or if the Performance
+* API is unavailable.
+*/
+let _timeOriginSegments = [];
+/**
+* Returns a wrapper around the native Performance API browser implementation, or undefined for browsers that do not
+* support the API.
+*
+* Wrapping the native API works around differences in behavior from different browsers.
+*/
+function createUnixTimestampInSecondsFunc() {
+	const { performance } = GLOBAL_OBJ;
+	if (!performance?.now || !performance.timeOrigin) {
+		if (performance?.now) _timeOriginSegments = [{
+			from: 0,
+			origin: safeDateNow() - withRandomSafeContext(() => performance.now())
+		}];
+		return dateTimestampInSeconds;
+	}
+	let correctedTimeOrigin = performance.timeOrigin;
+	_timeOriginSegments = [{
+		from: 0,
+		origin: correctedTimeOrigin
+	}];
+	let isFirstCall = true;
+	let lastCheckedPerformanceNow = 0;
+	return () => {
+		return withRandomSafeContext(() => {
+			const performanceNow = performance.now();
+			const dateNow = Date.now();
+			if (Math.abs(correctedTimeOrigin + performanceNow - dateNow) > CLOCK_DRIFT_THRESHOLD_MS) {
+				correctedTimeOrigin = dateNow - performanceNow;
+				if (isFirstCall) _timeOriginSegments = [{
+					from: 0,
+					origin: correctedTimeOrigin
+				}];
+				else {
+					_timeOriginSegments.push({
+						from: lastCheckedPerformanceNow,
+						origin: correctedTimeOrigin
+					});
+					if (_timeOriginSegments.length > MAX_TIME_ORIGIN_SEGMENTS) _timeOriginSegments.splice(1, 1);
+				}
+			}
+			isFirstCall = false;
+			lastCheckedPerformanceNow = performanceNow;
+			return (correctedTimeOrigin + performanceNow) / ONE_SECOND_IN_MS;
+		});
+	};
+}
+/**
+* Returns `performance.now()` in milliseconds, or `undefined` if the Performance API is unavailable.
+*/
+function safePerformanceNow() {
+	const { performance } = GLOBAL_OBJ;
+	return performance?.now ? withRandomSafeContext(() => performance.now()) : void 0;
+}
+let _cachedTimestampInSecondsFn;
+let _checkedForDriftInThisTask = false;
+/**
+* Converts a `performance.now()` based, relative time in milliseconds (e.g. a `PerformanceEntry`'s `startTime`)
+* to a UNIX timestamp in seconds, matching {@link timestampInSeconds}.
+*
+* Corrects for clock drift via browserPerformanceTimeOrigin().
+*
+* Pass `entryStartTimeInMs` (also a `performance.now()` based time) to use the time origin that was valid at the entry's
+* start. Use it for all timings of one entry, so its duration stays correct.
+*
+* Returns `undefined` if the Performance API is unavailable.
+*/
+function performanceTimeToSeconds(monotonicTimeInMs, entryStartTimeInMs = monotonicTimeInMs) {
+	const origin = browserPerformanceTimeOrigin(entryStartTimeInMs);
+	return origin == null ? void 0 : (origin + monotonicTimeInMs) / ONE_SECOND_IN_MS;
+}
+/**
+* Returns a timestamp in seconds since the UNIX epoch using either the Performance or Date APIs, depending on the
+* availability of the Performance API.
+*
+* If the Performance API time and `Date.now()` differ by more than {@link CLOCK_DRIFT_THRESHOLD_MS} (e.g. after the
+* device slept), the time origin is corrected based on `Date.now()`.
+* See https://github.com/getsentry/sentry-javascript/issues/2590.
+*/
+function timestampInSeconds() {
+	return (_cachedTimestampInSecondsFn ?? (_cachedTimestampInSecondsFn = createUnixTimestampInSecondsFunc()))();
+}
+/**
+* Returns the time origin in milliseconds that was valid at the given `performance.now()` time. Defaults to the page
+* load origin.
+*
+* Pass the time you want to convert, so entries that are reported late (e.g. INP on pagehide) are not shifted by a
+* drift that happened after they were recorded. Use the same time for all timings of one entry to keep its duration.
+*
+* Returns `undefined` if the Performance API is unavailable.
+*/
+function browserPerformanceTimeOrigin(monotonicTimeInMs = 0) {
+	if (!_checkedForDriftInThisTask) {
+		_checkedForDriftInThisTask = true;
+		Promise.resolve().then(() => {
+			_checkedForDriftInThisTask = false;
+		});
+		timestampInSeconds();
+	}
+	let segment;
+	for (const candidate of _timeOriginSegments) {
+		if (segment && candidate.from > monotonicTimeInMs) break;
+		segment = candidate;
+	}
+	return segment?.origin;
+}
+
+/**
+* Updates a session object with the properties passed in the context.
+*
+* Note that this function mutates the passed object and returns void.
+* (Had to do this instead of returning a new and updated session because closing and sending a session
+* makes an update to the session after it was passed to the sending logic.
+* @see Client.captureSession )
+*
+* @param session the `Session` to update
+* @param context the `SessionContext` holding the properties that should be updated in @param session
+*/
+function updateSession(session, context = {}) {
+	if (context.user) {
+		if (!session.ipAddress && context.user.ip_address) session.ipAddress = context.user.ip_address;
+		if (!session.did && !context.did) session.did = context.user.id || context.user.email || context.user.username;
+	}
+	session.timestamp = context.timestamp || timestampInSeconds();
+	if (context.abnormal_mechanism) session.abnormal_mechanism = context.abnormal_mechanism;
+	if (context.ignoreDuration) session.ignoreDuration = context.ignoreDuration;
+	if (context.sid) session.sid = context.sid.length === 32 ? context.sid : uuid4();
+	if (context.init !== void 0) session.init = context.init;
+	if (!session.did && context.did) session.did = `${context.did}`;
+	if (typeof context.started === "number") session.started = context.started;
+	if (session.ignoreDuration) session.duration = void 0;
+	else if (typeof context.duration === "number") session.duration = context.duration;
+	else {
+		const duration = session.timestamp - session.started;
+		session.duration = duration >= 0 ? duration : 0;
+	}
+	if (context.release) session.release = context.release;
+	if (context.environment) session.environment = context.environment;
+	if (!session.ipAddress && context.ipAddress) session.ipAddress = context.ipAddress;
+	if (!session.userAgent && context.userAgent) session.userAgent = context.userAgent;
+	if (typeof context.errors === "number") session.errors = context.errors;
+	if (context.status) session.status = context.status;
+}
+
+// src/utils/merge.ts
+/**
+* Shallow merge two objects.
+* Does not mutate the passed in objects.
+* Undefined/empty values in the merge object will overwrite existing values.
+*
+* By default, this merges 2 levels deep.
+*/
+function merge(initialObj, mergeObj, levels = 2) {
+	if (!mergeObj || typeof mergeObj !== "object" || levels <= 0) return mergeObj;
+	if (initialObj && Object.keys(mergeObj).length === 0) return initialObj;
+	const output = { ...initialObj };
+	for (const key in mergeObj) if (Object.prototype.hasOwnProperty.call(mergeObj, key)) output[key] = merge(output[key], mergeObj[key], levels - 1);
+	return output;
+}
+
+// src/utils/propagationContext.ts
+/**
+* Generate a random, valid trace ID.
+*/
+function generateTraceId() {
+	return uuid4();
+}
+/**
+* Generate a random, valid span ID.
+*/
+function generateSpanId() {
+	return uuid4().substring(16);
+}
+
+// src/scope.ts
+/**
+* Default value for maximum number of breadcrumbs added to an event.
+*/
+const DEFAULT_MAX_BREADCRUMBS = 100;
+/**
+* Holds additional event information.
+*/
+var Scope = class Scope {
+	constructor() {
+		this._notifyingListeners = false;
+		this._scopeListeners = [];
+		this._eventProcessors = [];
+		this._breadcrumbs = [];
+		this._attachments = [];
+		this._user = {};
+		this._tags = {};
+		this._attributes = {};
+		this._extra = {};
+		this._contexts = {};
+		this._sdkProcessingMetadata = {};
+		addNonEnumerableProperty(this, "refs", {});
+		this._propagationContext = {
+			traceId: generateTraceId(),
+			sampleRand: safeMathRandom()
+		};
+	}
+	/**
+	* Clone all data from this scope into a new scope.
+	*/
+	clone() {
+		const newScope = new Scope();
+		newScope._breadcrumbs = [...this._breadcrumbs];
+		newScope._tags = { ...this._tags };
+		newScope._attributes = { ...this._attributes };
+		newScope._extra = { ...this._extra };
+		newScope._contexts = { ...this._contexts };
+		if (this._contexts.flags) newScope._contexts.flags = { values: [...this._contexts.flags.values] };
+		newScope._user = this._user;
+		newScope._level = this._level;
+		newScope._session = this._session;
+		newScope._transactionName = this._transactionName;
+		newScope._fingerprint = this._fingerprint;
+		newScope._eventProcessors = [...this._eventProcessors];
+		newScope._attachments = [...this._attachments];
+		newScope._sdkProcessingMetadata = { ...this._sdkProcessingMetadata };
+		newScope._propagationContext = { ...this._propagationContext };
+		newScope._client = this._client;
+		newScope._lastEventId = this._lastEventId;
+		newScope._conversationId = this._conversationId;
+		newScope.refs = { ...this.refs };
+		return newScope;
+	}
+	/**
+	* Update the client assigned to this scope.
+	* Note that not every scope will have a client assigned - isolation scopes & the global scope will generally not have a client,
+	* as well as manually created scopes.
+	*/
+	setClient(client) {
+		this._client = client;
+	}
+	/**
+	* Set the ID of the last captured error event.
+	* This is generally only captured on the isolation scope.
+	*/
+	setLastEventId(lastEventId) {
+		this._lastEventId = lastEventId;
+	}
+	/**
+	* Get the client assigned to this scope.
+	*/
+	getClient() {
+		return this._client;
+	}
+	/**
+	* Get the ID of the last captured error event.
+	* This is generally only available on the isolation scope.
+	*/
+	lastEventId() {
+		return this._lastEventId;
+	}
+	/**
+	* @inheritDoc
+	*/
+	addScopeListener(callback) {
+		this._scopeListeners.push(callback);
+	}
+	/**
+	* Add an event processor that will be called before an event is sent.
+	*/
+	addEventProcessor(callback) {
+		this._eventProcessors.push(callback);
+		return this;
+	}
+	/**
+	* Set the user for this scope.
+	* Set to `null` to unset the user.
+	*/
+	setUser(user) {
+		this._user = user || {
+			email: void 0,
+			id: void 0,
+			ip_address: void 0,
+			username: void 0
+		};
+		if (this._session) updateSession(this._session, { user });
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Get the user from this scope.
+	*/
+	getUser() {
+		return this._user;
+	}
+	/**
+	* Set the conversation ID for this scope.
+	* Set to `null` to unset the conversation ID.
+	*/
+	setConversationId(conversationId) {
+		this._conversationId = conversationId || void 0;
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Set an object that will be merged into existing tags on the scope,
+	* and will be sent as tags data with the event.
+	*/
+	setTags(tags) {
+		this._tags = {
+			...this._tags,
+			...tags
+		};
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Set a single tag that will be sent as tags data with the event.
+	*/
+	setTag(key, value) {
+		return this.setTags({ [key]: value });
+	}
+	/**
+	* Sets attributes onto the scope.
+	*
+	* These attributes are applied to logs, metrics and streamed spans.
+	*
+	* Supported attribute value types are `string`, `number`, `boolean`, `string[]`, `number[]` and `boolean[]`.
+	*
+	* @param newAttributes - The attributes to set on the scope, as key-value pairs.
+	*
+	* @example
+	* ```typescript
+	* scope.setAttributes({
+	*   is_admin: true,
+	*   payment_selection: 'credit_card',
+	*   render_duration: 150,
+	* });
+	* ```
+	*/
+	setAttributes(newAttributes) {
+		this._attributes = {
+			...this._attributes,
+			...newAttributes
+		};
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Sets an attribute onto the scope.
+	*
+	* These attributes are applied to logs, metrics and streamed spans.
+	*
+	* Supported attribute value types are `string`, `number`, `boolean`, `string[]`, `number[]` and `boolean[]`.
+	*
+	* @param key - The attribute key.
+	* @param value - The attribute value.
+	*
+	* @example
+	* ```typescript
+	* scope.setAttribute('is_admin', true);
+	* scope.setAttribute('render_duration', 150);
+	* ```
+	*/
+	setAttribute(key, value) {
+		return this.setAttributes({ [key]: value });
+	}
+	/**
+	* Removes the attribute with the given key from the scope.
+	*
+	* @param key - The attribute key.
+	*
+	* @example
+	* ```typescript
+	* scope.removeAttribute('is_admin');
+	* ```
+	*/
+	removeAttribute(key) {
+		if (key in this._attributes) {
+			delete this._attributes[key];
+			this._notifyScopeListeners();
+		}
+		return this;
+	}
+	/**
+	* Set an object that will be merged into existing extra on the scope,
+	* and will be sent as extra data with the event.
+	*/
+	setExtras(extras) {
+		this._extra = {
+			...this._extra,
+			...extras
+		};
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Set a single key:value extra entry that will be sent as extra data with the event.
+	*/
+	setExtra(key, extra) {
+		this._extra = {
+			...this._extra,
+			[key]: extra
+		};
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Sets the fingerprint on the scope to send with the events.
+	* @param {string[]} fingerprint Fingerprint to group events in Sentry.
+	*/
+	setFingerprint(fingerprint) {
+		this._fingerprint = fingerprint;
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Sets the level on the scope for future events.
+	*/
+	setLevel(level) {
+		this._level = level;
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Sets the transaction name on the scope so that the name of e.g. taken server route or
+	* the page location is attached to future events.
+	*
+	* IMPORTANT: Calling this function does NOT change the name of the currently active
+	* root span. If you want to change the name of the active root span, use
+	* `Sentry.updateSpanName(rootSpan, 'new name')` instead.
+	*
+	* By default, the SDK updates the scope's transaction name automatically on sensible
+	* occasions, such as a page navigation or when handling a new request on the server.
+	*/
+	setTransactionName(name) {
+		this._transactionName = name;
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Sets context data with the given name.
+	* Data passed as context will be normalized. You can also pass `null` to unset the context.
+	* Note that context data will not be merged - calling `setContext` will overwrite an existing context with the same key.
+	*/
+	setContext(key, context) {
+		if (context === null) delete this._contexts[key];
+		else this._contexts[key] = context;
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Set the session for the scope.
+	*/
+	setSession(session) {
+		if (!session) delete this._session;
+		else this._session = session;
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Get the session from the scope.
+	*/
+	getSession() {
+		return this._session;
+	}
+	/**
+	* Updates the scope with provided data. Can work in three variations:
+	* - plain object containing updatable attributes
+	* - Scope instance that'll extract the attributes from
+	* - callback function that'll receive the current scope as an argument and allow for modifications
+	*/
+	update(captureContext) {
+		if (!captureContext) return this;
+		const scopeToMerge = typeof captureContext === "function" ? captureContext(this) : captureContext;
+		const { tags, attributes, extra, user, contexts, level, fingerprint = [], propagationContext, conversationId } = (scopeToMerge instanceof Scope ? scopeToMerge.getScopeData() : isPlainObject(scopeToMerge) ? captureContext : void 0) || {};
+		this._tags = {
+			...this._tags,
+			...tags
+		};
+		this._attributes = {
+			...this._attributes,
+			...attributes
+		};
+		this._extra = {
+			...this._extra,
+			...extra
+		};
+		this._contexts = {
+			...this._contexts,
+			...contexts
+		};
+		if (user && Object.keys(user).length) this._user = user;
+		if (level) this._level = level;
+		if (fingerprint.length) this._fingerprint = fingerprint;
+		if (propagationContext) this._propagationContext = propagationContext;
+		if (conversationId) this._conversationId = conversationId;
+		return this;
+	}
+	/**
+	* Adds a breadcrumb to the scope.
+	* By default, the last 100 breadcrumbs are kept.
+	*/
+	addBreadcrumb(breadcrumb, maxBreadcrumbs) {
+		const maxCrumbs = typeof maxBreadcrumbs === "number" ? maxBreadcrumbs : DEFAULT_MAX_BREADCRUMBS;
+		if (maxCrumbs <= 0) return this;
+		const mergedBreadcrumb = {
+			timestamp: dateTimestampInSeconds(),
+			...breadcrumb,
+			message: breadcrumb.message ? truncate(breadcrumb.message, 2048) : breadcrumb.message
+		};
+		this._breadcrumbs.push(mergedBreadcrumb);
+		if (this._breadcrumbs.length > maxCrumbs) this._breadcrumbs = this._breadcrumbs.slice(-maxCrumbs);
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Get the last breadcrumb of the scope.
+	*/
+	getLastBreadcrumb() {
+		return this._breadcrumbs[this._breadcrumbs.length - 1];
+	}
+	/**
+	* Clear all breadcrumbs from the scope.
+	*/
+	clearBreadcrumbs() {
+		this._breadcrumbs = [];
+		this._notifyScopeListeners();
+		return this;
+	}
+	/**
+	* Add an attachment to the scope.
+	*/
+	addAttachment(attachment) {
+		this._attachments.push(attachment);
+		return this;
+	}
+	/**
+	* Clear all attachments from the scope.
+	*/
+	clearAttachments() {
+		this._attachments = [];
+		return this;
+	}
+	/**
+	* Get the data of this scope, which should be applied to an event during processing.
+	*/
+	getScopeData() {
+		return {
+			breadcrumbs: this._breadcrumbs,
+			attachments: this._attachments,
+			contexts: this._contexts,
+			tags: this._tags,
+			attributes: this._attributes,
+			extra: this._extra,
+			user: this._user,
+			level: this._level,
+			fingerprint: this._fingerprint || [],
+			eventProcessors: this._eventProcessors,
+			propagationContext: this._propagationContext,
+			sdkProcessingMetadata: this._sdkProcessingMetadata,
+			transactionName: this._transactionName,
+			conversationId: this._conversationId
+		};
+	}
+	/**
+	* Add data which will be accessible during event processing but won't get sent to Sentry.
+	*/
+	setSDKProcessingMetadata(newData) {
+		this._sdkProcessingMetadata = merge(this._sdkProcessingMetadata, newData, 2);
+		return this;
+	}
+	/**
+	* Add propagation context to the scope, used for distributed tracing
+	*/
+	setPropagationContext(context) {
+		this._propagationContext = context;
+		return this;
+	}
+	/**
+	* Get propagation context from the scope, used for distributed tracing
+	*/
+	getPropagationContext() {
+		return this._propagationContext;
+	}
+	/**
+	* Capture an exception for this scope.
+	*
+	* @returns {string} The id of the captured Sentry event.
+	*/
+	captureException(exception, hint) {
+		const eventId = hint?.event_id || uuid4();
+		if (!this._client) {
+			DEBUG_BUILD$1 && debug$1.warn("No client configured on scope - will not capture exception!");
+			return eventId;
+		}
+		const syntheticException = /* @__PURE__ */ new Error("Sentry syntheticException");
+		this._client.captureException(exception, {
+			originalException: exception,
+			syntheticException,
+			...hint,
+			event_id: eventId
+		}, this);
+		return eventId;
+	}
+	/**
+	* Capture a message for this scope.
+	*
+	* @returns {string} The id of the captured message.
+	*/
+	captureMessage(message, level, hint) {
+		const eventId = hint?.event_id || uuid4();
+		if (!this._client) {
+			DEBUG_BUILD$1 && debug$1.warn("No client configured on scope - will not capture message!");
+			return eventId;
+		}
+		const syntheticException = hint?.syntheticException ?? new Error(message);
+		this._client.captureMessage(message, level, {
+			originalException: message,
+			syntheticException,
+			...hint,
+			event_id: eventId
+		}, this);
+		return eventId;
+	}
+	/**
+	* Capture a Sentry event for this scope.
+	*
+	* @returns {string} The id of the captured event.
+	*/
+	captureEvent(event, hint) {
+		const eventId = event.event_id || hint?.event_id || uuid4();
+		if (!this._client) {
+			DEBUG_BUILD$1 && debug$1.warn("No client configured on scope - will not capture event!");
+			return eventId;
+		}
+		this._client.captureEvent(event, {
+			...hint,
+			event_id: eventId
+		}, this);
+		return eventId;
+	}
+	/**
+	* This will be called on every set call.
+	*/
+	_notifyScopeListeners() {
+		if (!this._notifyingListeners) {
+			this._notifyingListeners = true;
+			this._scopeListeners.forEach((callback) => {
+				callback(this);
+			});
+			this._notifyingListeners = false;
+		}
+	}
+};
+
+// src/defaultScopes.ts
+/** Get the default current scope. */
+function getDefaultCurrentScope() {
+	return getGlobalSingleton("defaultCurrentScope", () => new Scope());
+}
+/** Get the default isolation scope. */
+function getDefaultIsolationScope() {
+	return getGlobalSingleton("defaultIsolationScope", () => new Scope());
+}
+
+// src/tracing/constants.ts
+const SUPPRESS_TRACING_KEY$1 = "__SENTRY_SUPPRESS_TRACING__";
+
+// src/utils/chain-and-copy-promiselike.ts
+const isActualPromise = (p) => p instanceof Promise && !p[kChainedCopy];
+const kChainedCopy = Symbol("chained PromiseLike");
+/**
+* Copy the properties from a decorated promiselike object onto its chained
+* actual promise.
+*/
+const chainAndCopyPromiseLike = (original, onSuccess, onError) => {
+	const chained = original.then((value) => {
+		onSuccess(value);
+		return value;
+	}, (err) => {
+		onError(err);
+		throw err;
+	});
+	return isActualPromise(chained) && isActualPromise(original) ? chained : copyProps(original, chained);
+};
+const copyProps = (original, chained) => {
+	if (!chained) return original;
+	let mutated = false;
+	for (const key in original) {
+		if (key in chained) continue;
+		mutated = true;
+		const value = original[key];
+		if (typeof value === "function") Object.defineProperty(chained, key, {
+			value: (...args) => value.apply(original, args),
+			enumerable: true,
+			configurable: true,
+			writable: true
+		});
+		else chained[key] = value;
+	}
+	if (mutated) Object.assign(chained, { [kChainedCopy]: true });
+	return chained;
+};
+
+// src/asyncContext/stackStrategy.ts
+/**
+* This is an object that holds a stack of scopes.
+*/
+var AsyncContextStack = class {
+	constructor(scope, isolationScope) {
+		let assignedScope;
+		if (!scope) assignedScope = new Scope();
+		else assignedScope = scope;
+		let assignedIsolationScope;
+		if (!isolationScope) assignedIsolationScope = new Scope();
+		else assignedIsolationScope = isolationScope;
+		this._stack = [{ scope: assignedScope }];
+		this._isolationScope = assignedIsolationScope;
+	}
+	/**
+	* Fork a scope for the stack.
+	*/
+	withScope(callback) {
+		const scope = this._pushScope();
+		let maybePromiseResult;
+		try {
+			maybePromiseResult = callback(scope);
+		} catch (e) {
+			this._popScope();
+			throw e;
+		}
+		if (isThenable(maybePromiseResult)) return chainAndCopyPromiseLike(maybePromiseResult, () => this._popScope(), () => this._popScope());
+		this._popScope();
+		return maybePromiseResult;
+	}
+	/**
+	* Get the client of the stack.
+	*/
+	getClient() {
+		return this.getStackTop().client;
+	}
+	/**
+	* Returns the scope of the top stack.
+	*/
+	getScope() {
+		return this.getStackTop().scope;
+	}
+	/**
+	* Get the isolation scope for the stack.
+	*/
+	getIsolationScope() {
+		return this._isolationScope;
+	}
+	/**
+	* Returns the topmost scope layer in the order domain > local > process.
+	*/
+	getStackTop() {
+		return this._stack[this._stack.length - 1];
+	}
+	/**
+	* Push a scope to the stack.
+	*/
+	_pushScope() {
+		const scope = this.getScope().clone();
+		this._stack.push({
+			client: this.getClient(),
+			scope
+		});
+		return scope;
+	}
+	/**
+	* Pop a scope from the stack.
+	*/
+	_popScope() {
+		if (this._stack.length <= 1) return false;
+		return !!this._stack.pop();
+	}
+};
+/**
+* Get the global async context stack.
+* This will be removed during the v8 cycle and is only here to make migration easier.
+*/
+function getAsyncContextStack() {
+	const registry = getMainCarrier();
+	const sentry = getSentryCarrier(registry);
+	return sentry.stack = sentry.stack || new AsyncContextStack(getDefaultCurrentScope(), getDefaultIsolationScope());
+}
+function withScope$1(callback) {
+	return getAsyncContextStack().withScope(callback);
+}
+function withSetScope(scope, callback) {
+	const stack = getAsyncContextStack();
+	return stack.withScope(() => {
+		stack.getStackTop().scope = scope;
+		return callback(scope);
+	});
+}
+function withIsolationScope(callback) {
+	return getAsyncContextStack().withScope(() => {
+		return callback(getAsyncContextStack().getIsolationScope());
+	});
+}
+/**
+* Get the stack-based async context strategy.
+*/
+function getStackAsyncContextStrategy() {
+	return {
+		suppressTracing: suppressTracingInStack,
+		withIsolationScope,
+		withScope: withScope$1,
+		withSetScope,
+		withSetIsolationScope: (_isolationScope, callback) => {
+			return withIsolationScope(callback);
+		},
+		getCurrentScope: () => getAsyncContextStack().getScope(),
+		getIsolationScope: () => getAsyncContextStack().getIsolationScope()
+	};
+}
+/**
+* In stack-based ACS, we do not wait for the callback to finish before we reset the metadata
+* the reason for this is that otherwise, in the stack this can lead to very weird behavior
+* as there is only a single top scope, if the callback takes longer to finish,
+* other, unrelated spans may also be suppressed, which we do not want
+* so instead, we only suppress tracing synchronoysly in the stack.
+*/
+function suppressTracingInStack(callback) {
+	return withScope$1((scope) => {
+		scope.setSDKProcessingMetadata({ [SUPPRESS_TRACING_KEY$1]: true });
+		const res = callback();
+		scope.setSDKProcessingMetadata({ [SUPPRESS_TRACING_KEY$1]: void 0 });
+		return res;
+	});
+}
+
+// src/asyncContext/index.ts
+/**
+* @private Private API with no semver guarantees!
+*
+* Sets the global async context strategy
+*/
+function setAsyncContextStrategy(strategy) {
+	const registry = getMainCarrier();
+	const sentry = getSentryCarrier(registry);
+	sentry.acs = strategy;
+}
+/**
+* Get the current async context strategy.
+* If none has been setup, the default will be used.
+*/
+function getAsyncContextStrategy(carrier) {
+	const sentry = getSentryCarrier(carrier);
+	if (sentry.acs) return sentry.acs;
+	return getStackAsyncContextStrategy();
+}
+
+// src/attributes.ts
+/**
+* Type-guard: The attribute object has the shape the official attribute object (value, type, unit).
+* https://develop.sentry.dev/sdk/telemetry/scopes/#setting-attributes
+*/
+function isAttributeObject(maybeObj) {
+	return typeof maybeObj === "object" && maybeObj != null && !Array.isArray(maybeObj) && Object.keys(maybeObj).includes("value");
+}
+/**
+* Converts an attribute value to a typed attribute value.
+*
+* For now, we support primitive values and arrays, either raw or inside attribute objects.
+* If @param useFallback is true, we stringify other non-primitive values to a string attribute
+* value. Otherwise we return `undefined` for unsupported values.
+*
+* @param value - The value of the passed attribute.
+* @param useFallback - If true, unsupported values will be stringified to a string attribute value.
+*                      Defaults to false. In this case, `undefined` is returned for unsupported values.
+* @returns The typed attribute.
+*/
+function attributeValueToTypedAttributeValue(rawValue, useFallback) {
+	const { value, unit } = isAttributeObject(rawValue) ? rawValue : {
+		value: rawValue,
+		unit: void 0
+	};
+	const attributeValue = getTypedAttributeValue(value);
+	const checkedUnit = unit && typeof unit === "string" ? { unit } : {};
+	if (attributeValue) return {
+		...attributeValue,
+		...checkedUnit
+	};
+	if (!useFallback || useFallback === "skip-undefined" && value === void 0) return;
+	let stringValue = "";
+	try {
+		stringValue = JSON.stringify(value) ?? "";
+	} catch {}
+	return {
+		value: stringValue,
+		type: "string",
+		...checkedUnit
+	};
+}
+/**
+* Serializes raw attributes to typed attributes as expected in our envelopes.
+*
+* @param attributes The raw attributes to serialize.
+* @param fallback   If true, unsupported values will be stringified to a string attribute value.
+*                   Defaults to false. In this case, `undefined` is returned for unsupported values.
+*
+* @returns The serialized attributes.
+*/
+function serializeAttributes(attributes, fallback = false) {
+	const serializedAttributes = {};
+	for (const [key, value] of Object.entries(attributes ?? {})) {
+		const typedValue = attributeValueToTypedAttributeValue(value, fallback);
+		if (typedValue) serializedAttributes[key] = typedValue;
+	}
+	return serializedAttributes;
+}
+/**
+* Estimates the serialized byte size of {@link Attributes},
+* with a couple of heuristics for performance.
+*/
+function estimateTypedAttributesSizeInBytes(attributes) {
+	if (!attributes) return 0;
+	let weight = 0;
+	for (const [key, attr] of Object.entries(attributes)) {
+		weight += key.length * 2;
+		weight += attr.type.length * 2;
+		weight += (attr.unit?.length ?? 0) * 2;
+		const val = attr.value;
+		if (Array.isArray(val)) weight += estimatePrimitiveSizeInBytes(val[0]) * val.length;
+		else if (isPrimitive(val)) weight += estimatePrimitiveSizeInBytes(val);
+		else weight += 100;
+	}
+	return weight;
+}
+function estimatePrimitiveSizeInBytes(value) {
+	if (typeof value === "string") return value.length * 2;
+	else if (typeof value === "boolean") return 4;
+	else if (typeof value === "number") return 8;
+	return 0;
+}
+/**
+* NOTE: We return typed attributes for primitives and arrays:
+*  - Relay currently only supports arrays consisting of primitive values. Attributes with non-conforming arrays are dropped by Relay, so runtime type validation in the SDK is unnecessary.
+*  - Objects are not supported yet and product support is still TBD.
+*/
+function getTypedAttributeValue(value) {
+	if (Array.isArray(value)) return {
+		value,
+		type: "array"
+	};
+	const primitiveType = typeof value === "string" ? "string" : typeof value === "boolean" ? "boolean" : typeof value === "number" && !Number.isNaN(value) ? Number.isInteger(value) ? "integer" : "double" : null;
+	if (primitiveType) return {
+		value,
+		type: primitiveType
+	};
+}
+
+/**
+* Get the external propagation context, if a provider has been registered.
+*/
+function getExternalPropagationContext() {
+	return getSentryCarrier(getMainCarrier()).externalPropagationContextProvider?.();
+}
+/**
+* Check if an external propagation context provider has been registered.
+*/
+function hasExternalPropagationContext() {
+	return getSentryCarrier(getMainCarrier()).externalPropagationContextProvider !== void 0;
+}
+/**
+* Get the currently active scope.
+*/
+function getCurrentScope() {
+	const carrier = getMainCarrier();
+	return getAsyncContextStrategy(carrier).getCurrentScope();
+}
+/**
+* Get the currently active isolation scope.
+* The isolation scope is active for the current execution context.
+*/
+function getIsolationScope() {
+	const carrier = getMainCarrier();
+	return getAsyncContextStrategy(carrier).getIsolationScope();
+}
+/**
+* Get the global scope.
+* This scope is applied to _all_ events.
+*/
+function getGlobalScope() {
+	return getGlobalSingleton("globalScope", () => new Scope());
+}
+/**
+* Either creates a new active scope, or sets the given scope as active scope in the given callback.
+*/
+function withScope(...rest) {
+	const carrier = getMainCarrier();
+	const acs = getAsyncContextStrategy(carrier);
+	if (rest.length === 2) {
+		const [scope, callback] = rest;
+		if (!scope) return acs.withScope(callback);
+		return acs.withSetScope(scope, callback);
+	}
+	return acs.withScope(rest[0]);
+}
+/**
+* Get the currently active client.
+*/
+function getClient() {
+	return getCurrentScope().getClient();
+}
+/**
+* Get a trace context for the given scope.
+*/
+function getTraceContextFromScope(scope) {
+	const externalContext = getExternalPropagationContext();
+	if (externalContext) return {
+		trace_id: externalContext.traceId,
+		span_id: externalContext.spanId
+	};
+	const { traceId, parentSpanId, propagationSpanId } = scope.getPropagationContext();
+	const traceContext = {
+		trace_id: traceId,
+		span_id: propagationSpanId || generateSpanId()
+	};
+	if (parentSpanId) traceContext.parent_span_id = parentSpanId;
+	return traceContext;
+}
+
+const Q="angular.version",Ca="culture.locale",qa="culture.timezone",wl="http.response.body.size",Ml="http.response.status_code",tm="react.version",ub="sentry.environment",_b="sentry.exclusive_time",Ab="sentry.kind",Vb="sentry.op",Wb="sentry.origin",Jb="sentry.profiler_id",Xb="sentry.profile_id",eg="sentry.release",og="sentry.sdk.integrations",lg="sentry.sdk.name",pg="sentry.sdk.version",cg="sentry.segment.id",ug="sentry.segment.name",mg="sentry.segment.name.source",kg="sentry.status.message",wg="sentry.trace_lifecycle",zg="server.address",ey="state.type",Hy="url.path",r_="user.email",m_="user.id",b_="user.ip_address",g_="user.name";
+
+// src/semanticAttributes.ts
+/**
+* Attributes that holds the sample rate that was locally applied to a span.
+* If this attribute is not defined, it means that the span inherited a sampling decision.
+*
+* NOTE: Is only defined on root spans.
+*/
+const SEMANTIC_ATTRIBUTE_SENTRY_SAMPLE_RATE = "sentry.sample_rate";
+/** The unit of a measurement, which may be stored as a TimedEvent. */
+const SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_UNIT = "sentry.measurement_unit";
+/** The value of a measurement, which may be stored as a TimedEvent. */
+const SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_VALUE = "sentry.measurement_value";
+/**
+* A custom span name set by users guaranteed to be taken over any automatically
+* inferred name. This attribute is removed before the span is sent.
+*
+* @internal only meant for internal SDK usage
+* @hidden
+*/
+const SEMANTIC_ATTRIBUTE_SENTRY_CUSTOM_SPAN_NAME = "sentry.custom_span_name";
+
+// src/types/spanStatus.ts
+const SPAN_STATUS_TYPES = [
+	"ok",
+	"deadline_exceeded",
+	"unauthenticated",
+	"permission_denied",
+	"not_found",
+	"resource_exhausted",
+	"invalid_argument",
+	"unimplemented",
+	"unavailable",
+	"internal_error",
+	"unknown_error",
+	"cancelled",
+	"already_exists",
+	"failed_precondition",
+	"aborted",
+	"out_of_range",
+	"data_loss"
+];
+
+function isStatusErrorMessageValid(message) {
+	return message !== "ok" && SPAN_STATUS_TYPES.includes(message);
+}
+
+// src/utils/weakRef.ts
+/**
+* Creates a weak reference to an object if WeakRef is available,
+* otherwise returns the object directly.
+*
+* This is useful for breaking circular references while maintaining
+* compatibility with environments that don't support WeakRef (e.g., older browsers).
+*
+* @param value - The object to create a weak reference to
+* @returns A WeakRef wrapper if available, or the original object as fallback
+*/
+function makeWeakRef(value) {
+	try {
+		const WeakRefImpl = GLOBAL_OBJ.WeakRef;
+		if (typeof WeakRefImpl === "function") return new WeakRefImpl(value);
+	} catch {}
+	return value;
+}
+/**
+* Resolves a potentially weak reference, returning the underlying object
+* or undefined if the reference has been garbage collected.
+*
+* @param ref - A MaybeWeakRef or undefined
+* @returns The referenced object, or undefined if GC'd or ref was undefined
+*/
+function derefWeakRef(ref) {
+	if (!ref) return;
+	if (typeof ref === "object" && "deref" in ref && typeof ref.deref === "function") try {
+		return ref.deref();
+	} catch {
+		return;
+	}
+	return ref;
+}
+
+// src/tracing/utils.ts
+const SCOPE_ON_START_SPAN_FIELD = "_sentryScope";
+const ISOLATION_SCOPE_ON_START_SPAN_FIELD = "_sentryIsolationScope";
+const TRACER_PROVIDER_SPAN_FIELD = Symbol.for("sentry.tracerProviderSpan");
+/** Store the scope & isolation scope for a span, which can the be used when it is finished. */
+function setCapturedScopesOnSpan(span, scope, isolationScope) {
+	if (span) {
+		addNonEnumerableProperty(span, ISOLATION_SCOPE_ON_START_SPAN_FIELD, makeWeakRef(isolationScope));
+		addNonEnumerableProperty(span, SCOPE_ON_START_SPAN_FIELD, scope);
+	}
+}
+/**
+* Grabs the scope and isolation scope off a span that were active when the span was started.
+* If WeakRef was used and scopes have been garbage collected, returns undefined for those scopes.
+*/
+function getCapturedScopesOnSpan(span) {
+	const spanWithScopes = span;
+	return {
+		scope: spanWithScopes[SCOPE_ON_START_SPAN_FIELD],
+		isolationScope: derefWeakRef(spanWithScopes[ISOLATION_SCOPE_ON_START_SPAN_FIELD])
+	};
+}
+/**
+* Mark a span as created by the `SentryTracerProvider` (via the OTel tracer). Set by `SentryTracer`
+* on every span it creates; read by `SentrySpan.end()` to seal the span against further writes once
+* it has ended, mirroring OTel SDK spans (which are immutable after `end()`).
+*/
+function markSpanAsTracerProviderSpan(span) {
+	addNonEnumerableProperty(span, TRACER_PROVIDER_SPAN_FIELD, true);
+}
+/** Whether a span was created by the `SentryTracerProvider` (see {@link markSpanAsTracerProviderSpan}). */
+function spanIsTracerProviderSpan(span) {
+	return span[TRACER_PROVIDER_SPAN_FIELD] === true;
+}
+
+// src/utils/baggage.ts
+const SENTRY_BAGGAGE_KEY_PREFIX = "sentry-";
+/**
+* Takes a baggage header and turns it into Dynamic Sampling Context, by extracting all the "sentry-" prefixed values
+* from it.
+*
+* @param baggageHeader A very bread definition of a baggage header as it might appear in various frameworks.
+* @returns The Dynamic Sampling Context that was found on `baggageHeader`, if there was any, `undefined` otherwise.
+*/
+function baggageHeaderToDynamicSamplingContext(baggageHeader) {
+	const baggageObject = parseBaggageHeader(baggageHeader);
+	if (!baggageObject) return;
+	const dynamicSamplingContext = Object.entries(baggageObject).reduce((acc, [key, value]) => {
+		if (key.startsWith("sentry-")) {
+			const nonPrefixedKey = key.slice(7);
+			acc[nonPrefixedKey] = value;
+		}
+		return acc;
+	}, {});
+	if (Object.keys(dynamicSamplingContext).length > 0) return dynamicSamplingContext;
+	else return;
+}
+/**
+* Turns a Dynamic Sampling Object into a baggage header by prefixing all the keys on the object with "sentry-".
+*
+* @param dynamicSamplingContext The Dynamic Sampling Context to turn into a header. For convenience and compatibility
+* with the `getDynamicSamplingContext` method on the Transaction class ,this argument can also be `undefined`. If it is
+* `undefined` the function will return `undefined`.
+* @returns a baggage header, created from `dynamicSamplingContext`, or `undefined` either if `dynamicSamplingContext`
+* was `undefined`, or if `dynamicSamplingContext` didn't contain any values.
+*/
+function dynamicSamplingContextToSentryBaggageHeader(dynamicSamplingContext) {
+	if (!dynamicSamplingContext) return;
+	return objectToBaggageHeader(Object.entries(dynamicSamplingContext).reduce((acc, [dscKey, dscValue]) => {
+		if (dscValue) acc[`${SENTRY_BAGGAGE_KEY_PREFIX}${dscKey}`] = dscValue;
+		return acc;
+	}, {}));
+}
+/**
+* Take a baggage header and parse it into an object.
+*/
+function parseBaggageHeader(baggageHeader) {
+	if (!baggageHeader || !isString(baggageHeader) && !Array.isArray(baggageHeader)) return;
+	if (Array.isArray(baggageHeader)) return baggageHeader.reduce((acc, curr) => {
+		const currBaggageObject = baggageHeaderToObject(curr);
+		Object.entries(currBaggageObject).forEach(([key, value]) => {
+			acc[key] = value;
+		});
+		return acc;
+	}, {});
+	return baggageHeaderToObject(baggageHeader);
+}
+/**
+* Will parse a baggage header, which is a simple key-value map, into a flat object.
+*
+* @param baggageHeader The baggage header to parse.
+* @returns a flat object containing all the key-value pairs from `baggageHeader`.
+*/
+function baggageHeaderToObject(baggageHeader) {
+	return baggageHeader.split(",").map((baggageEntry) => {
+		const eqIdx = baggageEntry.indexOf("=");
+		if (eqIdx === -1) return [];
+		return [baggageEntry.slice(0, eqIdx), baggageEntry.slice(eqIdx + 1)].map((keyOrValue) => {
+			try {
+				return decodeURIComponent(keyOrValue.trim());
+			} catch {
+				return;
+			}
+		});
+	}).reduce((acc, [key, value]) => {
+		if (key && value) acc[key] = value;
+		return acc;
+	}, {});
+}
+/**
+* Turns a flat object (key-value pairs) into a baggage header, which is also just key-value pairs.
+*
+* @param object The object to turn into a baggage header.
+* @returns a baggage header string, or `undefined` if the object didn't have any values, since an empty baggage header
+* is not spec compliant.
+*/
+function objectToBaggageHeader(object) {
+	if (Object.keys(object).length === 0) return;
+	return Object.entries(object).reduce((baggageHeader, [objectKey, objectValue], currentIndex) => {
+		const baggageEntry = `${encodeURIComponent(objectKey)}=${encodeURIComponent(objectValue)}`;
+		const newBaggageHeader = currentIndex === 0 ? baggageEntry : `${baggageHeader},${baggageEntry}`;
+		if (newBaggageHeader.length > 8192) {
+			DEBUG_BUILD$1 && debug$1.warn(`Not adding key: ${objectKey} with val: ${objectValue} to baggage header due to exceeding baggage size limits.`);
+			return baggageHeader;
+		} else return newBaggageHeader;
+	}, "");
+}
+
+// src/utils/dsn.ts
+/** Regular expression used to extract org ID from a DSN host. */
+const ORG_ID_REGEX = /^o(\d+)\./;
+/** Regular expression used to parse a Dsn. */
+const DSN_REGEX = /^(?:(\w+):)\/\/(?:(\w+)(?::(\w+)?)?@)((?:\[[:.%\w]+\]|[\w.-]+))(?::(\d+))?\/(.+)/;
+function isValidProtocol(protocol) {
+	return protocol === "http" || protocol === "https";
+}
+/**
+* Renders the string representation of this Dsn.
+*
+* By default, this will render the public representation without the password
+* component. To get the deprecated private representation, set `withPassword`
+* to true.
+*
+* @param withPassword When set to true, the password will be included.
+*/
+function dsnToString(dsn, withPassword = false) {
+	const { host, path, pass, port, projectId, protocol, publicKey } = dsn;
+	return `${protocol}://${publicKey}${withPassword && pass ? `:${pass}` : ""}@${host}${port ? `:${port}` : ""}/${path ? `${path}/` : path}${projectId}`;
+}
+/**
+* Parses a Dsn from a given string.
+*
+* @param str A Dsn as string
+* @returns Dsn as DsnComponents or undefined if @param str is not a valid DSN string
+*/
+function dsnFromString(str) {
+	const match = DSN_REGEX.exec(str);
+	if (!match) {
+		consoleSandbox(() => {
+			console.error(`Invalid Sentry Dsn: ${str}`);
+		});
+		return;
+	}
+	const [protocol, publicKey, pass = "", host = "", port = "", lastPath = ""] = match.slice(1);
+	let path = "";
+	let projectId = lastPath;
+	const split = projectId.split("/");
+	if (split.length > 1) {
+		path = split.slice(0, -1).join("/");
+		projectId = split.pop();
+	}
+	if (projectId) {
+		const projectMatch = projectId.match(/^\d+/);
+		if (projectMatch) projectId = projectMatch[0];
+	}
+	return dsnFromComponents({
+		host,
+		pass,
+		path,
+		projectId,
+		port,
+		protocol,
+		publicKey
+	});
+}
+function dsnFromComponents(components) {
+	return {
+		protocol: components.protocol,
+		publicKey: components.publicKey || "",
+		pass: components.pass || "",
+		host: components.host,
+		port: components.port || "",
+		path: components.path || "",
+		projectId: components.projectId
+	};
+}
+function validateDsn(dsn) {
+	if (!DEBUG_BUILD$1) return true;
+	const { port, projectId, protocol } = dsn;
+	if ([
+		"protocol",
+		"publicKey",
+		"host",
+		"projectId"
+	].find((component) => {
+		if (!dsn[component]) {
+			debug$1.error(`Invalid Sentry Dsn: ${component} missing`);
+			return true;
+		}
+		return false;
+	})) return false;
+	if (!projectId.match(/^\d+$/)) {
+		debug$1.error(`Invalid Sentry Dsn: Invalid projectId ${projectId}`);
+		return false;
+	}
+	if (!isValidProtocol(protocol)) {
+		debug$1.error(`Invalid Sentry Dsn: Invalid protocol ${protocol}`);
+		return false;
+	}
+	if (port && isNaN(parseInt(port, 10))) {
+		debug$1.error(`Invalid Sentry Dsn: Invalid port ${port}`);
+		return false;
+	}
+	return true;
+}
+/**
+* Extract the org ID from a DSN host.
+*
+* @param host The host from a DSN
+* @returns The org ID if found, undefined otherwise
+*/
+function extractOrgIdFromDsnHost(host) {
+	return host.match(ORG_ID_REGEX)?.[1];
+}
+/**
+*  Returns the organization ID of the client.
+*
+*  The organization ID is extracted from the DSN. If the client options include a `orgId`, this will always take precedence.
+*/
+function extractOrgIdFromClient(client) {
+	const options = client.getOptions();
+	const { host } = client.getDsn() || {};
+	let org_id;
+	if (options.orgId) org_id = String(options.orgId);
+	else if (host) org_id = extractOrgIdFromDsnHost(host);
+	return org_id;
+}
+/**
+* Creates a valid Sentry Dsn object, identifying a Sentry instance and project.
+* @returns a valid DsnComponents object or `undefined` if @param from is an invalid DSN source
+*/
+function makeDsn(from) {
+	const components = typeof from === "string" ? dsnFromString(from) : dsnFromComponents(from);
+	if (!components || !validateDsn(components)) return;
+	return components;
+}
+
+// src/utils/parseSampleRate.ts
+/**
+* Parse a sample rate from a given value.
+* This will either return a boolean or number sample rate, if the sample rate is valid (between 0 and 1).
+* If a string is passed, we try to convert it to a number.
+*
+* Any invalid sample rate will return `undefined`.
+*/
+function parseSampleRate(sampleRate) {
+	if (typeof sampleRate === "boolean") return Number(sampleRate);
+	const rate = typeof sampleRate === "string" ? parseFloat(sampleRate) : sampleRate;
+	if (typeof rate !== "number" || isNaN(rate) || rate < 0 || rate > 1) return;
+	return rate;
+}
+
+// src/utils/tracing.ts
+const TRACEPARENT_REGEXP = /* @__PURE__ */ new RegExp("^[ \\t]*([0-9a-f]{32})?-?([0-9a-f]{16})?-?([01])?[ \\t]*$");
+/**
+* Extract transaction context data from a `sentry-trace` header.
+*
+* This is terrible naming but the function has nothing to do with the W3C traceparent header.
+* It can only parse the `sentry-trace` header and extract the "trace parent" data.
+*
+* @param traceparent Traceparent string
+*
+* @returns Object containing data from the header, or undefined if traceparent string is malformed
+*/
+function extractTraceparentData(traceparent) {
+	if (!traceparent) return;
+	const matches = traceparent.match(TRACEPARENT_REGEXP);
+	if (!matches) return;
+	let parentSampled;
+	if (matches[3] === "1") parentSampled = true;
+	else if (matches[3] === "0") parentSampled = false;
+	return {
+		traceId: matches[1],
+		parentSampled,
+		parentSpanId: matches[2]
+	};
+}
+/**
+* Whether a propagation context continues an incoming trace, rather than being the head of a new one.
+*
+* A valid `sentry-trace` header always has a span id, so continuing it sets `parentSpanId`. A header
+* with only a trace id is invalid and does not count. `dsc` is checked as well, because a frozen DSC
+* carries the trace id, so the trace id must be kept even without a parent span id.
+*/
+function isContinuingTrace(propagationContext) {
+	return !!propagationContext.parentSpanId || !!propagationContext.dsc;
+}
+/**
+* Create a propagation context from incoming headers or
+* creates a minimal new one if the headers are undefined.
+*/
+function propagationContextFromHeaders(sentryTrace, baggage) {
+	const traceparentData = extractTraceparentData(sentryTrace);
+	const dynamicSamplingContext = baggageHeaderToDynamicSamplingContext(baggage);
+	if (!traceparentData?.traceId) return {
+		traceId: generateTraceId(),
+		sampleRand: safeMathRandom()
+	};
+	const sampleRand = getSampleRandFromTraceparentAndDsc(traceparentData, dynamicSamplingContext);
+	if (dynamicSamplingContext) dynamicSamplingContext.sample_rand = sampleRand.toString();
+	const { traceId, parentSpanId, parentSampled } = traceparentData;
+	return {
+		traceId,
+		parentSpanId,
+		sampled: parentSampled,
+		dsc: dynamicSamplingContext,
+		sampleRand
+	};
+}
+/**
+* Create sentry-trace header from span context values.
+*/
+function generateSentryTraceHeader(traceId = generateTraceId(), spanId = generateSpanId(), sampled) {
+	let sampledString = "";
+	if (sampled !== void 0) sampledString = sampled ? "-1" : "-0";
+	return `${traceId}-${spanId}${sampledString}`;
+}
+/**
+* Creates a W3C traceparent header from the given trace and span ids.
+*/
+function generateTraceparentHeader(traceId = generateTraceId(), spanId = generateSpanId(), sampled) {
+	return `00-${traceId}-${spanId}-${sampled ? "01" : "00"}`;
+}
+/**
+* Given any combination of an incoming trace, generate a sample rand based on its defined semantics.
+*
+* Read more: https://develop.sentry.dev/sdk/telemetry/traces/#propagated-random-value
+*/
+function getSampleRandFromTraceparentAndDsc(traceparentData, dsc) {
+	const parsedSampleRand = parseSampleRate(dsc?.sample_rand);
+	if (parsedSampleRand !== void 0) return parsedSampleRand;
+	const parsedSampleRate = parseSampleRate(dsc?.sample_rate);
+	if (parsedSampleRate && traceparentData?.parentSampled !== void 0) return traceparentData.parentSampled ? safeMathRandom() * parsedSampleRate : parsedSampleRate + safeMathRandom() * (1 - parsedSampleRate);
+	else return safeMathRandom();
+}
+/**
+* Determines whether a new trace should be continued based on the provided baggage org ID and the client's `strictTraceContinuation` option.
+* If the trace should not be continued, a new trace will be started.
+*
+* The result is dependent on the `strictTraceContinuation` option in the client.
+* See https://develop.sentry.dev/sdk/telemetry/traces/#stricttracecontinuation
+*/
+function shouldContinueTrace(client, baggageOrgId) {
+	const clientOrgId = extractOrgIdFromClient(client);
+	if (baggageOrgId && clientOrgId && baggageOrgId !== clientOrgId) {
+		DEBUG_BUILD$1 && debug$1.log(`Won't continue trace because org IDs don't match (incoming baggage: ${baggageOrgId}, SDK options: ${clientOrgId})`);
+		return false;
+	}
+	if (client.getOptions().strictTraceContinuation || false) {
+		if (baggageOrgId && !clientOrgId || !baggageOrgId && clientOrgId) {
+			DEBUG_BUILD$1 && debug$1.log(`Starting a new trace because strict trace continuation is enabled but one org ID is missing (incoming baggage: ${baggageOrgId}, Sentry client: ${clientOrgId})`);
+			return false;
+		}
+	}
+	return true;
+}
+
+// src/utils/spanOnScope.ts
+const SCOPE_SPAN_FIELD = "span";
+/**
+* Set the active span for a given scope.
+* NOTE: This should NOT be used directly, but is only used internally by the trace methods.
+*/
+function _setSpanForScope(scope, span) {
+	if (span) scope.refs[SCOPE_SPAN_FIELD] = makeWeakRef(span);
+	else delete scope.refs[SCOPE_SPAN_FIELD];
+}
+/**
+* Get the active span for a given scope.
+* NOTE: This should NOT be used directly, but is only used internally by the trace methods.
+*/
+function _getSpanForScope(scope) {
+	return derefWeakRef(scope.refs[SCOPE_SPAN_FIELD]);
+}
+
+/**
+* Convert a span to a trace context, which can be sent as the `trace` context in an event.
+* By default, this will only include trace_id, span_id & parent_span_id.
+* If `includeAllData` is true, it will also include data, op, status & origin.
+*/
+function spanToTransactionTraceContext(span) {
+	const { spanId: span_id, traceId: trace_id } = span.spanContext();
+	const { data, op, parent_span_id, status, origin, links } = spanToStaticSpanJSON(span);
+	return {
+		parent_span_id,
+		span_id,
+		trace_id,
+		data,
+		op,
+		status,
+		origin,
+		links
+	};
+}
+/**
+* Convert a span to a trace context, which can be sent as the `trace` context in a non-transaction event.
+*/
+function spanToTraceContext(span) {
+	const { spanId, traceId: trace_id, isRemote } = span.spanContext();
+	const parent_span_id = isRemote ? spanId : spanToStaticSpanJSON(span).parent_span_id;
+	const scope = getCapturedScopesOnSpan(span).scope;
+	return {
+		parent_span_id,
+		span_id: isRemote ? scope?.getPropagationContext().propagationSpanId || generateSpanId() : spanId,
+		trace_id
+	};
+}
+/**
+* Convert a Span to a Sentry trace header.
+*/
+function spanToTraceHeader(span) {
+	const { traceId, spanId } = span.spanContext();
+	const sampled = spanIsSampled(span);
+	return generateSentryTraceHeader(traceId, spanId, sampled);
+}
+/**
+* Convert a Span to a W3C traceparent header.
+*/
+function spanToTraceparentHeader(span) {
+	const { traceId, spanId } = span.spanContext();
+	const sampled = spanIsSampled(span);
+	return generateTraceparentHeader(traceId, spanId, sampled);
+}
+/**
+*  Converts the span links array to a flattened version to be sent within an envelope.
+*
+*  If the links array is empty, it returns `undefined` so the empty value can be dropped before it's sent.
+*/
+function convertSpanLinksForEnvelope(links) {
+	if (links && links.length > 0) return links.map(({ context: { spanId, traceId, traceFlags, ...restContext }, attributes }) => ({
+		span_id: spanId,
+		trace_id: traceId,
+		sampled: traceFlags === 1,
+		attributes,
+		...restContext
+	}));
+	else return;
+}
+/**
+* Converts the span links array to a flattened version with serialized attributes for V2 spans.
+*
+* If the links array is empty, it returns `undefined` so the empty value can be dropped before it's sent.
+*/
+function getStreamedSpanLinks(links) {
+	if (links?.length) return links.map(({ context: { spanId, traceId, traceFlags }, attributes }) => ({
+		span_id: spanId,
+		trace_id: traceId,
+		sampled: traceFlags === 1,
+		attributes
+	}));
+	else return;
+}
+/**
+* Convert a span time input into a timestamp in seconds.
+*/
+function spanTimeInputToSeconds(input) {
+	if (typeof input === "number") return ensureTimestampInSeconds(input);
+	if (Array.isArray(input)) return input[0] + input[1] / 1e9;
+	if (input instanceof Date) return ensureTimestampInSeconds(input.getTime());
+	return timestampInSeconds();
+}
+/**
+* Converts a timestamp to second, if it was in milliseconds, or keeps it as second.
+*/
+function ensureTimestampInSeconds(timestamp) {
+	return timestamp > 9999999999 ? timestamp / 1e3 : timestamp;
+}
+/**
+* Convert an OpenTelemetry time input into a timestamp in seconds.
+*
+* OpenTelemetry numbers are always milliseconds, either since the epoch or since the performance time origin
+* (`performance.now()`).
+*/
+function otelTimeInputToSeconds(input) {
+	if (typeof input !== "number") return spanTimeInputToSeconds(input);
+	if (input < 1e12) return performanceTimeToSeconds(input) ?? timestampInSeconds();
+	return input / 1e3;
+}
+/**
+* Convert a span to a static JSON representation.
+*/
+function spanToStaticSpanJSON(span) {
+	if (spanIsSentrySpan(span)) return span.getStaticSpanJSON();
+	const { spanId: span_id, traceId: trace_id } = span.spanContext();
+	if (spanIsOpenTelemetrySdkTraceBaseSpan(span)) {
+		const { attributes, startTime, name, endTime, status, links } = span;
+		return {
+			span_id,
+			trace_id,
+			data: attributes,
+			description: name,
+			parent_span_id: getOtelParentSpanId(span),
+			start_timestamp: spanTimeInputToSeconds(startTime),
+			timestamp: spanTimeInputToSeconds(endTime) || void 0,
+			status: getStatusMessage(status),
+			op: attributes[Vb],
+			origin: attributes[Wb],
+			links: convertSpanLinksForEnvelope(links)
+		};
+	}
+	return {
+		span_id,
+		trace_id,
+		start_timestamp: 0,
+		status: "ok",
+		data: {}
+	};
+}
+/**
+* Convert a span to a JSON representation.
+*/
+function spanToJSON(span) {
+	if (spanIsSentrySpan(span)) return span.getSpanJSON();
+	const { spanId: span_id, traceId: trace_id } = span.spanContext();
+	if (spanIsOpenTelemetrySdkTraceBaseSpan(span)) {
+		const { attributes, startTime, name, endTime, status, links } = span;
+		return {
+			name,
+			span_id,
+			trace_id,
+			parent_span_id: getOtelParentSpanId(span),
+			start_timestamp: spanTimeInputToSeconds(startTime),
+			end_timestamp: spanTimeInputToSeconds(endTime) || void 0,
+			is_segment: spanIsSegment(span),
+			status: getSimpleStatus(status),
+			attributes: addStatusMessageAttribute(attributes, status),
+			links: getStreamedSpanLinks(links)
+		};
+	}
+	return {
+		span_id,
+		trace_id,
+		start_timestamp: 0,
+		name: "",
+		status: "ok",
+		is_segment: spanIsSegment(span),
+		attributes: {}
+	};
+}
+/**
+* In preparation for the next major of OpenTelemetry, we want to support
+* looking up the parent span id according to the new API
+* In OTel v1, the parent span id is accessed as `parentSpanId`
+* In OTel v2, the parent span id is accessed as `spanId` on the `parentSpanContext`
+*/
+function getOtelParentSpanId(span) {
+	return "parentSpanId" in span ? span.parentSpanId : "parentSpanContext" in span ? span.parentSpanContext?.spanId : void 0;
+}
+/**
+* Converts a {@link StreamedSpanJSON} to a {@link SerializedSpan}.
+* This is the final serialized span format that is sent to Sentry.
+* The returned serilaized spans must not be consumed by users or SDK integrations.
+*/
+function streamedSpanJsonToSerializedSpan(spanJson) {
+	return {
+		...spanJson,
+		end_timestamp: spanJson.end_timestamp ?? spanJson.start_timestamp,
+		attributes: serializeAttributes(spanJson.attributes),
+		links: spanJson.links?.map((link) => ({
+			...link,
+			attributes: serializeAttributes(link.attributes)
+		}))
+	};
+}
+function spanIsOpenTelemetrySdkTraceBaseSpan(span) {
+	const castSpan = span;
+	return !!castSpan.attributes && !!castSpan.startTime && !!castSpan.name && !!castSpan.endTime && !!castSpan.status;
+}
+/**
+* Sadly, due to circular dependency checks we cannot actually import the Span class here and check for instanceof.
+* :( So instead we approximate this by checking if it has the `getSpanJSON` method.
+*/
+function spanIsSentrySpan(span) {
+	return typeof span.getSpanJSON === "function";
+}
+/**
+* Returns true if a span is sampled.
+* In most cases, you should just use `span.isRecording()` instead.
+* However, this has a slightly different semantic, as it also returns false if the span is finished.
+* So in the case where this distinction is important, use this method.
+*/
+function spanIsSampled(span) {
+	const { traceFlags } = span.spanContext();
+	return traceFlags === 1;
+}
+/** Get the status message to use for a JSON representation of a span. */
+function getStatusMessage(status) {
+	if (!status || status.code === 0) return "ok";
+	if (status.code === 1) return "ok";
+	return status.message && isStatusErrorMessageValid(status.message) ? status.message : "internal_error";
+}
+/**
+* Convert the various statuses to the simple ones expected by Sentry for streamed spans ('ok' is default).
+*/
+function getSimpleStatus(status) {
+	return !status || status.code === 1 || status.code === 0 || status.message === "cancelled" ? "ok" : "error";
+}
+/**
+* Returns the span's attributes with the SENTRY_STATUS_MESSAGE attribute added
+* if the span has an error status message worth preserving.
+*
+* An explicitly set attribute is never overwritten.
+*/
+function addStatusMessageAttribute(attributes, status) {
+	const statusMessage = getSimpleStatus(status) === "error" ? status?.message : void 0;
+	return {
+		...statusMessage && { [kg]: statusMessage },
+		...attributes
+	};
+}
+const CHILD_SPANS_FIELD = "_sentryChildSpans";
+const ROOT_SPAN_FIELD = "_sentryRootSpan";
+/**
+* Adds an opaque child span reference to a span.
+*/
+function addChildSpanToSpan(span, childSpan) {
+	const rootSpan = span[ROOT_SPAN_FIELD] || span;
+	addNonEnumerableProperty(childSpan, ROOT_SPAN_FIELD, rootSpan);
+	childSpan.setAttribute(mg, void 0);
+	if (!spanIsSampled(span)) return;
+	if (!span.isRecording() && !rootSpan.isRecording()) return;
+	if (span[CHILD_SPANS_FIELD]) span[CHILD_SPANS_FIELD].add(childSpan);
+	else addNonEnumerableProperty(span, CHILD_SPANS_FIELD, /* @__PURE__ */ new Set([childSpan]));
+}
+/**
+* Returns an array of the given span and all of its descendants.
+*/
+function getSpanDescendants(span) {
+	const resultSet = /* @__PURE__ */ new Set();
+	function addSpanChildren(span) {
+		if (resultSet.has(span)) return;
+		else if (spanIsSampled(span)) {
+			resultSet.add(span);
+			const childSpans = span[CHILD_SPANS_FIELD] ? Array.from(span[CHILD_SPANS_FIELD]) : [];
+			for (const childSpan of childSpans) addSpanChildren(childSpan);
+		}
+	}
+	addSpanChildren(span);
+	return Array.from(resultSet);
+}
+/**
+* Returns the root span of a given span.
+*/
+const getRootSpan = INTERNAL_getSegmentSpan;
+/**
+* Returns the segment span of a given span.
+*/
+function INTERNAL_getSegmentSpan(span) {
+	return span[ROOT_SPAN_FIELD] || span;
+}
+/**
+* Whether the given span is the segment span, i.e. it has no parent within its trace.
+*/
+function spanIsSegment(span) {
+	return span === INTERNAL_getSegmentSpan(span);
+}
+/**
+* Returns the currently active span.
+*/
+function getActiveSpan$2(scope) {
+	const carrier = getMainCarrier();
+	const acs = getAsyncContextStrategy(carrier);
+	if (acs.getActiveSpan) return acs.getActiveSpan(scope);
+	return _getSpanForScope(scope || getCurrentScope());
+}
+/**
+* Sets `sentry.segment.name.source` only when `span` is the segment span.
+* No-op for child spans — the attribute must exclusively live on the segment.
+*/
+function INTERNAL_setSegmentNameSourceIfSegment(span, source) {
+	if (spanIsSegment(span)) span.setAttribute(mg, source);
+}
+
+// src/utils/hasSpansEnabled.ts
+/**
+* Determines if span recording is currently enabled.
+*
+* Spans are recorded when at least one of `tracesSampleRate` and `tracesSampler`
+* is defined in the SDK config. This function does not make any assumption about
+* sampling decisions, it only checks if the SDK is configured to record spans.
+*
+* Important: This function only determines if span recording is enabled. Trace
+* continuation and propagation is separately controlled and not covered by this function.
+* If this function returns `false`, traces can still be propagated (which is what
+* we refer to by "Tracing without Performance")
+* @see https://develop.sentry.dev/sdk/telemetry/traces/tracing-without-performance/
+*
+* @param maybeOptions An SDK options object to be passed to this function.
+* If this option is not provided, the function will use the current client's options.
+*/
+function hasSpansEnabled(maybeOptions) {
+	if (typeof __SENTRY_TRACING__ === "boolean" && !__SENTRY_TRACING__) return false;
+	const options = maybeOptions || getClient()?.getOptions();
+	return !!options && (options.tracesSampleRate != null || !!options.tracesSampler);
+}
+
+// src/utils/should-ignore-span.ts
+function logIgnoredSpan(droppedSpan) {
+	debug$1.log(`Ignoring span ${droppedSpan.op} - ${droppedSpan.description} because it matches \`ignoreSpans\`.`);
+}
+/**
+* Check if a span should be ignored based on the ignoreSpans configuration.
+*/
+function shouldIgnoreSpan(span, ignoreSpans) {
+	if (!ignoreSpans?.length) return false;
+	for (const pattern of ignoreSpans) {
+		if (isStringOrRegExp(pattern)) {
+			if (span.description && isMatchingPattern(span.description, pattern)) {
+				DEBUG_BUILD$1 && logIgnoredSpan(span);
+				return true;
+			}
+			continue;
+		}
+		const hasAttributes = !!pattern.attributes && Object.keys(pattern.attributes).length > 0;
+		if (!pattern.name && !pattern.op && !hasAttributes) continue;
+		const nameMatches = pattern.name ? span.description && isMatchingPattern(span.description, pattern.name) : true;
+		const opMatches = pattern.op ? span.op && isMatchingPattern(span.op, pattern.op) : true;
+		const attrsMatch = pattern.attributes ? Object.entries(pattern.attributes).every(([key, valuePattern]) => _matchesAttributeValue(span.attributes?.[key], valuePattern)) : true;
+		if (nameMatches && opMatches && attrsMatch) {
+			DEBUG_BUILD$1 && logIgnoredSpan(span);
+			return true;
+		}
+	}
+	return false;
+}
+function _matchesAttributeValue(actual, pat) {
+	if (typeof actual === "string" && (typeof pat === "string" || pat instanceof RegExp)) return isMatchingPattern(actual, pat);
+	if (Array.isArray(actual) && Array.isArray(pat)) return actual.length === pat.length && actual.every((v, i) => v === pat[i]);
+	return actual === pat;
+}
+/**
+* Takes a list of spans, and a span that was dropped, and re-parents the child spans of the dropped span to the parent of the dropped span, if possible.
+* This mutates the spans array in place!
+*/
+function reparentChildSpans(spans, dropSpan) {
+	const droppedSpanParentId = dropSpan.parent_span_id;
+	const droppedSpanId = dropSpan.span_id;
+	if (!droppedSpanParentId) return;
+	for (const span of spans) if (span.parent_span_id === droppedSpanId) span.parent_span_id = droppedSpanParentId;
+}
+function isStringOrRegExp(value) {
+	return typeof value === "string" || value instanceof RegExp;
+}
+
+// src/integration.ts
+const installedIntegrations = [];
+/**
+* Remove duplicates from the given array, preferring the last instance of any duplicate. Not guaranteed to
+* preserve the order of integrations in the array.
+*
+* @private
+*/
+function filterDuplicates(integrations) {
+	const integrationsByName = {};
+	integrations.forEach((currentInstance) => {
+		const { name } = currentInstance;
+		const existingInstance = integrationsByName[name];
+		if (existingInstance && !existingInstance.isDefaultInstance && currentInstance.isDefaultInstance) return;
+		integrationsByName[name] = currentInstance;
+	});
+	return Object.values(integrationsByName);
+}
+/** Gets integrations to install */
+function getIntegrationsToSetup(options) {
+	const defaultIntegrations = options.defaultIntegrations || [];
+	const userIntegrations = options.integrations;
+	defaultIntegrations.forEach((integration) => {
+		integration.isDefaultInstance = true;
+	});
+	let integrations;
+	if (Array.isArray(userIntegrations)) integrations = [...defaultIntegrations, ...userIntegrations];
+	else if (typeof userIntegrations === "function") {
+		const resolvedUserIntegrations = userIntegrations(defaultIntegrations);
+		integrations = Array.isArray(resolvedUserIntegrations) ? resolvedUserIntegrations : [resolvedUserIntegrations];
+	} else integrations = defaultIntegrations;
+	return filterDuplicates(integrations);
+}
+/**
+* Given a list of integration instances this installs them all. When `withDefaults` is set to `true` then all default
+* integrations are added unless they were already provided before.
+* @param integrations array of integration instances
+* @param withDefault should enable default integrations
+*/
+function setupIntegrations(client, integrations) {
+	const integrationIndex = {};
+	integrations.forEach((integration) => {
+		if (integration?.beforeSetup) integration.beforeSetup(client);
+	});
+	integrations.forEach((integration) => {
+		if (integration) setupIntegration(client, integration, integrationIndex);
+	});
+	return integrationIndex;
+}
+/**
+* Execute the `afterAllSetup` hooks of the given integrations.
+*/
+function afterSetupIntegrations(client, integrations) {
+	for (const integration of integrations) if (integration?.afterAllSetup) integration.afterAllSetup(client);
+}
+/** Setup a single integration.  */
+function setupIntegration(client, integration, integrationIndex) {
+	if (integrationIndex[integration.name]) {
+		DEBUG_BUILD$1 && debug$1.log(`Integration skipped because it was already installed: ${integration.name}`);
+		return;
+	}
+	integrationIndex[integration.name] = integration;
+	if (!installedIntegrations.includes(integration.name) && typeof integration.setupOnce === "function") {
+		integration.setupOnce();
+		installedIntegrations.push(integration.name);
+	}
+	if (integration.setup && typeof integration.setup === "function") integration.setup(client);
+	if (typeof integration.preprocessEvent === "function") {
+		const callback = integration.preprocessEvent.bind(integration);
+		client.on("preprocessEvent", (event, hint) => callback(event, hint, client));
+	}
+	if (typeof integration.processEvent === "function") {
+		const callback = integration.processEvent.bind(integration);
+		const processor = Object.assign((event, hint) => callback(event, hint, client), { id: integration.name });
+		client.addEventProcessor(processor);
+	}
+	["processSpan", "processSegmentSpan"].forEach((hook) => {
+		const callback = integration[hook];
+		if (typeof callback === "function") client.on(hook, (span) => callback.call(integration, span, client));
+	});
+	DEBUG_BUILD$1 && debug$1.log(`Integration installed: ${integration.name}`);
+}
+/**
+* Define an integration function that can be used to create an integration instance.
+* Note that this by design hides the implementation details of the integration, as they are considered internal.
+*
+* `config.libraryOptions` names the options that take functions from a library, such as router hooks, rather than
+* user code.
+*/
+/*#__NO_SIDE_EFFECTS__*/
+function defineIntegration(fn, config) {
+	return (...args) => {
+		const options = isPlainObject(args[0]) ? { ...args[0] } : args[0];
+		const integration = fn(...args);
+		integration._options = options;
+		integration._libraryOptions = config?.libraryOptions;
+		return integration;
+	};
+}
+
+// src/constants.ts
+const DEFAULT_ENVIRONMENT = "production";
+
+// src/tracing/sentryNonRecordingSpan.ts
+const NON_RECORDING_SPAN_FIELD = Symbol.for("sentry.nonRecordingSpan");
+/**
+* A Sentry Span that is non-recording, meaning it will not be sent to Sentry.
+*/
+var SentryNonRecordingSpan = class {
+	constructor(spanContext = {}) {
+		this._traceId = spanContext.traceId || generateTraceId();
+		this._spanId = spanContext.spanId || generateSpanId();
+		this.dropReason = spanContext.dropReason;
+		addNonEnumerableProperty(this, NON_RECORDING_SPAN_FIELD, true);
+	}
+	/** @inheritdoc */
+	spanContext() {
+		return {
+			spanId: this._spanId,
+			traceId: this._traceId,
+			traceFlags: 0
+		};
+	}
+	/** @inheritdoc */
+	end(_timestamp) {}
+	/** @inheritdoc */
+	setAttribute(_key, _value) {
+		return this;
+	}
+	/** @inheritdoc */
+	setAttributes(_values) {
+		return this;
+	}
+	/** @inheritdoc */
+	setStatus(_status) {
+		return this;
+	}
+	/** @inheritdoc */
+	updateName(_name) {
+		return this;
+	}
+	/** @inheritdoc */
+	isRecording() {
+		return false;
+	}
+	/** @inheritdoc */
+	addEvent(_name, _attributesOrStartTime, _startTime) {
+		return this;
+	}
+	/** @inheritDoc */
+	addLink(_link) {
+		return this;
+	}
+	/** @inheritDoc */
+	addLinks(_links) {
+		return this;
+	}
+	/**
+	* This should generally not be used,
+	* but we need it for being compliant with the OTEL Span interface.
+	*
+	* @hidden
+	* @internal
+	*/
+	recordException(_exception, _time) {}
+};
+/**
+* Whether the given span is a {@link SentryNonRecordingSpan}.
+*/
+function spanIsNonRecordingSpan(span) {
+	return !!span && span[NON_RECORDING_SPAN_FIELD] === true;
+}
+
+// src/tracing/dynamicSamplingContext.ts
+/**
+* If you change this value, also update the terser plugin config to
+* avoid minification of the object property!
+*/
+const FROZEN_DSC_FIELD = "_frozenDsc";
+/**
+* Freeze the given DSC on the given span.
+*/
+function freezeDscOnSpan(span, dsc) {
+	addNonEnumerableProperty(span, FROZEN_DSC_FIELD, dsc);
+}
+/**
+* Creates a dynamic sampling context from a client.
+*
+* Dispatches the `createDsc` lifecycle hook as a side effect.
+*/
+function getDynamicSamplingContextFromClient(trace_id, client) {
+	const options = client.getOptions();
+	const { publicKey: public_key } = client.getDsn() || {};
+	const dsc = {
+		environment: options.environment || "production",
+		release: options.release,
+		public_key,
+		trace_id,
+		org_id: extractOrgIdFromClient(client)
+	};
+	client.emit("createDsc", dsc);
+	return dsc;
+}
+/**
+* Get the dynamic sampling context for the currently active scopes.
+*/
+function getDynamicSamplingContextFromScope(client, scope) {
+	if (getExternalPropagationContext()) return;
+	const propagationContext = scope.getPropagationContext();
+	return propagationContext.dsc || getDynamicSamplingContextFromClient(propagationContext.traceId, client);
+}
+/**
+* Creates a dynamic sampling context from a span (and client and scope)
+*
+* @param span the span from which a few values like the root span name and sample rate are extracted.
+*
+* @returns a dynamic sampling context
+*/
+function getDynamicSamplingContextFromSpan(span) {
+	const client = getClient();
+	if (!client) return {};
+	const rootSpan = getRootSpan(span);
+	const rootSpanJson = spanToStaticSpanJSON(rootSpan);
+	const rootSpanAttributes = rootSpanJson.data;
+	const traceState = rootSpan.spanContext().traceState;
+	const rootSpanSampleRate = traceState?.get("sentry.sample_rate") ?? rootSpanAttributes["sentry.sample_rate"] ?? rootSpanAttributes["sentry.previous_trace_sample_rate"];
+	function applyLocalSampleRateToDsc(dsc) {
+		if (typeof rootSpanSampleRate === "number" || typeof rootSpanSampleRate === "string") dsc.sample_rate = `${rootSpanSampleRate}`;
+		return dsc;
+	}
+	const frozenDsc = rootSpan[FROZEN_DSC_FIELD];
+	if (frozenDsc) return applyLocalSampleRateToDsc(frozenDsc);
+	const isNonRecordingRoot = spanIsNonRecordingSpan(rootSpan);
+	const isIgnoredRoot = isNonRecordingRoot && rootSpan.dropReason === "ignored";
+	if (isNonRecordingRoot && (!hasSpansEnabled(client.getOptions()) || isIgnoredRoot)) {
+		const capturedScope = getCapturedScopesOnSpan(rootSpan).scope;
+		const scopeDsc = capturedScope && getDynamicSamplingContextFromScope(client, capturedScope);
+		if (scopeDsc) {
+			const dsc = { ...scopeDsc };
+			if (isIgnoredRoot) dsc.sampled = "false";
+			return applyLocalSampleRateToDsc(dsc);
+		}
+	}
+	const traceStateDsc = traceState?.get("sentry.dsc");
+	const dscOnTraceState = traceStateDsc && baggageHeaderToDynamicSamplingContext(traceStateDsc);
+	if (dscOnTraceState) return applyLocalSampleRateToDsc(dscOnTraceState);
+	const dsc = getDynamicSamplingContextFromClient(span.spanContext().traceId, client);
+	const source = rootSpanAttributes[mg];
+	const name = rootSpanJson.description;
+	if (source !== "url" && name) dsc.transaction = name;
+	if (hasSpansEnabled()) {
+		const propagationContext = getCapturedScopesOnSpan(rootSpan).scope?.getPropagationContext();
+		const sampled = spanIsSampled(rootSpan);
+		dsc.sampled = String(sampled);
+		dsc.sample_rand = traceState?.get("sentry.sample_rand") ?? propagationContext?.sampleRand.toString();
+		if (rootSpanSampleRate == null && typeof propagationContext?.sampled === "boolean") dsc.sample_rate = sampled ? "1" : "0";
+	}
+	applyLocalSampleRateToDsc(dsc);
+	client.emit("createDsc", dsc, rootSpan);
+	return dsc;
+}
+
+// src/utils/scopeData.ts
+/**
+* Applies data from the scope to the event and runs all event processors on it.
+*/
+function applyScopeDataToEvent(event, data) {
+	const { fingerprint, breadcrumbs, sdkProcessingMetadata } = data;
+	applyDataToEvent(event, data);
+	applyFingerprintToEvent(event, fingerprint);
+	applyBreadcrumbsToEvent(event, breadcrumbs);
+	applySdkMetadataToEvent(event, sdkProcessingMetadata);
+}
+/** Merge data of two scopes together. */
+function mergeScopeData(data, mergeData) {
+	const { extra, tags, attributes, user, contexts, level, sdkProcessingMetadata, breadcrumbs, fingerprint, eventProcessors, attachments, propagationContext, transactionName } = mergeData;
+	mergeAndOverwriteScopeData(data, "extra", extra);
+	mergeAndOverwriteScopeData(data, "tags", tags);
+	mergeAndOverwriteScopeData(data, "attributes", attributes);
+	mergeAndOverwriteScopeData(data, "user", user);
+	mergeAndOverwriteScopeData(data, "contexts", contexts);
+	data.sdkProcessingMetadata = merge(data.sdkProcessingMetadata, sdkProcessingMetadata, 2);
+	if (level) data.level = level;
+	if (transactionName) data.transactionName = transactionName;
+	if (breadcrumbs.length) data.breadcrumbs = [...data.breadcrumbs, ...breadcrumbs];
+	if (fingerprint.length) data.fingerprint = [...data.fingerprint, ...fingerprint];
+	if (eventProcessors.length) data.eventProcessors = [...data.eventProcessors, ...eventProcessors];
+	if (attachments.length) data.attachments = [...data.attachments, ...attachments];
+	data.propagationContext = {
+		...data.propagationContext,
+		...propagationContext
+	};
+}
+/**
+* Merges certain scope data. Undefined values will overwrite any existing values.
+* Exported only for tests.
+*/
+function mergeAndOverwriteScopeData(data, prop, mergeVal) {
+	data[prop] = merge(data[prop], mergeVal, 1);
+}
+/**
+* Get the scope data for the current scope after merging with the
+* global scope and isolation scope.
+*
+* @param currentScope - The current scope.
+* @returns The scope data.
+*/
+function getCombinedScopeData(isolationScope, currentScope) {
+	const scopeData = getGlobalScope().getScopeData();
+	isolationScope && mergeScopeData(scopeData, isolationScope.getScopeData());
+	currentScope && mergeScopeData(scopeData, currentScope.getScopeData());
+	return scopeData;
+}
+function applyDataToEvent(event, data) {
+	const { extra, tags, user, contexts, level, transactionName } = data;
+	if (Object.keys(extra).length) event.extra = {
+		...extra,
+		...event.extra
+	};
+	if (Object.keys(tags).length) event.tags = {
+		...tags,
+		...event.tags
+	};
+	if (Object.keys(user).length) event.user = {
+		...user,
+		...event.user
+	};
+	if (Object.keys(contexts).length) event.contexts = {
+		...contexts,
+		...event.contexts
+	};
+	if (level) event.level = level;
+	if (transactionName && event.type !== "transaction") event.transaction = transactionName;
+}
+function applyBreadcrumbsToEvent(event, breadcrumbs) {
+	const mergedBreadcrumbs = [...event.breadcrumbs || [], ...breadcrumbs];
+	event.breadcrumbs = mergedBreadcrumbs.length ? mergedBreadcrumbs : void 0;
+}
+function applySdkMetadataToEvent(event, sdkProcessingMetadata) {
+	event.sdkProcessingMetadata = {
+		...event.sdkProcessingMetadata,
+		...sdkProcessingMetadata
+	};
+}
+/** Apply a given span to the event. */
+function applySpanToEvent(event, span) {
+	event.contexts = {
+		trace: spanToTraceContext(span),
+		...event.contexts
+	};
+	event.sdkProcessingMetadata = {
+		dynamicSamplingContext: getDynamicSamplingContextFromSpan(span),
+		...event.sdkProcessingMetadata
+	};
+	const rootSpan = getRootSpan(span);
+	const transactionName = spanToStaticSpanJSON(rootSpan).description;
+	if (transactionName && !event.transaction && event.type === "transaction") event.transaction = transactionName;
+}
+/**
+* Applies fingerprint from the scope to the event if there's one,
+* uses message if there's one instead or get rid of empty fingerprint
+*/
+function applyFingerprintToEvent(event, fingerprint) {
+	event.fingerprint = event.fingerprint ? Array.isArray(event.fingerprint) ? event.fingerprint : [event.fingerprint] : [];
+	if (fingerprint) event.fingerprint = event.fingerprint.concat(fingerprint);
+	if (!event.fingerprint.length) delete event.fingerprint;
+}
+
+/**
+* Invokes a user-provided callback (e.g. `beforeSend`, `tracesSampler`, an integration hook) so that
+* neither a synchronous throw nor a rejected promise escapes into the caller. On failure the error is
+* logged and `fallback(error)` supplies the result instead.
+*
+* Not for `startSpan` bodies: those must re-throw and are handled by `handleCallbackErrors`.
+*
+* @param message - Logged via `debug.error` together with the error. Pass it as `DEBUG_BUILD ? '...' : ''`
+*   so the string is tree-shaken from non-debug bundles.
+* @param fn - Invokes the callback.
+* @param fallback - Produces the result to use when the callback throws or rejects.
+*/
+function safeCallback(message, fn, fallback) {
+	let result;
+	try {
+		result = fn();
+	} catch (error) {
+		return recover(message, error, fallback);
+	}
+	if (isThenable(result)) return result.then(void 0, (error) => recover(message, error, fallback));
+	return result;
+}
+function recover(message, error, fallback) {
+	DEBUG_BUILD$1 && debug$1.error(message, error);
+	return fallback(error);
+}
+
+/**
+* Typesafe check to identify if a `beforeSendSpan` callback expects the static span JSON format.
+*
+* @param callback - The `beforeSendSpan` callback to check.
+* @returns `true` if the callback was wrapped with {@link withStaticSpan}.
+*/
+function isStaticBeforeSendSpanCallback(callback) {
+	return !!callback && typeof callback === "function" && "_static" in callback && !!callback._static;
+}
+/**
+* Apply a user-provided beforeSendSpan callback to a span JSON.
+*/
+function applyBeforeSendSpanCallback(span, beforeSendSpan) {
+	return safeCallback(DEBUG_BUILD$1 ? "The `beforeSendSpan` callback threw an error, sending the span unmodified:" : "", () => beforeSendSpan(span), () => span) || span;
+}
+
+// src/tracing/spans/spanJsonToStreamedSpan.ts
+/**
+* Converts a v1 SpanJSON (from a legacy transaction) to a serialized v2 StreamedSpan.
+*/
+function spanJsonToSerializedStreamedSpan(span) {
+	const streamedSpan = {
+		trace_id: span.trace_id,
+		span_id: span.span_id,
+		parent_span_id: span.parent_span_id,
+		name: span.description || "",
+		start_timestamp: span.start_timestamp,
+		end_timestamp: span.timestamp,
+		status: !span.status || span.status === "ok" || span.status === "cancelled" ? "ok" : "error",
+		is_segment: false,
+		attributes: { ...span.data },
+		links: span.links
+	};
+	return streamedSpanJsonToSerializedSpan(streamedSpan);
+}
+
+// src/tracing/spans/scopeContextAttributes.ts
+/**
+* Convert known scope contexts set by SDK integrations to span attributes.
+* Only maps context keys that are relevant to browser SDKs.
+* Server-only contexts (aws, gcp, trpc) are handled
+* by processSegmentSpan hooks in their respective packages.
+*/
+function scopeContextsToSpanAttributes(contexts) {
+	const attrs = {};
+	const { response, profile, cloud_resource, culture, state } = contexts;
+	if (response) {
+		if (response.status_code != null) attrs[Ml] = response.status_code;
+		if (response.body_size != null) attrs[wl] = response.body_size;
+	}
+	if (profile) {
+		if (profile.profile_id) attrs[Xb] = profile.profile_id;
+		if (profile.profiler_id) attrs[Jb] = profile.profiler_id;
+	}
+	if (cloud_resource) {
+		for (const [key, value] of Object.entries(cloud_resource)) if (value != null) attrs[key] = value;
+	}
+	if (culture) {
+		if (culture.locale) attrs[Ca] = culture.locale;
+		if (culture.timezone) attrs[qa] = culture.timezone;
+	}
+	if (state?.state && typeof state.state.type === "string") attrs[ey] = state.state.type;
+	const angular = contexts["angular"];
+	if (angular) {
+		const version = angular["version"];
+		if (typeof version === "string" || typeof version === "number") attrs[Q] = version;
+	}
+	const react = contexts["react"];
+	if (react) {
+		const version = react["version"];
+		if (typeof version === "string" || typeof version === "number") attrs[tm] = version;
+	}
+	return attrs;
+}
+
+// src/tracing/spans/captureSpan.ts
+/**
+* Captures a span and returns a JSON representation to be enqueued for sending.
+*
+* IMPORTANT: This function converts the span to JSON immediately to avoid writing
+* to an already-ended OTel span instance (which is blocked by the OTel Span class).
+*
+* @returns the final serialized span with a reference to its segment span. This reference
+* is needed later on to compute the DSC and the final segment name for the span envelope.
+*/
+function captureSpan(span, client) {
+	const spanJSON = spanToJSON(span);
+	if (spanJSON.attributes) delete spanJSON.attributes[SEMANTIC_ATTRIBUTE_SENTRY_CUSTOM_SPAN_NAME];
+	const segmentSpan = INTERNAL_getSegmentSpan(span);
+	const serializedSegmentSpan = spanToJSON(segmentSpan);
+	const { isolationScope: spanIsolationScope, scope: spanScope } = getCapturedScopesOnSpan(span);
+	const finalScopeData = getCombinedScopeData(spanIsolationScope, spanScope);
+	applyCommonSpanAttributes(spanJSON, serializedSegmentSpan, client, finalScopeData);
+	client.emit("preprocessSpan", spanJSON);
+	if (spanJSON.is_segment) {
+		freezeDscOnSpan(segmentSpan, getDynamicSamplingContextFromSpan(segmentSpan));
+		applyScopeToSegmentSpan(spanJSON, finalScopeData);
+		applySdkMetadataToSegmentSpan(spanJSON, client);
+		client.emit("processSegmentSpan", spanJSON);
+	}
+	client.emit("processSpan", spanJSON);
+	const { beforeSendSpan, traceLifecycle } = client.getOptions();
+	const processedSpan = traceLifecycle !== "static" && beforeSendSpan && !isStaticBeforeSendSpanCallback(beforeSendSpan) ? applyBeforeSendSpanCallback(spanJSON, beforeSendSpan) : spanJSON;
+	return {
+		...streamedSpanJsonToSerializedSpan(processedSpan),
+		_segmentSpan: segmentSpan,
+		_segmentNameAtCapture: serializedSegmentSpan.name
+	};
+}
+function applyScopeToSegmentSpan(segmentSpanJSON, scopeData) {
+	safeSetSpanJSONAttributes(segmentSpanJSON, scopeContextsToSpanAttributes(scopeData.contexts));
+}
+/**
+* Safely set attributes on a span JSON.
+* If an attribute already exists, it will not be overwritten.
+*/
+function safeSetSpanJSONAttributes(spanJSON, newAttributes) {
+	const originalAttributes = spanJSON.attributes ?? (spanJSON.attributes = {});
+	Object.entries(newAttributes).forEach(([key, value]) => {
+		if (value != null && !(key in originalAttributes)) originalAttributes[key] = value;
+	});
+}
+function applySdkMetadataToSegmentSpan(segmentSpanJSON, client) {
+	const integrationNames = client.getIntegrationNames();
+	if (!integrationNames.length) return;
+	safeSetSpanJSONAttributes(segmentSpanJSON, { [og]: integrationNames });
+}
+function commonSpanAttributes(serializedSegmentSpan, client, scopeData, includeScopeAttributes = true) {
+	const sdk = client.getSdkMetadata();
+	const { release, environment } = client.getOptions();
+	return {
+		[wg]: "stream",
+		[ug]: serializedSegmentSpan.name,
+		[cg]: serializedSegmentSpan.span_id,
+		[lg]: sdk?.sdk?.name,
+		[pg]: sdk?.sdk?.version,
+		[eg]: release,
+		[ub]: environment || "production",
+		[m_]: scopeData.user?.id,
+		[r_]: scopeData.user?.email,
+		[b_]: scopeData.user?.ip_address,
+		[g_]: scopeData.user?.username,
+		...includeScopeAttributes ? scopeData.attributes : void 0
+	};
+}
+function applyCommonSpanAttributes(spanJSON, serializedSegmentSpan, client, scopeData) {
+	safeSetSpanJSONAttributes(spanJSON, commonSpanAttributes(serializedSegmentSpan, client, scopeData));
+}
+/**
+* Captures a standalone span whose `beforeSendSpan` callback expects the v1 {@link SpanJSON} format
+* (i.e. the user opted out of span streaming). The span is serialized to v1, the common attributes are
+* applied, the callback runs in its native format, and the result is converted forward to a serialized
+* v2 span. This mirrors how gen_ai spans reach the v2 span path from a static transaction (a plain
+* conversion, no `processSpan` hooks), so there is never a reverse v2 -> v1 conversion.
+*
+* TODO(standalone): remove once the static (transaction) trace lifecycle is dropped.
+*/
+function captureStandaloneSpanWithStaticCallback(span, client, beforeSendSpan) {
+	const spanJSON = spanToStaticSpanJSON(span);
+	const segmentSpan = INTERNAL_getSegmentSpan(span);
+	const serializedSegmentSpan = spanToJSON(segmentSpan);
+	const { isolationScope: spanIsolationScope, scope: spanScope } = getCapturedScopesOnSpan(span);
+	const commonAttributes = commonSpanAttributes(serializedSegmentSpan, client, getCombinedScopeData(spanIsolationScope, spanScope), false);
+	Object.entries(commonAttributes).forEach(([key, value]) => {
+		if (value != null && !(key in spanJSON.data)) spanJSON.data[key] = value;
+	});
+	const processedSpan = applyBeforeSendSpanCallback(spanJSON, beforeSendSpan);
+	return spanJsonToSerializedStreamedSpan(processedSpan);
+}
+
+// src/tracing/spans/hasSpanStreamingEnabled.ts
+/**
+* Determines if span streaming is enabled for the given client
+*/
+function hasSpanStreamingEnabled(client) {
+	return client.getOptions().traceLifecycle === "stream";
+}
+
+// src/utils/timer.ts
+/**
+* Calls `unref` on a timer, if the method is available on @param timer.
+*
+* `unref()` is used to allow processes to exit immediately, even if the timer
+* is still running and hasn't resolved yet.
+*
+* Use this in places where code can run on browser or server, since browsers
+* do not support `unref`.
+*/
+function safeUnref(timer) {
+	if (typeof timer === "object" && typeof timer.unref === "function") timer.unref();
+	return timer;
+}
+
+// src/utils/envelope.ts
+/**
+* Creates an envelope.
+* Make sure to always explicitly provide the generic to this function
+* so that the envelope types resolve correctly.
+*/
+function createEnvelope(headers, items = []) {
+	return [headers, items];
+}
+/**
+* Add an item to an envelope.
+* Make sure to always explicitly provide the generic to this function
+* so that the envelope types resolve correctly.
+*/
+function addItemToEnvelope(envelope, newItem) {
+	const [headers, items] = envelope;
+	return [headers, [...items, newItem]];
+}
+/**
+* Convenience function to loop through the items and item types of an envelope.
+* (This function was mostly created because working with envelope types is painful at the moment)
+*
+* If the callback returns true, the rest of the items will be skipped.
+*/
+function forEachEnvelopeItem(envelope, callback) {
+	const envelopeItems = envelope[1];
+	for (const envelopeItem of envelopeItems) if (callback(envelopeItem, envelopeItem[0].type)) return true;
+	return false;
+}
+/**
+* Returns true if the envelope contains any of the given envelope item types
+*/
+function envelopeContainsItemType(envelope, types) {
+	return forEachEnvelopeItem(envelope, (_, type) => types.includes(type));
+}
+/**
+* Encode a string to UTF8 array.
+*/
+function encodeUTF8(input) {
+	const carrier = getSentryCarrier(GLOBAL_OBJ);
+	return carrier.encodePolyfill ? carrier.encodePolyfill(input) : new TextEncoder().encode(input);
+}
+/**
+* Serializes an envelope.
+*/
+function serializeEnvelope(envelope) {
+	const [envHeaders, items] = envelope;
+	let parts = JSON.stringify(envHeaders);
+	function append(next) {
+		if (typeof parts === "string") parts = typeof next === "string" ? parts + next : [encodeUTF8(parts), next];
+		else parts.push(typeof next === "string" ? encodeUTF8(next) : next);
+	}
+	for (const item of items) {
+		const [itemHeaders, payload] = item;
+		append(`\n${JSON.stringify(itemHeaders)}\n`);
+		if (typeof payload === "string" || payload instanceof Uint8Array) append(payload);
+		else {
+			let stringifiedPayload;
+			try {
+				stringifiedPayload = JSON.stringify(payload);
+			} catch {
+				stringifiedPayload = JSON.stringify(normalize(payload));
+			}
+			append(stringifiedPayload);
+		}
+	}
+	return typeof parts === "string" ? parts : concatBuffers(parts);
+}
+function concatBuffers(buffers) {
+	const totalLength = buffers.reduce((acc, buf) => acc + buf.length, 0);
+	const merged = new Uint8Array(totalLength);
+	let offset = 0;
+	for (const buffer of buffers) {
+		merged.set(buffer, offset);
+		offset += buffer.length;
+	}
+	return merged;
+}
+/**
+* Creates attachment envelope items
+*/
+function createAttachmentEnvelopeItem(attachment) {
+	const buffer = typeof attachment.data === "string" ? encodeUTF8(attachment.data) : attachment.data;
+	return [{
+		type: "attachment",
+		length: buffer.length,
+		filename: attachment.filename,
+		content_type: attachment.contentType,
+		attachment_type: attachment.attachmentType
+	}, buffer];
+}
+const DATA_CATEGORY_OVERRIDES = {
+	sessions: "session",
+	event: "error",
+	client_report: "internal",
+	user_report: "default",
+	profile_chunk: "profile",
+	replay_event: "replay",
+	replay_recording: "replay",
+	check_in: "monitor",
+	raw_security: "security",
+	log: "log_item",
+	metric: "trace_metric"
+};
+function _isOverriddenType(type) {
+	return type in DATA_CATEGORY_OVERRIDES;
+}
+/**
+* Maps the type of an envelope item to a data category.
+*/
+function envelopeItemTypeToDataCategory(type) {
+	return _isOverriddenType(type) ? DATA_CATEGORY_OVERRIDES[type] : type;
+}
+/** Extracts the minimal SDK info from the metadata or an events */
+function getSdkMetadataForEnvelopeHeader(metadataOrEvent) {
+	if (!metadataOrEvent?.sdk) return;
+	const { name, version } = metadataOrEvent.sdk;
+	return {
+		name,
+		version
+	};
+}
+/**
+* Creates event envelope headers, based on event, sdk info and tunnel
+* Note: This function was extracted from the core package to make it available in Replay
+*/
+function createEventEnvelopeHeaders(event, sdkInfo, tunnel, dsn) {
+	const dynamicSamplingContext = event.sdkProcessingMetadata?.dynamicSamplingContext;
+	return {
+		event_id: event.event_id,
+		sent_at: new Date(safeDateNow()).toISOString(),
+		...sdkInfo && { sdk: sdkInfo },
+		...!!tunnel && dsn && { dsn: dsnToString(dsn) },
+		...dynamicSamplingContext && { trace: dynamicSamplingContext }
+	};
+}
+/**
+* Maps an event type to the data category used for client reports.
+*/
+function getDataCategoryByType(type) {
+	return type === "replay_event" ? "replay" : type || "error";
+}
+
+// src/utils/env.ts
+/**
+* Figures out if we're building a browser bundle.
+*
+* @returns true if this is a browser bundle build.
+*/
+function isBrowserBundle() {
+	return typeof __SENTRY_BROWSER_BUNDLE__ !== "undefined" && !!__SENTRY_BROWSER_BUNDLE__;
+}
+
+// src/utils/node.ts
+/**
+* NOTE: In order to avoid circular dependencies, if you add a function to this module and it needs to print something,
+* you must either a) use `console.log` rather than the `debug` singleton, or b) put your function elsewhere.
+*/
+/**
+* Checks whether we're in the Node.js or Browser environment
+*
+* @returns Answer to given question
+*/
+function isNodeEnv() {
+	return !isBrowserBundle() && Object.prototype.toString.call(typeof process !== "undefined" ? process : 0) === "[object process]";
+}
+
+// src/utils/isBrowser.ts
+/**
+* Returns true if we are in the browser.
+*/
+function isBrowser() {
+	return typeof window !== "undefined" && (!isNodeEnv() || isElectronNodeRenderer());
+}
+function isElectronNodeRenderer() {
+	return GLOBAL_OBJ.process?.type === "renderer";
+}
+
+// src/tracing/spans/envelope.ts
+/**
+* Creates a span v2 span streaming envelope
+*/
+function createStreamedSpanEnvelope(serializedSpans, dsc, client) {
+	const options = client.getOptions();
+	const dsn = client.getDsn();
+	const tunnel = options.tunnel;
+	const sdk = getSdkMetadataForEnvelopeHeader(options._metadata);
+	const headers = {
+		sent_at: new Date(safeDateNow()).toISOString(),
+		...dscHasRequiredProps(dsc) && { trace: dsc },
+		...sdk && { sdk },
+		...!!tunnel && dsn && { dsn: dsnToString(dsn) }
+	};
+	return createEnvelope(headers, [createSpanContainerItem(serializedSpans, client)]);
+}
+/**
+* Builds a span v2 container envelope item from already-serialized streamed spans.
+*/
+function createSpanContainerItem(serializedSpans, client) {
+	const inferSetting = client.getDataCollectionOptions().userInfo ? "auto" : "never";
+	return [{
+		type: "span",
+		item_count: serializedSpans.length,
+		content_type: "application/vnd.sentry.items.span.v2+json"
+	}, {
+		version: 2,
+		ingest_settings: isBrowser() ? {
+			infer_ip: inferSetting,
+			infer_user_agent: inferSetting
+		} : void 0,
+		items: serializedSpans
+	}];
+}
+function dscHasRequiredProps(dsc) {
+	return !!dsc.trace_id && !!dsc.public_key;
+}
+
+// src/tracing/spans/estimateSize.ts
+/**
+* Estimates the serialized byte size of a {@link SerializedStreamedSpan}.
+*
+* Uses 2 bytes per character as a UTF-16 approximation, and 8 bytes per number.
+* The estimate is intentionally conservative and may be slightly lower than the
+* actual byte size on the wire.
+* We compensate for this by setting the span buffers internal limit well below the limit
+* of how large an actual span v2 envelope may be.
+*/
+function estimateSerializedSpanSizeInBytes(span) {
+	let weight = 156;
+	weight += span.name.length * 2;
+	weight += estimateTypedAttributesSizeInBytes(span.attributes);
+	if (span.links && span.links.length > 0) {
+		const attributes = span.links[0]?.attributes;
+		const linkWeight = 100 + (attributes ? estimateTypedAttributesSizeInBytes(attributes) : 0);
+		weight += linkWeight * span.links.length;
+	}
+	return weight;
+}
+
+// src/tracing/spans/spanBuffer.ts
+/**
+* We must not send more than 1000 spans in one envelope.
+* Otherwise the envelope is dropped by Relay.
+*/
+const MAX_SPANS_PER_ENVELOPE = 1e3;
+const MAX_TRACE_WEIGHT_IN_BYTES = 5e6;
+/**
+* A buffer for serialized streamed span JSON objects that flushes them to Sentry in Span v2 envelopes.
+* Handles per-trace timeout-based flushing, size thresholds, and graceful shutdown.
+* Also handles computation of the Dynamic Sampling Context (DSC) for the trace, if it wasn't yet
+* frozen onto the segment span.
+*
+* For this, we need the reference to the segment span instance, from
+* which we compute the DSC. Doing this in the buffer ensures that we compute the DSC as late as possible,
+* allowing span name and data updates up to this point. Worth noting here that the segment span is likely
+* still active and modifyable when child spans are added to the buffer.
+*/
+var SpanBuffer = class {
+	constructor(client, options) {
+		this._traceBuckets = /* @__PURE__ */ new Map();
+		this._client = client;
+		const { maxSpanLimit, flushInterval, maxTraceWeightInBytes } = options ?? {};
+		this._maxSpanLimit = maxSpanLimit && maxSpanLimit > 0 && maxSpanLimit <= MAX_SPANS_PER_ENVELOPE ? maxSpanLimit : MAX_SPANS_PER_ENVELOPE;
+		this._flushInterval = flushInterval && flushInterval > 0 ? flushInterval : 5e3;
+		this._maxTraceWeight = maxTraceWeightInBytes && maxTraceWeightInBytes > 0 ? maxTraceWeightInBytes : MAX_TRACE_WEIGHT_IN_BYTES;
+		this._client.on("flush", () => {
+			this.drain();
+		});
+		this._client.on("close", () => {
+			this._traceBuckets.forEach((bucket) => {
+				clearTimeout(bucket.timeout);
+			});
+			this._traceBuckets.clear();
+		});
+	}
+	/**
+	* Add a span to the buffer.
+	*/
+	add(spanJSON) {
+		const traceId = spanJSON.trace_id;
+		let bucket = this._traceBuckets.get(traceId);
+		if (!bucket) {
+			bucket = {
+				spans: /* @__PURE__ */ new Set(),
+				size: 0,
+				timeout: safeUnref(setTimeout(() => {
+					this.flush(traceId);
+				}, this._flushInterval))
+			};
+			this._traceBuckets.set(traceId, bucket);
+		}
+		bucket.spans.add(spanJSON);
+		bucket.size += estimateSerializedSpanSizeInBytes(spanJSON);
+		if (bucket.spans.size >= this._maxSpanLimit || bucket.size >= this._maxTraceWeight) this.flush(traceId);
+	}
+	/**
+	* Drain and flush all buffered traces.
+	*/
+	drain() {
+		if (!this._traceBuckets.size) return;
+		DEBUG_BUILD$1 && debug$1.log(`Flushing span tree map with ${this._traceBuckets.size} traces`);
+		this._traceBuckets.forEach((_, traceId) => {
+			this.flush(traceId);
+		});
+	}
+	/**
+	* Flush spans of a specific trace.
+	* In contrast to {@link SpanBuffer.drain}, this method does not flush all traces, but only the one with the given traceId.
+	*/
+	flush(traceId) {
+		const bucket = this._traceBuckets.get(traceId);
+		if (!bucket) return;
+		if (!bucket.spans.size) {
+			this._removeTrace(traceId);
+			return;
+		}
+		const spans = Array.from(bucket.spans);
+		const segmentSpan = spans[0]?._segmentSpan;
+		if (!segmentSpan) {
+			DEBUG_BUILD$1 && debug$1.warn("No segment span reference found on span JSON, cannot compute DSC");
+			this._removeTrace(traceId);
+			return;
+		}
+		const dsc = getDynamicSamplingContextFromSpan(segmentSpan);
+		freezeDscOnSpan(segmentSpan, dsc);
+		const currentSegmentNames = /* @__PURE__ */ new Map();
+		const getCurrentSegmentName = (span) => {
+			let name = currentSegmentNames.get(span);
+			if (name === void 0) {
+				name = spanToJSON(span).name;
+				currentSegmentNames.set(span, name);
+			}
+			return name;
+		};
+		const cleanedSpans = spans.map((spanJSON) => {
+			const { _segmentSpan, _segmentNameAtCapture, ...cleanSpanJSON } = spanJSON;
+			refreshSegmentName(cleanSpanJSON, _segmentNameAtCapture, () => getCurrentSegmentName(_segmentSpan));
+			return cleanSpanJSON;
+		});
+		const envelope = createStreamedSpanEnvelope(cleanedSpans, dsc, this._client);
+		DEBUG_BUILD$1 && debug$1.log(`Sending span envelope for trace ${traceId} with ${cleanedSpans.length} spans`);
+		this._client.sendEnvelope(envelope).then(null, (reason) => {
+			DEBUG_BUILD$1 && debug$1.error("Error while sending streamed span envelope:", reason);
+		});
+		this._removeTrace(traceId);
+	}
+	_removeTrace(traceId) {
+		const bucket = this._traceBuckets.get(traceId);
+		if (bucket) clearTimeout(bucket.timeout);
+		this._traceBuckets.delete(traceId);
+	}
+};
+/**
+* Spans are captured when they end, but the segment span can still be renamed afterwards
+* (e.g. once the route is known). Only replace the value we set at capture time, so that
+* values set by users or `beforeSendSpan` are kept.
+*
+* Renames that Next.js applies only when it serializes the segment span (`processSegmentSpan`) come after
+* this and are not refreshed.
+*/
+function refreshSegmentName(spanJSON, segmentNameAtCapture, getCurrentSegmentName) {
+	const segmentNameAttribute = spanJSON.attributes[ug];
+	if (segmentNameAtCapture === void 0 || segmentNameAttribute?.value !== segmentNameAtCapture) return;
+	const currentSegmentName = getCurrentSegmentName();
+	if (currentSegmentName !== segmentNameAtCapture) spanJSON.attributes[ug] = {
+		...segmentNameAttribute,
+		value: currentSegmentName
+	};
+}
+
+// src/integrations/spanStreaming.ts
+const INTEGRATION_NAME$3 = "SpanStreaming";
+const spanStreamingIntegration = /* @__PURE__ */ defineIntegration((options = {}) => {
+	const flushOnSegmentEnd = options.flushOnSegmentEnd ?? true;
+	return {
+		name: INTEGRATION_NAME$3,
+		setup(client) {
+			if (!hasSpanStreamingEnabled(client)) {
+				DEBUG_BUILD$1 && debug$1.log(`[SpanStreaming] \`traceLifecycle\` is "static", skipping setup.`);
+				return;
+			}
+			const buffer = new SpanBuffer(client);
+			client.on("afterSpanEnd", (span) => {
+				if (!spanIsSampled(span)) return;
+				buffer.add(captureSpan(span, client));
+			});
+			client.on("flushTraceSpans", (traceId) => {
+				buffer.flush(traceId);
+			});
+			if (flushOnSegmentEnd) client.on("afterSegmentSpanEnd", (segmentSpan) => {
+				const traceId = segmentSpan.spanContext().traceId;
+				safeUnref(setTimeout(() => {
+					buffer.flush(traceId);
+				}, 500));
+			});
+		}
+	};
+});
+
+// src/utils/errorSpanAttribution.ts
+/**
+* The trace context of the span an error escaped, keyed by the error itself.
+*
+* We store the trace context rather than the span because that is the shape we apply to the event
+* later, and it snapshots the span as it failed instead of reading it back once it has ended.
+*/
+const escapedSpanTraceContexts = /* @__PURE__ */ new WeakMap();
+/**
+* A `WeakMap` can only be keyed by an object, so an error thrown as a primitive (`throw 'boom'`)
+* has nothing we can hang the span on and is left unattributed.
+*/
+function toWeakMapKey(error) {
+	return isPrimitive(error) ? void 0 : error;
+}
+/**
+* Attribute an error event to the span the error escaped, if we recorded one.
+*
+* This only applies within the error's own trace. The stored span id is meaningless in another
+* trace, and the event's dynamic sampling context (which the envelope header is built from) is
+* derived from the root span of the trace the event is already on. Rewriting the trace id here
+* would leave the envelope header and body naming different traces.
+*/
+function applyEscapedErrorSpanToEvent(event, hint, scope) {
+	const key = toWeakMapKey(hint.originalException);
+	const traceContext = key && escapedSpanTraceContexts.get(key);
+	if (!traceContext) return;
+	const eventTraceContext = event.contexts?.trace;
+	if ((eventTraceContext?.trace_id ?? (scope && getTraceContextFromScope(scope).trace_id)) !== traceContext.trace_id) return;
+	event.contexts = {
+		...event.contexts,
+		trace: {
+			...eventTraceContext,
+			...traceContext
+		}
+	};
+}
+
+// src/tracing/logSpans.ts
+/**
+* Print a log message for a started span.
+*/
+function logSpanStart(span) {
+	if (!DEBUG_BUILD$1) return;
+	const { description = "< unknown name >", op = "< unknown op >", parent_span_id: parentSpanId } = spanToStaticSpanJSON(span);
+	const { spanId } = span.spanContext();
+	const sampled = spanIsSampled(span);
+	const rootSpan = getRootSpan(span);
+	const isRootSpan = rootSpan === span;
+	const header = `[Tracing] Starting ${sampled ? "sampled" : "unsampled"} ${isRootSpan ? "root " : ""}span`;
+	const infoParts = [
+		`op: ${op}`,
+		`name: ${description}`,
+		`ID: ${spanId}`
+	];
+	if (parentSpanId) infoParts.push(`parent ID: ${parentSpanId}`);
+	if (!isRootSpan) {
+		const { op, description } = spanToStaticSpanJSON(rootSpan);
+		infoParts.push(`root ID: ${rootSpan.spanContext().spanId}`);
+		if (op) infoParts.push(`root op: ${op}`);
+		if (description) infoParts.push(`root description: ${description}`);
+	}
+	debug$1.log(`${header}
+  ${infoParts.join("\n  ")}`);
+}
+/**
+* Print a log message for an ended span.
+*/
+function logSpanEnd(span) {
+	if (!DEBUG_BUILD$1) return;
+	const { description = "< unknown name >", op = "< unknown op >" } = spanToStaticSpanJSON(span);
+	const { spanId } = span.spanContext();
+	const msg = `[Tracing] Finishing "${op}" ${getRootSpan(span) === span ? "root " : ""}span "${description}" with ID ${spanId}`;
+	debug$1.log(msg);
+}
+
+// src/tracing/sampling.ts
+/**
+* Makes a sampling decision for the given options.
+*
+* Called every time a root span is created. Only root spans which emerge with a `sampled` value of `true` will be
+* sent to Sentry.
+*/
+function sampleSpan(options, samplingContext, sampleRand) {
+	if (!hasSpansEnabled(options)) return [false];
+	const resolved = resolveSampleRate(options, samplingContext);
+	if (!resolved) return [
+		false,
+		void 0,
+		void 0,
+		"callback_error"
+	];
+	const [sampleRate, localSampleRateWasApplied] = resolved;
+	const parsedSampleRate = parseSampleRate(sampleRate);
+	if (parsedSampleRate === void 0) {
+		DEBUG_BUILD$1 && debug$1.warn(`[Tracing] Discarding root span because of invalid sample rate. Sample rate must be a boolean or a number between 0 and 1. Got ${JSON.stringify(sampleRate)} of type ${JSON.stringify(typeof sampleRate)}.`);
+		return [false];
+	}
+	if (!parsedSampleRate) {
+		DEBUG_BUILD$1 && debug$1.log(`[Tracing] Discarding transaction because ${typeof options.tracesSampler === "function" ? "tracesSampler returned 0 or false" : "a negative sampling decision was inherited or tracesSampleRate is set to 0"}`);
+		return [
+			false,
+			parsedSampleRate,
+			localSampleRateWasApplied
+		];
+	}
+	const shouldSample = sampleRand < parsedSampleRate;
+	if (!shouldSample) DEBUG_BUILD$1 && debug$1.log(`[Tracing] Discarding transaction because it's not included in the random sample (sampling rate = ${Number(sampleRate)})`);
+	return [
+		shouldSample,
+		parsedSampleRate,
+		localSampleRateWasApplied
+	];
+}
+/**
+* Prefers `tracesSampler`. If it throws, falls back to the parent decision, then `tracesSampleRate`.
+* Returns `undefined` when there is nothing to fall back to.
+*/
+function resolveSampleRate(options, samplingContext) {
+	const { tracesSampler, tracesSampleRate } = options;
+	if (typeof tracesSampler === "function") {
+		const samplerResult = safeCallback(DEBUG_BUILD$1 ? "The `tracesSampler` callback threw an error, falling back to the parent sampling decision or `tracesSampleRate`:" : "", () => [tracesSampler({
+			...samplingContext,
+			inheritOrSampleWith: (fallbackSampleRate) => {
+				if (typeof samplingContext.parentSampleRate === "number") return samplingContext.parentSampleRate;
+				if (typeof samplingContext.parentSampled === "boolean") return Number(samplingContext.parentSampled);
+				return fallbackSampleRate;
+			}
+		}), true], () => void 0);
+		if (samplerResult) return samplerResult;
+	}
+	if (samplingContext.parentSampled !== void 0) return [samplingContext.parentSampled];
+	if (typeof tracesSampleRate !== "undefined") return [tracesSampleRate, true];
+}
+
+/**
+* Convert timed events to measurements.
+*/
+function timedEventsToMeasurements(events) {
+	if (!events || events.length === 0) return;
+	const measurements = {};
+	events.forEach((event) => {
+		const attributes = event.attributes || {};
+		const unit = attributes[SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_UNIT];
+		const value = attributes[SEMANTIC_ATTRIBUTE_SENTRY_MEASUREMENT_VALUE];
+		if (typeof unit === "string" && typeof value === "number") measurements[event.name] = {
+			value,
+			unit
+		};
+	});
+	return measurements;
+}
+
+// src/tracing/segmentSpanCaptureStrategy.ts
+/**
+* @private Private API with no semver guarantees!
+*
+* Set the global segment-span capture strategy (or clear it with `undefined`).
+*/
+function setSegmentSpanCaptureStrategy(strategy) {
+	getSentryCarrier(getMainCarrier()).segmentSpanCaptureStrategy = strategy;
+}
+/** Get the global segment-span capture strategy, or `undefined` when none is registered. */
+function getSegmentSpanCaptureStrategy() {
+	return getSentryCarrier(getMainCarrier()).segmentSpanCaptureStrategy;
+}
+
+// src/tracing/sentrySpan.ts
+const MAX_SPAN_COUNT = 1e3;
+/**
+* Span contains all data about a span
+*/
+var SentrySpan = class {
+	/**
+	* You should never call the constructor manually, always use `Sentry.startSpan()`
+	* or other span methods.
+	* @internal
+	* @hideconstructor
+	* @hidden
+	*/
+	constructor(spanContext = {}) {
+		this._traceId = spanContext.traceId || generateTraceId();
+		this._spanId = spanContext.spanId || generateSpanId();
+		if (spanContext.startTimestamp) this._startTime = spanContext.startTimestamp;
+		else {
+			this._startTime = timestampInSeconds();
+			this._startPerformanceNow = safePerformanceNow();
+		}
+		this._links = spanContext.links;
+		this._attributes = {};
+		this.setAttributes({
+			[Wb]: "manual",
+			[Vb]: spanContext.op,
+			...spanContext.attributes
+		});
+		this._name = spanContext.name;
+		if (spanContext.parentSpanId) this._parentSpanId = spanContext.parentSpanId;
+		if ("sampled" in spanContext) this._sampled = spanContext.sampled;
+		this._events = [];
+		this._isStandaloneSpan = spanContext.isStandalone;
+	}
+	/** @inheritDoc */
+	addLink(link) {
+		if (this._frozen) return this;
+		if (this._links) this._links.push(link);
+		else this._links = [link];
+		return this;
+	}
+	/** @inheritDoc */
+	addLinks(links) {
+		if (this._frozen) return this;
+		if (this._links) this._links.push(...links);
+		else this._links = links;
+		return this;
+	}
+	/**
+	* This should generally not be used,
+	* but it is needed for being compliant with the OTEL Span interface.
+	*
+	* @hidden
+	* @internal
+	*/
+	recordException(_exception, _time) {}
+	/** @inheritdoc */
+	spanContext() {
+		const { _spanId: spanId, _traceId: traceId, _sampled: sampled } = this;
+		return {
+			spanId,
+			traceId,
+			traceFlags: sampled ? 1 : 0
+		};
+	}
+	/** @inheritdoc */
+	setAttribute(key, value) {
+		if (this._frozen) return this;
+		if (key === mg && value !== void 0 && !spanIsSegment(this)) {
+			DEBUG_BUILD$1 && debug$1.warn("[Tracing] Ignoring name source on a child span: this attribute is only valid on the root span.");
+			return this;
+		}
+		if (value === void 0) delete this._attributes[key];
+		else this._attributes[key] = value;
+		return this;
+	}
+	/** @inheritdoc */
+	setAttributes(attributes) {
+		Object.keys(attributes).forEach((key) => this.setAttribute(key, attributes[key]));
+		return this;
+	}
+	/**
+	* This should generally not be used,
+	* but we need it for browser tracing where we want to adjust the start time afterwards.
+	* USE THIS WITH CAUTION!
+	*
+	* @hidden
+	* @internal
+	*/
+	updateStartTime(timeInput) {
+		if (this._frozen) return;
+		this._startTime = timeInputToSeconds(this, timeInput);
+		this._startPerformanceNow = void 0;
+	}
+	/**
+	* @inheritDoc
+	*/
+	setStatus(value) {
+		if (this._frozen) return this;
+		this._status = value;
+		return this;
+	}
+	/**
+	* @inheritDoc
+	*/
+	updateName(name) {
+		if (this._frozen) return this;
+		this._name = name;
+		INTERNAL_setSegmentNameSourceIfSegment(this, "custom");
+		return this;
+	}
+	/** @inheritdoc */
+	end(endTimestamp) {
+		if (this._endTime) return;
+		this._endTime = endTimestamp == null ? this._getEndTimeFromDuration() : timeInputToSeconds(this, endTimestamp);
+		logSpanEnd(this);
+		this._onSpanEnded();
+		this._frozen = spanIsTracerProviderSpan(this);
+	}
+	/**
+	* Get JSON representation of this span.
+	*
+	* @hidden
+	* @internal This method is purely for internal purposes and should not be used outside
+	* of SDK code. If you need to get a JSON representation of a span,
+	* use `spanToJSON(span)` instead.
+	*/
+	getStaticSpanJSON() {
+		return {
+			data: this._attributes,
+			description: this._name,
+			op: this._attributes[Vb],
+			parent_span_id: this._parentSpanId,
+			span_id: this._spanId,
+			start_timestamp: this._startTime,
+			status: getStatusMessage(this._status),
+			timestamp: this._endTime,
+			trace_id: this._traceId,
+			origin: this._attributes[Wb],
+			profile_id: this._attributes[Xb],
+			exclusive_time: this._attributes[_b],
+			measurements: timedEventsToMeasurements(this._events),
+			links: convertSpanLinksForEnvelope(this._links)
+		};
+	}
+	/**
+	* Get {@link StreamedSpanJSON} representation of this span.
+	*
+	* @hidden
+	* @internal This method is purely for internal purposes and should not be used outside
+	* of SDK code. If you need to get a JSON representation of a span,
+	* use `spanToJSON(span)` instead.
+	*/
+	getSpanJSON() {
+		return {
+			name: this._name ?? "",
+			span_id: this._spanId,
+			trace_id: this._traceId,
+			parent_span_id: this._parentSpanId,
+			start_timestamp: this._startTime,
+			end_timestamp: this._endTime,
+			is_segment: spanIsSegment(this),
+			status: getSimpleStatus(this._status),
+			attributes: addStatusMessageAttribute(this._attributes, this._status),
+			links: getStreamedSpanLinks(this._links)
+		};
+	}
+	/** @inheritdoc */
+	isRecording() {
+		return !this._endTime && !!this._sampled;
+	}
+	/**
+	* @inheritdoc
+	*/
+	addEvent(name, attributesOrStartTime, startTime) {
+		if (this._frozen) return this;
+		DEBUG_BUILD$1 && debug$1.log("[Tracing] Adding an event to span:", name);
+		const time = isSpanTimeInput(attributesOrStartTime) ? attributesOrStartTime : startTime || void 0;
+		const attributes = isSpanTimeInput(attributesOrStartTime) ? {} : attributesOrStartTime || {};
+		const event = {
+			name,
+			time: timeInputToSeconds(this, time),
+			attributes
+		};
+		this._events.push(event);
+		return this;
+	}
+	/**
+	* Whether this span is sent on its own (as a v2 streamed span) rather than as part of a
+	* transaction. Used internally; see `_isStandaloneSpan`.
+	* @internal
+	*/
+	isStandaloneSpan() {
+		return !!this._isStandaloneSpan;
+	}
+	/**
+	* Returns the start time plus the `performance.now()` time since the span started.
+	*
+	* This way, the duration is correct even if the time origin was corrected while the span was running (e.g. after the
+	* device slept), and it can never be negative.
+	*/
+	_getEndTimeFromDuration() {
+		const performanceNow = safePerformanceNow();
+		if (this._startPerformanceNow == null || performanceNow == null) return timestampInSeconds();
+		return this._startTime + (performanceNow - this._startPerformanceNow) / 1e3;
+	}
+	/** Emit `spanEnd` when the span is ended. */
+	_onSpanEnded() {
+		const client = getClient();
+		client?.emit("spanEnd", this);
+		if (this._isStandaloneSpan) {
+			if (!client) return;
+			if (this._sampled) {
+				sendStandaloneSpan(this, client);
+				return;
+			}
+			DEBUG_BUILD$1 && debug$1.log("[Tracing] Discarding standalone span because its trace was not chosen to be sampled.");
+			return;
+		}
+		client?.emit("afterSpanEnd", this);
+		const rootSpan = getRootSpan(this);
+		if (rootSpan !== this) {
+			const strategy = getSegmentSpanCaptureStrategy();
+			if (strategy) {
+				const scope = getCapturedScopesOnSpan(this).scope || getCurrentScope();
+				strategy.onChildSpanEnded(this, rootSpan, (options) => this._convertSpanToTransaction(options), scope);
+			}
+			return;
+		}
+		if (client && hasSpanStreamingEnabled(client)) {
+			client.emit("afterSegmentSpanEnd", this);
+			return;
+		}
+		const scope = getCapturedScopesOnSpan(this).scope || getCurrentScope();
+		const strategy = getSegmentSpanCaptureStrategy();
+		if (strategy) strategy.onSegmentSpanEnded((options) => this._convertSpanToTransaction(options), scope);
+		else {
+			const transactionEvent = this._convertSpanToTransaction();
+			if (transactionEvent) scope.captureEvent(transactionEvent);
+		}
+	}
+	/**
+	* Finish the transaction & prepare the event to send to Sentry.
+	*/
+	_convertSpanToTransaction(options = {}) {
+		if (!isFullFinishedSpan(spanToStaticSpanJSON(this))) return;
+		if (!this._name) {
+			DEBUG_BUILD$1 && debug$1.warn("Transaction has no name, falling back to `<unlabeled transaction>`.");
+			this._name = "<unlabeled transaction>";
+		}
+		const { scope: capturedSpanScope, isolationScope: capturedSpanIsolationScope } = getCapturedScopesOnSpan(this);
+		const normalizedRequest = capturedSpanScope?.getScopeData().sdkProcessingMetadata?.normalizedRequest;
+		if (this._sampled !== true) return;
+		options.onSpanCaptured?.(this);
+		const spans = [];
+		let droppedUnfinishedSpanCount = 0;
+		for (const descendant of getSpanDescendants(this)) {
+			if (descendant === this || isStandaloneSpan(descendant) || options.isSpanAlreadyCaptured?.(descendant)) continue;
+			const spanJSON = spanToStaticSpanJSON(descendant);
+			if (!isFullFinishedSpan(spanJSON)) {
+				if (!options.onSpanCaptured) droppedUnfinishedSpanCount++;
+				continue;
+			}
+			options.onSpanCaptured?.(descendant);
+			spans.push(spanJSON);
+		}
+		const client = capturedSpanScope?.getClient() || getClient();
+		if (droppedUnfinishedSpanCount) client?.recordDroppedEvent("invalid", "span", droppedUnfinishedSpanCount);
+		if (spans.length > MAX_SPAN_COUNT) client?.recordDroppedEvent("buffer_overflow", "span", spans.length - MAX_SPAN_COUNT);
+		const source = this._attributes[mg];
+		delete this._attributes[SEMANTIC_ATTRIBUTE_SENTRY_CUSTOM_SPAN_NAME];
+		let hasGenAiSpans = false;
+		spans.forEach((span) => {
+			delete span.data[SEMANTIC_ATTRIBUTE_SENTRY_CUSTOM_SPAN_NAME];
+			if (span.op?.startsWith("gen_ai.")) hasGenAiSpans = true;
+		});
+		const transaction = {
+			contexts: { trace: spanToTransactionTraceContext(this) },
+			spans: spans.length > MAX_SPAN_COUNT ? spans.sort((a, b) => a.start_timestamp - b.start_timestamp).slice(0, MAX_SPAN_COUNT) : spans,
+			start_timestamp: this._startTime,
+			timestamp: this._endTime,
+			transaction: this._name,
+			type: "transaction",
+			sdkProcessingMetadata: {
+				capturedSpanScope,
+				capturedSpanIsolationScope,
+				dynamicSamplingContext: getDynamicSamplingContextFromSpan(this),
+				hasGenAiSpans
+			},
+			request: normalizedRequest,
+			...source && { transaction_info: { source } }
+		};
+		const measurements = timedEventsToMeasurements(this._events);
+		if (measurements && Object.keys(measurements).length) {
+			DEBUG_BUILD$1 && debug$1.log("[Measurements] Adding measurements to transaction event", JSON.stringify(measurements, void 0, 2));
+			transaction.measurements = measurements;
+		}
+		return transaction;
+	}
+};
+function timeInputToSeconds(span, input) {
+	return spanIsTracerProviderSpan(span) ? otelTimeInputToSeconds(input) : spanTimeInputToSeconds(input);
+}
+function isSpanTimeInput(value) {
+	return value && typeof value === "number" || value instanceof Date || Array.isArray(value);
+}
+function isFullFinishedSpan(input) {
+	return !!input.start_timestamp && !!input.timestamp && !!input.span_id && !!input.trace_id;
+}
+/**
+* `SentrySpan`s can be sent on their own (as a v2 streamed span) rather than as part of a transaction.
+*
+* TODO(standalone): remove once the static (transaction) trace lifecycle is dropped.
+*/
+function isStandaloneSpan(span) {
+	return span instanceof SentrySpan && span.isStandaloneSpan();
+}
+/**
+* Sends a single span on its own, as a v2 streamed span envelope.
+*
+* Used for standalone spans (e.g. a late INP web vital when span streaming is disabled): they are
+* not part of a transaction and are not handled by the span streaming buffer, so we serialize and
+* send them here directly.
+*
+* TODO(standalone): remove once the static (transaction) trace lifecycle is dropped.
+*/
+function sendStandaloneSpan(span, client) {
+	const { beforeSendSpan, traceLifecycle } = client.getOptions();
+	if (traceLifecycle === "static" && isStaticBeforeSendSpanCallback(beforeSendSpan)) {
+		const serializedSpan = captureStandaloneSpanWithStaticCallback(span, client, beforeSendSpan);
+		const dsc = getDynamicSamplingContextFromSpan(span);
+		client.sendEnvelope(createStreamedSpanEnvelope([serializedSpan], dsc, client));
+		return;
+	}
+	const { _segmentSpan, _segmentNameAtCapture, ...serializedSpan } = captureSpan(span, client);
+	const dsc = getDynamicSamplingContextFromSpan(_segmentSpan);
+	client.sendEnvelope(createStreamedSpanEnvelope([serializedSpan], dsc, client));
+}
+
+/**
+* Creates a span. This span is not set as active, so will not get automatic instrumentation spans
+* as children or be able to be accessed via `Sentry.getActiveSpan()`.
+*
+* If you want to create a span that is set as active, use {@link startSpan}.
+*
+* This function will always return a span,
+* it may just be a non-recording span if the span is not sampled or if tracing is disabled.
+*/
+function startInactiveSpan(options) {
+	const spanArguments = parseSentrySpanArguments(options);
+	const { forceTransaction, parentSpan: customParentSpan, scope: customScope } = options;
+	return (customScope ? (callback) => withScope(customScope, callback) : customParentSpan !== void 0 ? (callback) => withActiveSpan$1(customParentSpan, callback) : (callback) => callback())(() => {
+		const scope = getCurrentScope();
+		const parentSpan = getParentSpan(customScope ?? scope, customParentSpan);
+		const client = getClient();
+		if (options.onlyIfParent && !parentSpan) return startMissingRequiredParentSpan(scope, client);
+		return createChildOrRootSpan({
+			parentSpan,
+			spanArguments,
+			forceTransaction,
+			scope
+		});
+	});
+}
+/**
+* Forks the current scope and sets the provided span as active span in the context of the provided callback. Can be
+* passed `null` to start an entirely new span tree.
+*
+* @param span Spans started in the context of the provided callback will be children of this span. If `null` is passed,
+* spans started within the callback will not be attached to a parent span. If the passed span is ignored (`ignoreSpans`),
+* its parent is made active instead, so the spans started in the callback are kept.
+* @param callback Execution context in which the provided span will be active. Is passed the newly forked scope.
+* @returns the value returned from the provided callback function.
+*/
+function withActiveSpan$1(span, callback) {
+	const activeSpan = span && getSpanOrUnignoredParent(span);
+	const acs = getAcs();
+	if (acs.withActiveSpan) return acs.withActiveSpan(activeSpan, callback);
+	return withScope((scope) => {
+		_setSpanForScope(scope, activeSpan || void 0);
+		return callback(scope);
+	});
+}
+/** Suppress tracing in the given callback, ensuring no spans are generated inside of it. */
+function suppressTracing(callback) {
+	const acs = getAcs();
+	if (acs.suppressTracing) return acs.suppressTracing(callback);
+	return withScope((scope) => {
+		scope.setSDKProcessingMetadata({ [SUPPRESS_TRACING_KEY$1]: true });
+		return callback();
+	});
+}
+/** Check if tracing is suppressed. */
+function isTracingSuppressed$1(scope = getCurrentScope()) {
+	const acs = getAcs();
+	if (acs.isTracingSuppressed) return acs.isTracingSuppressed(scope);
+	return scope.getScopeData().sdkProcessingMetadata[SUPPRESS_TRACING_KEY$1] === true;
+}
+/**
+* Starts a new trace for the duration of the provided callback. Spans started within the
+* callback will be part of the new trace instead of a potentially previously started trace.
+*
+* Important: Only use this function if you want to override the default trace lifetime and
+* propagation mechanism of the SDK for the duration and scope of the provided callback.
+* The newly created trace will also be the root of a new distributed trace, for example if
+* you make http requests within the callback.
+* This function might be useful if the operation you want to instrument should not be part
+* of a potentially ongoing trace.
+*
+* Default behavior:
+* - Server-side: A new trace is started for each incoming request.
+* - Browser: A new trace is started for each page our route. Navigating to a new route
+*            or page will automatically create a new trace.
+*/
+function startNewTrace(callback) {
+	const acs = getAcs();
+	if (acs.startNewTrace) return acs.startNewTrace(callback);
+	return withActiveSpan$1(null, () => {
+		return withScope((scope) => {
+			scope.setPropagationContext({
+				traceId: generateTraceId(),
+				sampleRand: safeMathRandom()
+			});
+			DEBUG_BUILD$1 && debug$1.log(`Starting a new trace with id ${scope.getPropagationContext().traceId}`);
+			return callback();
+		});
+	});
+}
+/**
+* The placeholder returned from `startSpan*` when `onlyIfParent` is set but there is no parent span.
+* It carries the current trace id and captured scopes so the trace data it propagates (and any nested
+* span that resolves it as its root via `getRootSpan`) reads its DSC from the scope, preserving a
+* continued trace's DSC instead of fabricating a fresh client one. Also records the dropped-span outcome.
+*/
+function startMissingRequiredParentSpan(scope, client) {
+	client?.recordDroppedEvent("no_parent_span", "span");
+	const span = new SentryNonRecordingSpan({
+		dropReason: "no_parent_span",
+		traceId: scope.getPropagationContext().traceId
+	});
+	setCapturedScopesOnSpan(span, scope, getIsolationScope());
+	return span;
+}
+const IGNORED_SPAN_PARENT_FIELD = "_sentryIgnoredSpanParent";
+/** Returns the parent of an ignored child span, since it never gets sent. Any other span is returned as is. */
+function getSpanOrUnignoredParent(span) {
+	return span[IGNORED_SPAN_PARENT_FIELD] || span;
+}
+function createChildOrRootSpan({ parentSpan: resolvedParentSpan, spanArguments, forceTransaction, scope: currentScope }) {
+	const isolationScope = getIsolationScope();
+	const spanScope = {
+		scope: currentScope,
+		parentSpan: resolvedParentSpan
+	};
+	getClient()?.emit("prepareSpanScope", spanScope);
+	const { scope, parentSpan } = spanScope;
+	if (!hasSpansEnabled()) {
+		const scopePropagationContext = scope.getPropagationContext();
+		const traceId = parentSpan ? parentSpan.spanContext().traceId : scopePropagationContext.traceId;
+		const span = new SentryNonRecordingSpan({ traceId });
+		if (parentSpan && !forceTransaction) addChildSpanToSpan(parentSpan, span);
+		setCapturedScopesOnSpan(span, scope, isolationScope);
+		return span;
+	}
+	const client = getClient();
+	if (_shouldIgnoreStreamedSpan(client, spanArguments)) {
+		if (!isTracingSuppressed$1(scope)) client?.recordDroppedEvent("ignored", "span");
+		const ignoredSpan = new SentryNonRecordingSpan({
+			dropReason: "ignored",
+			traceId: parentSpan?.spanContext().traceId ?? scope.getPropagationContext().traceId
+		});
+		if (parentSpan && !forceTransaction) {
+			addChildSpanToSpan(parentSpan, ignoredSpan);
+			addNonEnumerableProperty(ignoredSpan, IGNORED_SPAN_PARENT_FIELD, parentSpan);
+		}
+		setCapturedScopesOnSpan(ignoredSpan, scope, isolationScope);
+		return ignoredSpan;
+	}
+	let span;
+	if (parentSpan && !forceTransaction) {
+		span = _startChildSpan(parentSpan, scope, spanArguments, isolationScope);
+		addChildSpanToSpan(parentSpan, span);
+	} else if (parentSpan) {
+		const dsc = getDynamicSamplingContextFromSpan(parentSpan);
+		const { traceId, spanId: parentSpanId } = parentSpan.spanContext();
+		const parentSampled = spanIsSampled(parentSpan);
+		span = _startRootSpan({
+			traceId,
+			parentSpanId,
+			...spanArguments
+		}, scope, isolationScope, parentSampled);
+		freezeDscOnSpan(span, dsc);
+	} else {
+		const { traceId, dsc, parentSpanId, sampled: parentSampled } = scope.getPropagationContext();
+		span = _startRootSpan({
+			traceId,
+			parentSpanId,
+			...spanArguments
+		}, scope, isolationScope, parentSampled);
+		if (dsc) freezeDscOnSpan(span, dsc);
+	}
+	logSpanStart(span);
+	return span;
+}
+/**
+* This converts StartSpanOptions to SentrySpanArguments.
+* For the most part (for now) we accept the same options,
+* but some of them need to be transformed.
+*/
+function parseSentrySpanArguments(options) {
+	const initialCtx = {
+		isStandalone: options.experimental?.standalone,
+		...options
+	};
+	if (options.op) initialCtx.attributes = {
+		[Vb]: options.op,
+		...options.attributes
+	};
+	if (options.startTime) {
+		const ctx = { ...initialCtx };
+		ctx.startTimestamp = spanTimeInputToSeconds(options.startTime);
+		delete ctx.startTime;
+		return ctx;
+	}
+	return initialCtx;
+}
+function getAcs() {
+	const carrier = getMainCarrier();
+	return getAsyncContextStrategy(carrier);
+}
+/**
+* Runs the callback with the span active. When the async context strategy bridges to an ambient
+* context (OTel), activation must go through it so the span lands on that context and
+* instrumentation-created child spans nest under it; the scope alone is not consulted there.
+*/
+function _startRootSpan(spanArguments, scope, isolationScope, parentSampled) {
+	const client = getClient();
+	const options = client?.getOptions() || {};
+	const { name = "" } = spanArguments;
+	const mutableSpanSamplingData = {
+		spanAttributes: { ...spanArguments.attributes },
+		spanName: name,
+		parentSampled
+	};
+	client?.emit("beforeSampling", mutableSpanSamplingData, { decision: false });
+	const finalParentSampled = mutableSpanSamplingData.parentSampled ?? parentSampled;
+	const finalAttributes = mutableSpanSamplingData.spanAttributes;
+	const currentPropagationContext = scope.getPropagationContext();
+	const _isTracingSuppressed = isTracingSuppressed$1(scope);
+	const [sampled, sampleRate, localSampleRateWasApplied, dropReason] = _isTracingSuppressed ? [false] : sampleSpan(options, {
+		name,
+		parentSampled: finalParentSampled,
+		attributes: finalAttributes,
+		normalizedRequest: isolationScope.getScopeData().sdkProcessingMetadata.normalizedRequest,
+		parentSampleRate: parseSampleRate(currentPropagationContext.dsc?.sample_rate)
+	}, currentPropagationContext.sampleRand);
+	const rootSpan = new SentrySpan({
+		...spanArguments,
+		attributes: {
+			[mg]: "custom",
+			[SEMANTIC_ATTRIBUTE_SENTRY_SAMPLE_RATE]: sampleRate !== void 0 && localSampleRateWasApplied ? sampleRate : void 0,
+			...finalAttributes
+		},
+		sampled
+	});
+	if (!sampled && client && !_isTracingSuppressed) {
+		DEBUG_BUILD$1 && debug$1.log("[Tracing] Discarding root span because its trace was not chosen to be sampled.");
+		const outcomeReason = dropReason || "sample_rate";
+		if (!hasSpanStreamingEnabled(client) && !spanArguments.isStandalone) client.recordDroppedEvent(outcomeReason, "transaction");
+		client.recordDroppedEvent(outcomeReason, "span");
+	}
+	setCapturedScopesOnSpan(rootSpan, scope, isolationScope);
+	if (client) client.emit("spanStart", rootSpan);
+	return rootSpan;
+}
+/**
+* Creates a new `Span` while setting the current `Span.id` as `parentSpanId`.
+* This inherits the sampling decision from the parent span.
+*/
+function _startChildSpan(parentSpan, scope, spanArguments, isolationScope) {
+	const { spanId, traceId } = parentSpan.spanContext();
+	const _isTracingSuppressed = isTracingSuppressed$1(scope);
+	const sampled = _isTracingSuppressed ? false : spanIsSampled(parentSpan);
+	const childSpan = sampled ? new SentrySpan({
+		...spanArguments,
+		parentSpanId: spanId,
+		traceId,
+		sampled
+	}) : new SentryNonRecordingSpan({ traceId });
+	addChildSpanToSpan(parentSpan, childSpan);
+	setCapturedScopesOnSpan(childSpan, scope, isolationScope);
+	const client = getClient();
+	if (!client) return childSpan;
+	if (spanIsNonRecordingSpan(childSpan)) {
+		if (spanIsNonRecordingSpan(parentSpan) && parentSpan.dropReason) {
+			childSpan.dropReason = parentSpan.dropReason;
+			client.recordDroppedEvent(parentSpan.dropReason, "span");
+		} else if (!_isTracingSuppressed) {
+			childSpan.dropReason = "sample_rate";
+			client.recordDroppedEvent("sample_rate", "span");
+		}
+	}
+	client.emit("spanStart", childSpan);
+	return childSpan;
+}
+function getParentSpan(scope, customParentSpan) {
+	if (customParentSpan) return getSpanOrUnignoredParent(customParentSpan);
+	if (customParentSpan === null) return;
+	const span = getActiveSpan$2(scope);
+	if (!span) return;
+	const client = getClient();
+	if ((client ? client.getOptions() : {}).parentSpanIsAlwaysRootSpan) return getRootSpan(span);
+	return getSpanOrUnignoredParent(span);
+}
+function _shouldIgnoreStreamedSpan(client, spanArguments) {
+	const ignoreSpans = client?.getOptions().ignoreSpans;
+	if (!client || !hasSpanStreamingEnabled(client) || !ignoreSpans?.length) return false;
+	return shouldIgnoreSpan({
+		description: spanArguments.name || "",
+		op: spanArguments.attributes?.[Vb] || spanArguments.op,
+		attributes: spanArguments.attributes
+	}, ignoreSpans);
+}
+/**
+* Whether a span is an ignored (`ignoreSpans`) placeholder. Such a span must not be set as the active
+* span when it has a parent, so its children attach to that parent and get re-parented rather than
+* dropped with it. Shared with the OTel-based provider so both span pipelines apply the same rule.
+*/
+function spanIsIgnored(span) {
+	return spanIsNonRecordingSpan(span) && span.dropReason === "ignored";
+}
+
+// src/utils/debounce.ts
+/**
+* Heavily simplified debounce function based on lodash.debounce.
+*
+* This function takes a callback function (@param fun) and delays its invocation
+* by @param wait milliseconds. Optionally, a maxWait can be specified in @param options,
+* which ensures that the callback is invoked at least once after the specified max. wait time.
+*
+* @param func the function whose invocation is to be debounced
+* @param wait the minimum time until the function is invoked after it was called once
+* @param options the options object, which can contain the `maxWait` property
+*
+* @returns the debounced version of the function, which needs to be called at least once to start the
+*          debouncing process. Subsequent calls will reset the debouncing timer and, in case @paramfunc
+*          was already invoked in the meantime, return @param func's return value.
+*          The debounced function has two additional properties:
+*          - `flush`: Invokes the debounced function immediately and returns its return value
+*          - `cancel`: Cancels the debouncing process and resets the debouncing timer
+*/
+function debounce(func, wait, options) {
+	let callbackReturnValue;
+	let timerId;
+	let maxTimerId;
+	const maxWait = Math.max(options.maxWait, wait) ;
+	const setTimeoutImpl = options?.setTimeoutImpl || setTimeout;
+	function invokeFunc() {
+		cancelTimers();
+		callbackReturnValue = func();
+		return callbackReturnValue;
+	}
+	function cancelTimers() {
+		timerId !== void 0 && clearTimeout(timerId);
+		maxTimerId !== void 0 && clearTimeout(maxTimerId);
+		timerId = maxTimerId = void 0;
+	}
+	function flush() {
+		if (timerId !== void 0 || maxTimerId !== void 0) return invokeFunc();
+		return callbackReturnValue;
+	}
+	function debounced() {
+		if (timerId) clearTimeout(timerId);
+		timerId = setTimeoutImpl(invokeFunc, wait);
+		if (maxWait && maxTimerId === void 0) maxTimerId = setTimeoutImpl(invokeFunc, maxWait);
+		return callbackReturnValue;
+	}
+	debounced.cancel = cancelTimers;
+	debounced.flush = flush;
+	return debounced;
+}
+
+// src/tracing/deferSegmentSpanCapture.ts
+const CAPTURED_SPANS = /* @__PURE__ */ new WeakSet();
+const isSpanAlreadyCaptured = (span) => CAPTURED_SPANS.has(span);
+const markSpanCaptured = (span) => {
+	CAPTURED_SPANS.add(span);
+};
+const CLIENT_QUEUES = /* @__PURE__ */ new WeakMap();
+/**
+* @private Private API with no semver guarantees!
+*
+* Enable deferred segment-span transaction capture for a client: create its debounced queue and
+* register the strategy (idempotent).
+*
+* `SentrySpan` otherwise assembles the transaction synchronously the instant a segment span ends, which
+* drops children whose async instrumentation closes them later (a diagnostics-channel `asyncEnd`
+* callback in the same tick, or engine spans replayed on a later tick). The debounced snapshot delays
+* capture just enough for those later span ends to land first; a child that still ends after it is
+* emitted as its own orphan transaction. Pending captures drain on the client's `flush` hook, so
+* `Sentry.flush()` / `client.close()` cannot resolve before they run.
+*/
+function _INTERNAL_setDeferSegmentSpanCapture(client) {
+	if (!getSegmentSpanCaptureStrategy()) setSegmentSpanCaptureStrategy(deferredSegmentSpanCaptureStrategy);
+	if (CLIENT_QUEUES.has(client)) return;
+	const pendingCaptures = /* @__PURE__ */ new Set();
+	const debouncedDrain = debounce(() => {
+		const captures = [...pendingCaptures];
+		pendingCaptures.clear();
+		for (const capture of captures) capture();
+	}, 1, { maxWait: 100 });
+	client.on("flush", () => {
+		debouncedDrain.flush();
+	});
+	CLIENT_QUEUES.set(client, (capture) => {
+		pendingCaptures.add(capture);
+		debouncedDrain();
+	});
+}
+const deferredSegmentSpanCaptureStrategy = {
+	onSegmentSpanEnded(convert, scope) {
+		const client = scope.getClient();
+		const enqueue = client && CLIENT_QUEUES.get(client);
+		if (!enqueue) {
+			const transactionEvent = convert();
+			if (transactionEvent) client?.captureEvent(transactionEvent);
+			return;
+		}
+		enqueue(() => {
+			const transactionEvent = convert({
+				isSpanAlreadyCaptured,
+				onSpanCaptured: markSpanCaptured
+			});
+			if (transactionEvent) client.captureEvent(transactionEvent);
+		});
+	},
+	onChildSpanEnded(span, rootSpan, convert, scope) {
+		if (CAPTURED_SPANS.has(span) || !CAPTURED_SPANS.has(rootSpan)) return;
+		const client = scope.getClient();
+		const enqueue = client && CLIENT_QUEUES.get(client);
+		const captureOrphan = () => {
+			const transactionEvent = convert({
+				isSpanAlreadyCaptured,
+				onSpanCaptured: markSpanCaptured
+			});
+			if (transactionEvent?.contexts?.trace?.data) transactionEvent.contexts.trace.data["sentry.parent_span_already_sent"] = true;
+			if (transactionEvent) client?.captureEvent(transactionEvent);
+		};
+		if (enqueue) enqueue(captureOrphan);
+		else captureOrphan();
+	}
+};
+
+// src/envelope.ts
+/**
+* Apply SdkInfo (name, version, packages, integrations) to the corresponding event key.
+* Merge with existing data if any.
+*
+* @internal, exported only for testing
+**/
+function _enhanceEventWithSdkInfo(event, newSdkInfo) {
+	if (!newSdkInfo) return event;
+	const eventSdkInfo = event.sdk || {};
+	event.sdk = {
+		...eventSdkInfo,
+		name: eventSdkInfo.name || newSdkInfo.name,
+		version: eventSdkInfo.version || newSdkInfo.version,
+		integrations: [...event.sdk?.integrations || [], ...newSdkInfo.integrations || []],
+		packages: [...event.sdk?.packages || [], ...newSdkInfo.packages || []],
+		settings: event.sdk?.settings || newSdkInfo.settings ? {
+			...event.sdk?.settings,
+			...newSdkInfo.settings
+		} : void 0
+	};
+	return event;
+}
+/** Creates an envelope from a Session */
+function createSessionEnvelope(session, dsn, metadata, tunnel) {
+	const sdkInfo = getSdkMetadataForEnvelopeHeader(metadata);
+	const envelopeHeaders = {
+		sent_at: new Date(safeDateNow()).toISOString(),
+		...sdkInfo && { sdk: sdkInfo },
+		...!!tunnel && dsn && { dsn: dsnToString(dsn) }
+	};
+	const envelopeItem = "aggregates" in session ? [{ type: "sessions" }, session] : [{ type: "session" }, session.toJSON()];
+	return createEnvelope(envelopeHeaders, [envelopeItem]);
+}
+/**
+* Create an Envelope from an event.
+*/
+function createEventEnvelope(event, dsn, metadata, tunnel) {
+	const sdkInfo = getSdkMetadataForEnvelopeHeader(metadata);
+	const eventType = event.type && event.type !== "replay_event" ? event.type : "event";
+	_enhanceEventWithSdkInfo(event, metadata?.sdk);
+	const envelopeHeaders = createEventEnvelopeHeaders(event, sdkInfo, tunnel, dsn);
+	delete event.sdkProcessingMetadata;
+	return createEnvelope(envelopeHeaders, [[{ type: eventType }, event]]);
+}
+
+// src/utils/syncpromise.ts
+/** SyncPromise internal states */
+const STATE_PENDING = 0;
+const STATE_RESOLVED = 1;
+const STATE_REJECTED = 2;
+/**
+* Creates a resolved sync promise.
+*
+* @param value the value to resolve the promise with
+* @returns the resolved sync promise
+*/
+function resolvedSyncPromise(value) {
+	return new SyncPromise((resolve) => {
+		resolve(value);
+	});
+}
+/**
+* Creates a rejected sync promise.
+*
+* @param value the value to reject the promise with
+* @returns the rejected sync promise
+*/
+function rejectedSyncPromise(reason) {
+	return new SyncPromise((_, reject) => {
+		reject(reason);
+	});
+}
+/**
+* Thenable class that behaves like a Promise and follows it's interface
+* but is not async internally
+*/
+var SyncPromise = class SyncPromise {
+	constructor(executor) {
+		this._state = STATE_PENDING;
+		this._handlers = [];
+		this._runExecutor(executor);
+	}
+	/** @inheritdoc */
+	then(onfulfilled, onrejected) {
+		return new SyncPromise((resolve, reject) => {
+			this._handlers.push([
+				false,
+				(result) => {
+					if (!onfulfilled) resolve(result);
+					else try {
+						resolve(onfulfilled(result));
+					} catch (e) {
+						reject(e);
+					}
+				},
+				(reason) => {
+					if (!onrejected) reject(reason);
+					else try {
+						resolve(onrejected(reason));
+					} catch (e) {
+						reject(e);
+					}
+				}
+			]);
+			this._executeHandlers();
+		});
+	}
+	/** @inheritdoc */
+	catch(onrejected) {
+		return this.then((val) => val, onrejected);
+	}
+	/** @inheritdoc */
+	finally(onfinally) {
+		return new SyncPromise((resolve, reject) => {
+			let val;
+			let isRejected;
+			return this.then((value) => {
+				isRejected = false;
+				val = value;
+				if (onfinally) onfinally();
+			}, (reason) => {
+				isRejected = true;
+				val = reason;
+				if (onfinally) onfinally();
+			}).then(() => {
+				if (isRejected) {
+					reject(val);
+					return;
+				}
+				resolve(val);
+			});
+		});
+	}
+	/** Excute the resolve/reject handlers. */
+	_executeHandlers() {
+		if (this._state === STATE_PENDING) return;
+		const cachedHandlers = this._handlers.slice();
+		this._handlers = [];
+		cachedHandlers.forEach((handler) => {
+			if (handler[0]) return;
+			if (this._state === STATE_RESOLVED) handler[1](this._value);
+			if (this._state === STATE_REJECTED) handler[2](this._value);
+			handler[0] = true;
+		});
+	}
+	/** Run the executor for the SyncPromise. */
+	_runExecutor(executor) {
+		const setResult = (state, value) => {
+			if (this._state !== STATE_PENDING) return;
+			if (isThenable(value)) {
+				value.then(resolve, reject);
+				return;
+			}
+			this._state = state;
+			this._value = value;
+			this._executeHandlers();
+		};
+		const resolve = (value) => {
+			setResult(STATE_RESOLVED, value);
+		};
+		const reject = (reason) => {
+			setResult(STATE_REJECTED, reason);
+		};
+		try {
+			executor(resolve, reject);
+		} catch (e) {
+			reject(e);
+		}
+	}
+};
+
+// src/eventProcessors.ts
+/**
+* Process an array of event processors, returning the processed event (or `null` if the event was dropped).
+*/
+function notifyEventProcessors(processors, event, hint, index = 0, onDrop) {
+	try {
+		const result = _notifyEventProcessors(event, hint, processors, index, onDrop);
+		return isThenable(result) ? result : resolvedSyncPromise(result);
+	} catch (error) {
+		return rejectedSyncPromise(error);
+	}
+}
+function _notifyEventProcessors(event, hint, processors, index, onDrop) {
+	const processor = processors[index];
+	if (!event || !processor) return event;
+	const processorName = `Event processor "${processor.id || "?"}"`;
+	let callbackError = false;
+	const result = safeCallback(DEBUG_BUILD$1 ? `${processorName} threw an error, dropping event:` : "", () => processor({ ...event }, hint), () => {
+		callbackError = true;
+		return null;
+	});
+	DEBUG_BUILD$1 && result === null && debug$1.log(`${processorName} dropped event`);
+	if (isThenable(result)) return result.then((final) => {
+		if (!final) {
+			onDrop?.(callbackError ? "callback_error" : "event_processor");
+			return null;
+		}
+		return _notifyEventProcessors(final, hint, processors, index + 1, onDrop);
+	});
+	if (!result) {
+		onDrop?.(callbackError ? "callback_error" : "event_processor");
+		return null;
+	}
+	return _notifyEventProcessors(result, hint, processors, index + 1, onDrop);
+}
+
+// src/utils/debug-ids.ts
+let parsedStackResults;
+let lastSentryKeysCount;
+let lastNativeKeysCount;
+let cachedFilenameDebugIds;
+/**
+* Returns a map of filenames to debug identifiers.
+* Supports both proprietary _sentryDebugIds and native _debugIds (e.g., from Vercel) formats.
+*/
+function getFilenameToDebugIdMap(stackParser) {
+	const sentryDebugIdMap = GLOBAL_OBJ._sentryDebugIds;
+	const nativeDebugIdMap = GLOBAL_OBJ._debugIds;
+	if (!sentryDebugIdMap && !nativeDebugIdMap) return {};
+	const sentryDebugIdKeys = sentryDebugIdMap ? Object.keys(sentryDebugIdMap) : [];
+	const nativeDebugIdKeys = nativeDebugIdMap ? Object.keys(nativeDebugIdMap) : [];
+	if (cachedFilenameDebugIds && sentryDebugIdKeys.length === lastSentryKeysCount && nativeDebugIdKeys.length === lastNativeKeysCount) return cachedFilenameDebugIds;
+	lastSentryKeysCount = sentryDebugIdKeys.length;
+	lastNativeKeysCount = nativeDebugIdKeys.length;
+	cachedFilenameDebugIds = {};
+	if (!parsedStackResults) parsedStackResults = {};
+	const processDebugIds = (debugIdKeys, debugIdMap) => {
+		for (const key of debugIdKeys) {
+			const debugId = debugIdMap[key];
+			const result = parsedStackResults?.[key];
+			if (result && cachedFilenameDebugIds && debugId) {
+				cachedFilenameDebugIds[result[0]] = debugId;
+				if (parsedStackResults) parsedStackResults[key] = [result[0], debugId];
+			} else if (debugId) {
+				const parsedStack = stackParser(key);
+				for (let i = parsedStack.length - 1; i >= 0; i--) {
+					const filename = parsedStack[i]?.filename;
+					if (filename && cachedFilenameDebugIds && parsedStackResults) {
+						cachedFilenameDebugIds[filename] = debugId;
+						parsedStackResults[key] = [filename, debugId];
+						break;
+					}
+				}
+			}
+		}
+	};
+	if (sentryDebugIdMap) processDebugIds(sentryDebugIdKeys, sentryDebugIdMap);
+	if (nativeDebugIdMap) processDebugIds(nativeDebugIdKeys, nativeDebugIdMap);
+	return cachedFilenameDebugIds;
+}
+
+// src/utils/eventUtils.ts
+function isInternalException(hint) {
+	return hint.data?.__sentry__ === true;
+}
+/**
+* Get a list of possible event messages from a Sentry event.
+*/
+function getPossibleEventMessages(event) {
+	const possibleMessages = [];
+	if (event.message) possibleMessages.push(event.message);
+	try {
+		const lastException = event.exception.values[event.exception.values.length - 1];
+		if (lastException?.value) {
+			possibleMessages.push(lastException.value);
+			if (lastException.type) possibleMessages.push(`${lastException.type}: ${lastException.value}`);
+		}
+	} catch {}
+	return possibleMessages;
+}
+
+// src/utils/prepareEvent.ts
+/**
+* Adds common information to events.
+*
+* The information includes release and environment from `options`,
+* breadcrumbs and context (extra, tags and user) from the scope.
+*
+* Information that is already present in the event is never overwritten. For
+* nested objects, such as the context, keys are merged.
+*
+* @param event The original event.
+* @param hint May contain additional information about the original exception.
+* @param scope A scope containing event metadata.
+* @returns A new event with more information, or `null` if an event processor dropped it (or threw). In that case the
+*   drop has already been recorded on the client, so callers must not record it again.
+* @hidden
+*/
+function prepareEvent(options, event, hint, scope, client, isolationScope) {
+	const { normalizeDepth = 3, normalizeMaxBreadth = 1e3 } = options;
+	const prepared = {
+		...event,
+		event_id: event.event_id || hint.event_id || uuid4(),
+		timestamp: event.timestamp || dateTimestampInSeconds()
+	};
+	const integrations = hint.integrations || options.integrations.map((i) => i.name);
+	applyClientOptions(prepared, options);
+	applyIntegrationsMetadata(prepared, integrations);
+	if (client) client.emit("applyFrameMetadata", event);
+	if (event.type === void 0) applyDebugIds(prepared, options.stackParser);
+	const finalScope = getFinalScope(scope, hint.captureContext);
+	if (hint.mechanism) addExceptionMechanismToCapturedException(prepared, hint.mechanism);
+	const clientEventProcessors = client ? client.getEventProcessors() : [];
+	const data = getCombinedScopeData(isolationScope, finalScope);
+	const attachments = [...hint.attachments || [], ...data.attachments];
+	if (attachments.length) hint.attachments = attachments;
+	applyScopeDataToEvent(prepared, data);
+	const span = getActiveSpan$2(finalScope);
+	if (span) applySpanToEvent(prepared, span);
+	applyEscapedErrorSpanToEvent(prepared, hint, finalScope);
+	const eventProcessors = [...clientEventProcessors, ...data.eventProcessors];
+	const isTransaction = event.type === "transaction";
+	const spanCountBeforeProcessing = event.spans?.length || 0;
+	return (isInternalException(hint) ? resolvedSyncPromise(prepared) : notifyEventProcessors(eventProcessors, prepared, hint, 0, (reason) => {
+		if (!client) return;
+		client.recordDroppedEvent(reason, getDataCategoryByType(event.type));
+		if (isTransaction) client.recordDroppedEvent(reason, "span", 1 + spanCountBeforeProcessing);
+	})).then((evt) => {
+		if (!evt) return null;
+		if (isTransaction && client) {
+			const droppedSpanCount = spanCountBeforeProcessing - (evt.spans?.length || 0);
+			if (droppedSpanCount > 0) client.recordDroppedEvent("event_processor", "span", droppedSpanCount);
+		}
+		applyDebugMeta(evt);
+		if (typeof normalizeDepth === "number" && normalizeDepth > 0) return normalizeEvent(evt, normalizeDepth, normalizeMaxBreadth);
+		return evt;
+	});
+}
+/**
+* Enhances event using the client configuration.
+* It takes care of all "static" values like environment, release and `dist`,
+* as well as truncating overly long values.
+*
+* Only exported for tests.
+*
+* @param event event instance to be enhanced
+*/
+function applyClientOptions(event, options) {
+	const { environment, release, dist, maxValueLength } = options;
+	event.environment = event.environment || environment || "production";
+	if (!event.release && release) event.release = release;
+	if (!event.dist && dist) event.dist = dist;
+	const request = event.request;
+	if (request?.url && maxValueLength) request.url = truncate(request.url, maxValueLength);
+	if (maxValueLength) event.exception?.values?.forEach((exception) => {
+		if (exception.value) exception.value = truncate(exception.value, maxValueLength);
+	});
+}
+/**
+* Puts debug IDs into the stack frames of an error event.
+*/
+function applyDebugIds(event, stackParser) {
+	const filenameDebugIdMap = getFilenameToDebugIdMap(stackParser);
+	event.exception?.values?.forEach((exception) => {
+		exception.stacktrace?.frames?.forEach((frame) => {
+			if (frame.filename) frame.debug_id = filenameDebugIdMap[frame.filename];
+		});
+	});
+}
+/**
+* Moves debug IDs from the stack frames of an error event into the debug_meta field.
+*/
+function applyDebugMeta(event) {
+	const filenameDebugIdMap = {};
+	event.exception?.values?.forEach((exception) => {
+		exception.stacktrace?.frames?.forEach((frame) => {
+			if (frame.debug_id) {
+				if (frame.abs_path) filenameDebugIdMap[frame.abs_path] = frame.debug_id;
+				else if (frame.filename) filenameDebugIdMap[frame.filename] = frame.debug_id;
+				delete frame.debug_id;
+			}
+		});
+	});
+	if (Object.keys(filenameDebugIdMap).length === 0) return;
+	event.debug_meta = event.debug_meta || {};
+	event.debug_meta.images = event.debug_meta.images || [];
+	const images = event.debug_meta.images;
+	Object.entries(filenameDebugIdMap).forEach(([filename, debug_id]) => {
+		images.push({
+			type: "sourcemap",
+			code_file: filename,
+			debug_id
+		});
+	});
+}
+/**
+* This function adds all used integrations to the SDK info in the event.
+* @param event The event that will be filled with all integrations.
+*/
+function applyIntegrationsMetadata(event, integrationNames) {
+	if (integrationNames.length > 0) {
+		event.sdk = event.sdk || {};
+		event.sdk.integrations = [...event.sdk.integrations || [], ...integrationNames];
+	}
+}
+/**
+* Applies `normalize` function on necessary `Event` attributes to make them safe for serialization.
+* Normalized keys:
+* - `breadcrumbs.data`
+* - `user`
+* - `contexts`
+* - `extra`
+* @param event Event
+* @returns Normalized event
+*/
+function normalizeEvent(event, depth, maxBreadth) {
+	if (!event) return null;
+	const normalized = {
+		...event,
+		...event.breadcrumbs && { breadcrumbs: event.breadcrumbs.map((b) => ({
+			...b,
+			...b.data && { data: normalize(b.data, depth, maxBreadth) }
+		})) },
+		...event.user && { user: normalize(event.user, depth, maxBreadth) },
+		...event.contexts && { contexts: normalize(event.contexts, depth, maxBreadth) },
+		...event.extra && { extra: normalize(event.extra, depth, maxBreadth) }
+	};
+	if (event.contexts?.trace && normalized.contexts) {
+		normalized.contexts.trace = event.contexts.trace;
+		if (event.contexts.trace.data) normalized.contexts.trace.data = normalize(event.contexts.trace.data, depth, maxBreadth);
+	}
+	if (event.spans) normalized.spans = event.spans.map((span) => {
+		return {
+			...span,
+			...span.data && { data: normalize(span.data, depth, maxBreadth) }
+		};
+	});
+	if (event.contexts?.flags && normalized.contexts) normalized.contexts.flags = normalize(event.contexts.flags, 3, maxBreadth);
+	return normalized;
+}
+function getFinalScope(scope, captureContext) {
+	if (!captureContext) return scope;
+	const finalScope = scope ? scope.clone() : new Scope();
+	finalScope.update(captureContext);
+	return finalScope;
+}
+/**
+* Parse either an `EventHint` directly, or convert a `CaptureContext` to an `EventHint`.
+* This is used to allow to update method signatures that used to accept a `CaptureContext` but should now accept an `EventHint`.
+*/
+function parseEventHintOrCaptureContext(hint) {
+	return;
+}
+
+// src/exports.ts
+/**
+* Captures an exception event and sends it to Sentry.
+*
+* @param exception The exception to capture.
+* @param hint Optional additional data to attach to the Sentry event.
+* @returns the id of the captured Sentry event.
+*/
+function captureException(exception, hint) {
+	return getCurrentScope().captureException(exception, parseEventHintOrCaptureContext());
+}
+/**
+* Set an object that will be merged sent as tags data with the event.
+* @param tags Tags context object to merge into current context.
+*/
+function setTags(tags) {
+	getIsolationScope().setTags(tags);
+}
+/**
+* Call `flush()` on the current client, if there is one. See {@link Client.flush}.
+*
+* @param timeout Maximum time in ms the client should wait to flush its event queue. Omitting this parameter will cause
+* the client to wait until all events are sent before resolving the promise.
+* @returns A promise which resolves to `true` if the queue successfully drains before the timeout, or `false` if it
+* doesn't (or if there's no client defined).
+*/
+async function flush(timeout) {
+	const client = getClient();
+	if (client) return client.flush(timeout);
+	DEBUG_BUILD$1 && debug$1.warn("Cannot flush events. No client defined.");
+	return Promise.resolve(false);
+}
+/** If the SDK is initialized & enabled. */
+function isEnabled() {
+	const client = getClient();
+	return client?.getOptions().enabled !== false && !!client?.getTransport();
+}
+
+/** Returns the prefix to construct Sentry ingestion API endpoints. */
+function getBaseApiEndpoint(dsn) {
+	const protocol = dsn.protocol ? `${dsn.protocol}:` : "";
+	const port = dsn.port ? `:${dsn.port}` : "";
+	return `${protocol}//${dsn.host}${port}${dsn.path ? `/${dsn.path}` : ""}/api/`;
+}
+/** Returns the ingest API endpoint for target. */
+function _getIngestEndpoint(dsn) {
+	return `${getBaseApiEndpoint(dsn)}${dsn.projectId}/envelope/`;
+}
+/** Returns a URL-encoded string with auth config suitable for a query string. */
+function _encodedAuth(dsn, sdkInfo) {
+	const params = { sentry_version: "7" };
+	if (dsn.publicKey) params.sentry_key = dsn.publicKey;
+	if (sdkInfo) params.sentry_client = `${sdkInfo.name}/${sdkInfo.version}`;
+	return new URLSearchParams(params).toString();
+}
+/**
+* Returns the envelope endpoint URL with auth in the query string.
+*
+* Sending auth as part of the query string and not as custom HTTP headers avoids CORS preflight requests.
+*/
+function getEnvelopeEndpointWithUrlEncodedAuth(dsn, tunnel, sdkInfo) {
+	return tunnel ? tunnel : `${_getIngestEndpoint(dsn)}?${_encodedAuth(dsn, sdkInfo)}`;
+}
+
+// src/tracing/spans/extractGenAiSpans.ts
+/**
+* Extracts gen_ai spans from a transaction event, converts them to span v2 format,
+* and returns them as a SpanContainerItem.
+*
+* Only applies to static mode (non-streaming) transactions.
+*
+* WARNING: This function mutates `event.spans` by removing the extracted gen_ai spans
+* from the array. Call this before creating the event envelope so the transaction
+* item does not include the extracted spans.
+*/
+function extractGenAiSpansFromEvent(event, client) {
+	if (event.type !== "transaction" || !event.spans?.length || !event.sdkProcessingMetadata?.hasGenAiSpans || hasSpanStreamingEnabled(client)) return;
+	const genAiSpans = [];
+	const remainingSpans = [];
+	for (const span of event.spans) if (span.op?.startsWith("gen_ai.")) genAiSpans.push(spanJsonToSerializedStreamedSpan(span));
+	else remainingSpans.push(span);
+	if (genAiSpans.length === 0) return;
+	event.spans = remainingSpans;
+	return createSpanContainerItem(genAiSpans, client);
+}
+
+// src/utils/promisebuffer.ts
+const SENTRY_BUFFER_FULL_ERROR = Symbol.for("SentryBufferFullError");
+/**
+* Creates an new PromiseBuffer object with the specified limit
+* @param limit max number of promises that can be stored in the buffer
+*/
+function makePromiseBuffer(limit = 100) {
+	const buffer = /* @__PURE__ */ new Set();
+	function isReady() {
+		return buffer.size < limit;
+	}
+	/**
+	* Remove a promise from the queue.
+	*
+	* @param task Can be any PromiseLike<T>
+	* @returns Removed promise.
+	*/
+	function remove(task) {
+		buffer.delete(task);
+	}
+	/**
+	* Add a promise (representing an in-flight action) to the queue, and set it to remove itself on fulfillment.
+	*
+	* @param taskProducer A function producing any PromiseLike<T>; In previous versions this used to be `task:
+	*        PromiseLike<T>`, but under that model, Promises were instantly created on the call-site and their executor
+	*        functions therefore ran immediately. Thus, even if the buffer was full, the action still happened. By
+	*        requiring the promise to be wrapped in a function, we can defer promise creation until after the buffer
+	*        limit check.
+	* @returns The original promise.
+	*/
+	function add(taskProducer) {
+		if (!isReady()) return rejectedSyncPromise(SENTRY_BUFFER_FULL_ERROR);
+		const task = taskProducer();
+		buffer.add(task);
+		task.then(() => remove(task), () => remove(task));
+		return task;
+	}
+	/**
+	* Wait for all promises in the queue to resolve or for timeout to expire, whichever comes first.
+	*
+	* @param timeout The time, in ms, after which to resolve to `false` if the queue is still non-empty. Passing `0` (or
+	* not passing anything) will make the promise wait as long as it takes for the queue to drain before resolving to
+	* `true`.
+	* @returns A promise which will resolve to `true` if the queue is already empty or drains before the timeout, and
+	* `false` otherwise
+	*/
+	function drain(timeout) {
+		if (!buffer.size) return resolvedSyncPromise(true);
+		const drainPromise = Promise.allSettled(Array.from(buffer)).then(() => true);
+		if (!timeout) return drainPromise;
+		const promises = [drainPromise, new Promise((resolve) => safeUnref(setTimeout(() => resolve(false), timeout)))];
+		return Promise.race(promises);
+	}
+	return {
+		get $() {
+			return Array.from(buffer);
+		},
+		add,
+		drain
+	};
+}
+
+// src/utils/ratelimit.ts
+const DEFAULT_RETRY_AFTER = 6e4;
+/**
+* Extracts Retry-After value from the request header or returns default value
+* @param header string representation of 'Retry-After' header
+* @param now current unix timestamp
+*
+*/
+function parseRetryAfterHeader(header, now = safeDateNow()) {
+	const headerDelay = parseInt(`${header}`, 10);
+	if (!isNaN(headerDelay)) return headerDelay * 1e3;
+	const headerDate = Date.parse(`${header}`);
+	if (!isNaN(headerDate)) return headerDate - now;
+	return DEFAULT_RETRY_AFTER;
+}
+/**
+* Gets the time that the given category is disabled until for rate limiting.
+* In case no category-specific limit is set but a general rate limit across all categories is active,
+* that time is returned.
+*
+* @return the time in ms that the category is disabled until or 0 if there's no active rate limit.
+*/
+function disabledUntil(limits, dataCategory) {
+	return limits[dataCategory] || limits.all || 0;
+}
+/**
+* Checks if a category is rate limited
+*/
+function isRateLimited(limits, dataCategory, now = safeDateNow()) {
+	return disabledUntil(limits, dataCategory) > now;
+}
+/**
+* Update ratelimits from incoming headers.
+*
+* @return the updated RateLimits object.
+*/
+function updateRateLimits(limits, response, now = safeDateNow()) {
+	const updatedRateLimits = { ...limits };
+	forEachRateLimit(response, now, (category, until) => {
+		updatedRateLimits[category] = Math.max(updatedRateLimits[category] || 0, until);
+	});
+	return updatedRateLimits;
+}
+/**
+* Calls `extendRateLimit` with the category and deadline of each rate limit in the response.
+*/
+function forEachRateLimit({ statusCode, headers }, now, extendRateLimit) {
+	const rateLimitHeader = headers?.["x-sentry-rate-limits"];
+	const retryAfterHeader = headers?.["retry-after"];
+	if (rateLimitHeader)
+ /**
+	* rate limit headers are of the form
+	*     <header>,<header>,..
+	* where each <header> is of the form
+	*     <retry_after>: <categories>: <scope>: <reason_code>: <namespaces>
+	* where
+	*     <retry_after> is a delay in seconds
+	*     <categories> is the event type(s) (error, transaction, etc) being rate limited and is of the form
+	*         <category>;<category>;...
+	*     <scope> is what's being limited (org, project, or key) - ignored by SDK
+	*     <reason_code> is an arbitrary string like "org_quota" - ignored by SDK
+	*     <namespaces> Semicolon-separated list of metric namespace identifiers. Defines which namespace(s) will be affected.
+	*         Only present if rate limit applies to the metric_bucket data category.
+	*/
+	for (const limit of rateLimitHeader.trim().split(",")) {
+		const [retryAfter, categories, , , namespaces] = limit.split(":", 5);
+		const headerDelay = parseInt(retryAfter, 10);
+		const delay = (!isNaN(headerDelay) ? headerDelay : 60) * 1e3;
+		if (!categories) extendRateLimit("all", now + delay);
+		else for (const category of categories.split(";")) if (category === "metric_bucket") {
+			if (!namespaces || namespaces.split(";").includes("custom")) extendRateLimit(category, now + delay);
+		} else extendRateLimit(category, now + delay);
+	}
+	else if (retryAfterHeader) extendRateLimit("all", now + parseRetryAfterHeader(retryAfterHeader, now));
+	else if (statusCode === 429) extendRateLimit("all", now + 6e4);
+}
+
+/**
+* Creates an instance of a Sentry `Transport`
+*
+* @param options
+* @param makeRequest
+*/
+function createTransport(options, makeRequest, buffer = makePromiseBuffer(options.bufferSize || 64)) {
+	let rateLimits = {};
+	const flush = (timeout) => buffer.drain(timeout);
+	function recordItemLoss(reason, [headers, payload], type) {
+		const dataCategory = envelopeItemTypeToDataCategory(type);
+		if (type === "transaction") options.recordDroppedEvent(reason, "span", (payload.spans?.length ?? 0) + 1);
+		options.recordDroppedEvent(reason, dataCategory, typeof headers.item_count === "number" ? headers.item_count : 1);
+	}
+	function send(envelope) {
+		const filteredEnvelopeItems = [];
+		forEachEnvelopeItem(envelope, (item, type) => {
+			if (isRateLimited(rateLimits, envelopeItemTypeToDataCategory(type))) recordItemLoss("ratelimit_backoff", item, type);
+			else filteredEnvelopeItems.push(item);
+		});
+		if (filteredEnvelopeItems.length === 0) return Promise.resolve({});
+		const filteredEnvelope = createEnvelope(envelope[0], filteredEnvelopeItems);
+		const recordEnvelopeLoss = (reason) => {
+			if (envelopeContainsItemType(filteredEnvelope, ["client_report"])) {
+				DEBUG_BUILD$1 && debug$1.warn(`Dropping client report. Will not send outcomes (reason: ${reason}).`);
+				return;
+			}
+			forEachEnvelopeItem(filteredEnvelope, (item, type) => {
+				recordItemLoss(reason, item, type);
+			});
+		};
+		const requestTask = () => makeRequest({ body: serializeEnvelope(filteredEnvelope) }).then((response) => {
+			if (response.statusCode === 413) {
+				DEBUG_BUILD$1 && debug$1.error("Sentry responded with status code 413. Envelope was discarded due to exceeding size limits.");
+				recordEnvelopeLoss("send_error");
+				return response;
+			}
+			if (DEBUG_BUILD$1 && response.statusCode !== void 0 && (response.statusCode < 200 || response.statusCode >= 300)) debug$1.warn(`Sentry responded with status code ${response.statusCode} to sent event.`);
+			rateLimits = updateRateLimits(rateLimits, response);
+			return response;
+		}, (error) => {
+			recordEnvelopeLoss("network_error");
+			DEBUG_BUILD$1 && debug$1.error("Encountered error running transport request:", error);
+			throw error;
+		});
+		return buffer.add(requestTask).then((result) => result, (error) => {
+			if (error === SENTRY_BUFFER_FULL_ERROR) {
+				DEBUG_BUILD$1 && debug$1.error("Skipped sending event because buffer is full.");
+				recordEnvelopeLoss("queue_overflow");
+				return Promise.resolve({});
+			} else throw error;
+		});
+	}
+	return {
+		send,
+		flush
+	};
+}
+
+// src/utils/clientreport.ts
+/**
+* Creates client report envelope
+* @param discarded_events An array of discard events
+* @param dsn A DSN that can be set on the header. Optional.
+*/
+function createClientReportEnvelope(discarded_events, dsn, timestamp) {
+	const clientReportItem = [{ type: "client_report" }, {
+		timestamp: dateTimestampInSeconds(),
+		discarded_events
+	}];
+	return createEnvelope(dsn ? { dsn } : {}, [clientReportItem]);
+}
+
+// src/utils/transactionEvent.ts
+/**
+* Converts a transaction event to a span JSON object.
+*/
+function convertTransactionEventToSpanJson(event) {
+	const { trace_id, parent_span_id, span_id, status, origin, data, op, links } = event.contexts?.trace ?? {};
+	return {
+		data: data ?? {},
+		description: event.transaction,
+		op,
+		parent_span_id,
+		span_id: span_id ?? "",
+		start_timestamp: event.start_timestamp ?? 0,
+		status: status ?? "ok",
+		timestamp: event.timestamp,
+		trace_id: trace_id ?? "",
+		origin,
+		links,
+		profile_id: data?.[Xb],
+		exclusive_time: data?.[_b],
+		measurements: event.measurements,
+		is_segment: true
+	};
+}
+/**
+* Converts a span JSON object to a transaction event.
+*/
+function convertSpanJsonToTransactionEvent(span) {
+	return {
+		type: "transaction",
+		timestamp: span.timestamp,
+		start_timestamp: span.start_timestamp,
+		transaction: span.description,
+		contexts: { trace: {
+			trace_id: span.trace_id,
+			span_id: span.span_id,
+			parent_span_id: span.parent_span_id,
+			op: span.op,
+			status: span.status,
+			origin: span.origin,
+			links: span.links,
+			data: {
+				...span.data,
+				...span.profile_id && { [Xb]: span.profile_id },
+				...span.exclusive_time && { [_b]: span.exclusive_time }
+			}
+		} },
+		measurements: span.measurements
+	};
+}
+
+// src/utils/warnAboutIgnoredTransactionOptions.ts
+/**
+* Warns about `beforeSendTransaction` and `ignoreTransactions` being ignored because span streaming is enabled.
+*
+* Both options are tied to the transaction event that span streaming no longer produces, so they silently
+* stop taking effect when users upgrade. Since that's easy to miss, this warning bypasses the `debug` logger
+* (which is opt-in and stripped from non-debug bundles) and writes to the console directly.
+*/
+function maybeWarnAboutIgnoredTransactionOptions(options) {
+	if (options.traceLifecycle !== "stream" || !(options.beforeSendTransaction || options.ignoreTransactions?.length)) return;
+	consoleSandbox(() => {
+		console.warn("[Sentry] `beforeSendTransaction` and `ignoreTransactions` are ignored with `traceLifecycle: 'stream'` (enabled by default). Use `beforeSendSpan` and `ignoreSpans` instead, or set `traceLifecycle: 'static'`.");
+	});
+}
+
+// src/utils/data-collection/resolveDataCollectionOptions.ts
+const DEFAULTS = {
+	userInfo: true,
+	cookies: true,
+	httpHeaders: {
+		request: true,
+		response: true
+	},
+	httpBodies: [
+		"incomingRequest",
+		"outgoingRequest",
+		"incomingResponse",
+		"outgoingResponse"
+	],
+	urlQueryParams: true,
+	graphQL: {
+		document: true,
+		variables: true
+	},
+	genAI: {
+		inputs: true,
+		outputs: true
+	},
+	mcp: {
+		inputs: true,
+		outputs: true
+	},
+	databaseQueryData: true,
+	queues: true,
+	stackFrameVariables: true,
+	frameContextLines: 5
+};
+function isCollectBehavior(value) {
+	return typeof value === "boolean" || "allow" in value || "deny" in value;
+}
+function resolveHttpHeaders(httpHeaders) {
+	if (httpHeaders === void 0) return { ...DEFAULTS.httpHeaders };
+	if (isCollectBehavior(httpHeaders)) return {
+		request: httpHeaders,
+		response: httpHeaders
+	};
+	return {
+		request: httpHeaders.request ?? DEFAULTS.httpHeaders.request,
+		response: httpHeaders.response ?? DEFAULTS.httpHeaders.response
+	};
+}
+/**
+* Resolves the effective `DataCollection` configuration from client options.
+*
+* Precedence:
+* 1. Spec defaults
+* 2. Fields explicitly set in `dataCollection`
+*/
+function resolveDataCollectionOptions(options) {
+	const dc = options.dataCollection ?? {};
+	return {
+		userInfo: dc.userInfo ?? DEFAULTS.userInfo,
+		cookies: dc.cookies ?? DEFAULTS.cookies,
+		httpHeaders: resolveHttpHeaders(dc.httpHeaders),
+		httpBodies: dc.httpBodies ?? DEFAULTS.httpBodies,
+		urlQueryParams: dc.urlQueryParams ?? DEFAULTS.urlQueryParams,
+		graphQL: {
+			document: dc.graphQL?.document ?? DEFAULTS.graphQL.document,
+			variables: dc.graphQL?.variables ?? DEFAULTS.graphQL.variables
+		},
+		genAI: {
+			inputs: dc.genAI?.inputs ?? DEFAULTS.genAI.inputs,
+			outputs: dc.genAI?.outputs ?? DEFAULTS.genAI.outputs
+		},
+		mcp: {
+			inputs: dc.mcp?.inputs ?? DEFAULTS.mcp.inputs,
+			outputs: dc.mcp?.outputs ?? DEFAULTS.mcp.outputs
+		},
+		databaseQueryData: dc.databaseQueryData ?? DEFAULTS.databaseQueryData,
+		queues: dc.queues ?? DEFAULTS.queues,
+		stackFrameVariables: dc.stackFrameVariables ?? DEFAULTS.stackFrameVariables,
+		frameContextLines: dc.frameContextLines ?? DEFAULTS.frameContextLines
+	};
+}
+
+// src/client.ts
+const ALREADY_SEEN_ERROR = "Not capturing exception because it's already been captured.";
+const MISSING_RELEASE_FOR_SESSION_ERROR = "Discarded session because of missing or non-string release";
+const INTERNAL_ERROR_SYMBOL = Symbol.for("SentryInternalError");
+const DO_NOT_SEND_EVENT_SYMBOL = Symbol.for("SentryDoNotSendEventError");
+const CLOSED_CLIENT_SYMBOL = Symbol.for("SentryClosedClient");
+/**
+* Whether `close()` was called on the given client. This is also `true` while
+* the client is still flushing in `close()`.
+*/
+function isClientClosed(client) {
+	return CLOSED_CLIENT_SYMBOL in client;
+}
+function _makeInternalError(message) {
+	return {
+		message,
+		[INTERNAL_ERROR_SYMBOL]: true
+	};
+}
+function _makeDoNotSendEventError(message) {
+	return {
+		message,
+		[DO_NOT_SEND_EVENT_SYMBOL]: true
+	};
+}
+function _makeSampledOutError(sampleRate) {
+	return _makeDoNotSendEventError(`Discarding event because it's not included in the random sample (sampling rate = ${sampleRate})`);
+}
+function _isInternalError(error) {
+	return isObjectLike(error) && INTERNAL_ERROR_SYMBOL in error;
+}
+function _isDoNotSendEventError(error) {
+	return isObjectLike(error) && DO_NOT_SEND_EVENT_SYMBOL in error;
+}
+/**
+* Base implementation for all JavaScript SDK clients.
+*
+* Call the constructor with the corresponding options
+* specific to the client subclass. To access these options later, use
+* {@link Client.getOptions}.
+*
+* If a Dsn is specified in the options, it will be parsed and stored. Use
+* {@link Client.getDsn} to retrieve the Dsn at any moment. In case the Dsn is
+* invalid, the constructor will throw a {@link SentryException}. Note that
+* without a valid Dsn, the SDK will not send any events to Sentry.
+*
+* Before sending an event, it is passed through
+* {@link Client._prepareEvent} to add SDK information and scope data
+* (breadcrumbs and context). To add more custom information, override this
+* method and extend the resulting prepared event.
+*
+* To issue automatically created events (e.g. via instrumentation), use
+* {@link Client.captureEvent}. It will prepare the event and pass it through
+* the callback lifecycle. To issue auto-breadcrumbs, use
+* {@link Client.addBreadcrumb}.
+*
+* @example
+* class NodeClient extends Client<NodeOptions> {
+*   public constructor(options: NodeOptions) {
+*     super(options);
+*   }
+*
+*   // ...
+* }
+*/
+var Client = class {
+	/**
+	* Initializes this client instance.
+	*
+	* @param options Options for the client.
+	*/
+	constructor(options) {
+		this._options = {
+			attachStacktrace: true,
+			...options,
+			traceLifecycle: options.traceLifecycle === "static" ? "static" : "stream"
+		};
+		this._integrations = {};
+		this._numProcessing = 0;
+		this._outcomes = {};
+		this._hooks = {};
+		this._eventProcessors = [];
+		this._promiseBuffer = makePromiseBuffer(options.transportOptions?.bufferSize ?? 64);
+		this._dataCollection = resolveDataCollectionOptions(options);
+		this._unhandledSessionStatus = "crashed";
+		this._attachStacktraceIsDefault = options.attachStacktrace === void 0;
+		if (options.dsn) this._dsn = makeDsn(options.dsn);
+		else DEBUG_BUILD$1 && debug$1.warn("No DSN provided, client will not send events.");
+		const { beforeSendSpan, traceLifecycle } = this._options;
+		if (DEBUG_BUILD$1 && beforeSendSpan && isStaticBeforeSendSpanCallback(beforeSendSpan) !== (traceLifecycle === "static")) consoleSandbox(() => {
+			console.warn(`Ignoring \`beforeSendSpan\`: ${traceLifecycle === "static" ? "wrap it with" : "remove"} \`Sentry.withStaticSpan\` to use it with \`traceLifecycle: "${traceLifecycle}"\`.`);
+		});
+		if (this._dsn) {
+			const url = getEnvelopeEndpointWithUrlEncodedAuth(this._dsn, options.tunnel, options._metadata ? options._metadata.sdk : void 0);
+			this._transport = safeCallback(DEBUG_BUILD$1 ? "Failed to create the transport, client will not send events:" : "", () => options.transport({
+				tunnel: this._options.tunnel,
+				recordDroppedEvent: this.recordDroppedEvent.bind(this),
+				...options.transportOptions,
+				url
+			}), () => void 0);
+		}
+	}
+	/**
+	* Captures an exception event and sends it to Sentry.
+	*
+	* Unlike `captureException` exported from every SDK, this method requires that you pass it the current scope.
+	*/
+	captureException(exception, hint, scope) {
+		const eventId = uuid4();
+		if (checkOrSetAlreadyCaught(exception)) {
+			DEBUG_BUILD$1 && debug$1.log(ALREADY_SEEN_ERROR);
+			return eventId;
+		}
+		const hintWithEventId = {
+			event_id: eventId,
+			...hint
+		};
+		this._process(() => this.eventFromException(exception, hintWithEventId).then((event) => this._captureEvent(event, hintWithEventId, scope)).then((res) => res), "error");
+		return hintWithEventId.event_id;
+	}
+	/**
+	* Captures a message event and sends it to Sentry.
+	*
+	* Unlike `captureMessage` exported from every SDK, this method requires that you pass it the current scope.
+	*/
+	captureMessage(message, level, hint, currentScope) {
+		const hintWithEventId = {
+			event_id: uuid4(),
+			...hint
+		};
+		const eventMessage = isParameterizedString(message) ? message : String(message);
+		const isMessage = isPrimitive(message);
+		const promisedEvent = isMessage ? this.eventFromMessage(eventMessage, level, hintWithEventId).then((event) => {
+			if (event.exception && this._attachStacktraceIsDefault) event.sdkProcessingMetadata = {
+				...event.sdkProcessingMetadata,
+				hasDefaultSyntheticStacktrace: true
+			};
+			return event;
+		}) : this.eventFromException(message, hintWithEventId);
+		this._process(() => promisedEvent.then((event) => this._captureEvent(event, hintWithEventId, currentScope)), isMessage ? "unknown" : "error");
+		return hintWithEventId.event_id;
+	}
+	/**
+	* Captures a manually created event and sends it to Sentry.
+	*
+	* Unlike `captureEvent` exported from every SDK, this method requires that you pass it the current scope.
+	*/
+	captureEvent(event, hint, currentScope) {
+		const eventId = uuid4();
+		if (hint?.originalException && checkOrSetAlreadyCaught(hint.originalException)) {
+			DEBUG_BUILD$1 && debug$1.log(ALREADY_SEEN_ERROR);
+			return eventId;
+		}
+		const hintWithEventId = {
+			event_id: eventId,
+			...hint
+		};
+		const sdkProcessingMetadata = event.sdkProcessingMetadata || {};
+		const capturedSpanScope = sdkProcessingMetadata.capturedSpanScope;
+		const capturedSpanIsolationScope = sdkProcessingMetadata.capturedSpanIsolationScope;
+		const dataCategory = getDataCategoryByType(event.type);
+		this._process(() => this._captureEvent(event, hintWithEventId, capturedSpanScope || currentScope, capturedSpanIsolationScope), dataCategory);
+		return hintWithEventId.event_id;
+	}
+	/**
+	* Captures a session.
+	*/
+	captureSession(session) {
+		this.sendSession(session);
+		updateSession(session, { init: false });
+	}
+	/**
+	* Get the current Dsn.
+	*/
+	getDsn() {
+		return this._dsn;
+	}
+	/**
+	* Get the current options.
+	*/
+	getOptions() {
+		return this._options;
+	}
+	/**
+	* Get the resolved data collection configuration.
+	*/
+	getDataCollectionOptions() {
+		return this._dataCollection;
+	}
+	/**
+	* Get the SDK metadata.
+	* @see SdkMetadata
+	*/
+	getSdkMetadata() {
+		return this._options._metadata;
+	}
+	/**
+	* Returns the transport that is used by the client.
+	* Please note that the transport gets lazy initialized so it will only be there once the first event has been sent.
+	*/
+	getTransport() {
+		return this._transport;
+	}
+	/**
+	* Wait for all events to be sent or the timeout to expire, whichever comes first.
+	*
+	* @param timeout Maximum time in ms the client should wait for events to be flushed. Omitting this parameter will
+	*   cause the client to wait until all events are sent before resolving the promise.
+	* @returns A promise that will resolve with `true` if all events are sent before the timeout, or `false` if there are
+	* still events in the queue when the timeout is reached.
+	*/
+	async flush(timeout) {
+		const transport = this._transport;
+		this.emit("flush");
+		if (!transport) return true;
+		const clientFinished = await this._isClientDoneProcessing(timeout);
+		if (this._options.sendClientReports) this._flushOutcomes();
+		const transportFlushed = await transport.flush(timeout);
+		return clientFinished && transportFlushed;
+	}
+	/**
+	* Flush the event queue and set the client to `enabled = false`. See {@link Client.flush}.
+	*
+	* @param {number} timeout Maximum time in ms the client should wait before shutting down. Omitting this parameter will cause
+	*   the client to wait until all events are sent before disabling itself.
+	* @returns {Promise<boolean>} A promise which resolves to `true` if the flush completes successfully before the timeout, or `false` if
+	* it doesn't.
+	*/
+	async close(timeout) {
+		Object.defineProperty(this, CLOSED_CLIENT_SYMBOL, { value: true });
+		const result = await this.flush(timeout);
+		this.getOptions().enabled = false;
+		this.emit("close");
+		return result;
+	}
+	/**
+	* Get all installed event processors.
+	*/
+	getEventProcessors() {
+		return this._eventProcessors;
+	}
+	/**
+	* Adds an event processor that applies to any event processed by this client.
+	*/
+	addEventProcessor(eventProcessor) {
+		this._eventProcessors.push(eventProcessor);
+	}
+	/**
+	* Initialize this client.
+	* Call this after the client was set on a scope.
+	*/
+	init() {
+		if (this._isEnabled() || this._options.integrations.some(({ name }) => name.startsWith("Spotlight"))) {
+			this._setupIntegrations();
+			maybeWarnAboutIgnoredTransactionOptions(this._options);
+		}
+	}
+	/**
+	* Gets an installed integration by its name.
+	*
+	* @returns {Integration|undefined} The installed integration or `undefined` if no integration with that `name` was installed.
+	*/
+	getIntegrationByName(integrationName) {
+		return this._integrations[integrationName];
+	}
+	/**
+	* Returns the names of all installed integrations.
+	*/
+	getIntegrationNames() {
+		return Object.keys(this._integrations);
+	}
+	/**
+	* Add an integration to the client.
+	* This can be used to e.g. lazy load integrations.
+	* In most cases, this should not be necessary,
+	* and you're better off just passing the integrations via `integrations: []` at initialization time.
+	* However, if you find the need to conditionally load & add an integration, you can use `addIntegration` to do so.
+	*/
+	addIntegration(integration) {
+		const isAlreadyInstalled = this._integrations[integration.name];
+		if (!isAlreadyInstalled && integration.beforeSetup) integration.beforeSetup(this);
+		setupIntegration(this, integration, this._integrations);
+		if (!isAlreadyInstalled) afterSetupIntegrations(this, [integration]);
+	}
+	/**
+	* Send a fully prepared event to Sentry.
+	*/
+	sendEvent(event, hint = {}) {
+		this.emit("beforeSendEvent", event, hint);
+		const genAiSpanItem = extractGenAiSpansFromEvent(event, this);
+		let env = createEventEnvelope(event, this._dsn, this._options._metadata, this._options.tunnel);
+		if (!isInternalException(hint)) for (const attachment of hint.attachments || []) env = addItemToEnvelope(env, createAttachmentEnvelopeItem(attachment));
+		if (genAiSpanItem) env = addItemToEnvelope(env, genAiSpanItem);
+		this.sendEnvelope(env).then((sendResponse) => this.emit("afterSendEvent", event, sendResponse));
+	}
+	/**
+	* Send a session or session aggregrates to Sentry.
+	*/
+	sendSession(session) {
+		const { release: clientReleaseOption, environment: clientEnvironmentOption = DEFAULT_ENVIRONMENT } = this._options;
+		if ("aggregates" in session) {
+			const sessionAttrs = session.attrs || {};
+			if (!sessionAttrs.release && !clientReleaseOption) {
+				DEBUG_BUILD$1 && debug$1.warn(MISSING_RELEASE_FOR_SESSION_ERROR);
+				return;
+			}
+			sessionAttrs.release = sessionAttrs.release || clientReleaseOption;
+			sessionAttrs.environment = sessionAttrs.environment || clientEnvironmentOption;
+			session.attrs = sessionAttrs;
+		} else {
+			if (!session.release && !clientReleaseOption) {
+				DEBUG_BUILD$1 && debug$1.warn(MISSING_RELEASE_FOR_SESSION_ERROR);
+				return;
+			}
+			session.release = session.release || clientReleaseOption;
+			session.environment = session.environment || clientEnvironmentOption;
+		}
+		this.emit("beforeSendSession", session);
+		const env = createSessionEnvelope(session, this._dsn, this._options._metadata, this._options.tunnel);
+		this.sendEnvelope(env);
+	}
+	/**
+	* Record on the client that an event got dropped (ie, an event that will not be sent to Sentry).
+	*/
+	recordDroppedEvent(reason, category, count = 1) {
+		if (this._options.sendClientReports) {
+			const key = `${reason}:${category}`;
+			DEBUG_BUILD$1 && debug$1.log(`Recording outcome: "${key}"${count > 1 ? ` (${count} times)` : ""}`);
+			this._outcomes[key] = (this._outcomes[key] || 0) + count;
+		}
+	}
+	/**
+	* Register a hook on this client.
+	*/
+	on(hook, callback) {
+		const hookCallbacks = this._hooks[hook] = this._hooks[hook] || /* @__PURE__ */ new Set();
+		const uniqueCallback = (...args) => callback(...args);
+		hookCallbacks.add(uniqueCallback);
+		return () => {
+			hookCallbacks.delete(uniqueCallback);
+		};
+	}
+	/**
+	* Emit a hook that was previously registered via `on()`.
+	*/
+	emit(hook, ...rest) {
+		const callbacks = this._hooks[hook];
+		if (callbacks) callbacks.forEach((callback) => callback(...rest));
+	}
+	/**
+	* Send an envelope to Sentry.
+	*/
+	async sendEnvelope(envelope) {
+		this.emit("beforeEnvelope", envelope);
+		if (this._isEnabled() && this._transport) try {
+			const result = await this._transport.send(envelope);
+			this.emit("afterEnvelope", envelope);
+			return result;
+		} catch (reason) {
+			DEBUG_BUILD$1 && debug$1.error("Error while sending envelope:", reason);
+			return {};
+		}
+		DEBUG_BUILD$1 && debug$1.error("Transport disabled");
+		return {};
+	}
+	/**
+	* Register a cleanup function to be called when the client is disposed.
+	* This is useful for integrations that need to clean up global state.
+	*
+	* NOTE: This is a no-op in the base `Client` class. Subclasses like `ServerRuntimeClient`
+	* override this method to actually register and execute cleanup callbacks.
+	*/
+	registerCleanup(callback) {}
+	/**
+	* Disposes of the client and releases all resources.
+	*
+	* Subclasses should override this method to clean up their own resources, including invoking
+	* any callbacks registered via {@link Client.registerCleanup}. The base implementation is a
+	* no-op and does NOT execute registered cleanup callbacks.
+	*
+	* After calling dispose(), the client should not be used anymore.
+	*/
+	dispose() {}
+	/** Setup integrations for this client. */
+	_setupIntegrations() {
+		const { integrations } = this._options;
+		this._integrations = setupIntegrations(this, integrations);
+		afterSetupIntegrations(this, integrations);
+	}
+	/**
+	* Updates the sessions that an error counts towards. Runs after event processors and `beforeSend` kept the error,
+	* also when sampling drops it: sampling only saves quota, so the error must still count.
+	*/
+	_updateSessions(event, currentScope, isolationScope) {
+		const session = currentScope.getSession() || isolationScope.getSession();
+		if (session) this._updateSessionFromEvent(session, event);
+	}
+	/**
+	* Whether an error can still change a session that {@link Client._updateSessions} updates.
+	*
+	* Event processing can still make the error fatal (e.g. the scope level), so any error can change an `ok` session.
+	*/
+	_canErrorChangeSessions(_event, _hint, currentScope, isolationScope) {
+		return (currentScope.getSession() || isolationScope.getSession())?.status === "ok";
+	}
+	/**
+	* Counts a sampled-out error in sessions if the filters keep it, because sampling only saves quota.
+	* Records the outcome of the error.
+	*/
+	_countSampledOutError(event, hint, currentScope, isolationScope) {
+		if (!this._canErrorChangeSessions(event, hint, currentScope, isolationScope)) {
+			this.recordDroppedEvent("sample_rate", "error");
+			return resolvedSyncPromise();
+		}
+		return this._applyFilters(event, hint, currentScope, isolationScope).then((processedEvent) => {
+			this._updateSessions(processedEvent, currentScope, isolationScope);
+			this.recordDroppedEvent("sample_rate", "error");
+		});
+	}
+	/** Updates existing session based on the provided event */
+	_updateSessionFromEvent(session, event) {
+		let unhandled = event.level === "fatal";
+		let errored = false;
+		const exceptions = event.exception?.values;
+		if (exceptions) {
+			errored = true;
+			unhandled = false;
+			for (const ex of exceptions) if (ex.mechanism?.handled === false) {
+				unhandled = true;
+				break;
+			}
+		}
+		const sessionNonTerminal = session.status === "ok";
+		if (sessionNonTerminal && session.errors === 0 || sessionNonTerminal && unhandled) {
+			updateSession(session, {
+				...unhandled && { status: this._unhandledSessionStatus },
+				errors: session.errors || Number(errored || unhandled)
+			});
+			this.captureSession(session);
+		}
+	}
+	/**
+	* Determine if the client is finished processing. Returns a promise because it will wait `timeout` ms before saying
+	* "no" (resolving to `false`) in order to give the client a chance to potentially finish first.
+	*
+	* @param timeout The time, in ms, after which to resolve to `false` if the client is still busy. Passing `0` (or not
+	* passing anything) will make the promise wait as long as it takes for processing to finish before resolving to
+	* `true`.
+	* @returns A promise which will resolve to `true` if processing is already done or finishes before the timeout, and
+	* `false` otherwise
+	*/
+	async _isClientDoneProcessing(timeout) {
+		let ticked = 0;
+		while (!timeout || ticked < timeout) {
+			await new Promise((resolve) => setTimeout(resolve, 1));
+			if (!this._numProcessing) return true;
+			ticked++;
+		}
+		return false;
+	}
+	/** Determines whether this SDK is enabled and a transport is present. */
+	_isEnabled() {
+		return this.getOptions().enabled !== false && this._transport !== void 0;
+	}
+	/**
+	* Adds common information to events.
+	*
+	* The information includes release and environment from `options`,
+	* breadcrumbs and context (extra, tags and user) from the scope.
+	*
+	* Information that is already present in the event is never overwritten. For
+	* nested objects, such as the context, keys are merged.
+	*
+	* @param event The original event.
+	* @param hint May contain additional information about the original exception.
+	* @param currentScope A scope containing event metadata.
+	* @returns A new event with more information.
+	*/
+	_prepareEvent(event, hint, currentScope, isolationScope) {
+		const options = this.getOptions();
+		const integrations = this.getIntegrationNames();
+		if (!hint.integrations && integrations.length) hint.integrations = integrations;
+		this.emit("preprocessEvent", event, hint);
+		if (!event.type) isolationScope.setLastEventId(event.event_id || hint.event_id);
+		return prepareEvent(options, event, hint, currentScope, this, isolationScope).then((evt) => {
+			if (evt === null) return evt;
+			this.emit("postprocessEvent", evt, hint);
+			evt.contexts = {
+				trace: {
+					...evt.contexts?.trace,
+					...getTraceContextFromScope(currentScope)
+				},
+				...evt.contexts
+			};
+			evt.sdkProcessingMetadata = {
+				dynamicSamplingContext: getDynamicSamplingContextFromScope(this, currentScope),
+				...evt.sdkProcessingMetadata
+			};
+			return evt;
+		});
+	}
+	/**
+	* Processes the event and logs an error in case of rejection
+	* @param event
+	* @param hint
+	* @param scope
+	*/
+	_captureEvent(event, hint = {}, currentScope = getCurrentScope(), isolationScope = getIsolationScope()) {
+		if (DEBUG_BUILD$1 && isErrorEvent(event)) debug$1.log(`Captured error event \`${getPossibleEventMessages(event)[0] || "<unknown>"}\``);
+		return this._processEvent(event, hint, currentScope, isolationScope).then((finalEvent) => {
+			return finalEvent.event_id;
+		}, (reason) => {
+			if (DEBUG_BUILD$1) {
+				if (_isDoNotSendEventError(reason)) debug$1.log(reason.message);
+				else if (_isInternalError(reason)) debug$1.warn(reason.message);
+				else debug$1.warn(reason);
+			}
+		});
+	}
+	/**
+	* Processes an event (either error or message) and sends it to Sentry.
+	*
+	* This also adds breadcrumbs and context information to the event. However,
+	* platform specific meta data (such as the User's IP address) must be added
+	* by the SDK implementor.
+	*
+	*
+	* @param event The event to send to Sentry.
+	* @param hint May contain additional information about the original exception.
+	* @param currentScope A scope containing event metadata.
+	* @returns A SyncPromise that resolves with the event or rejects in case event was/will not be send.
+	*/
+	_processEvent(event, hint, currentScope, isolationScope) {
+		const { sampleRate } = this.getOptions();
+		return (rollSampleRate(event, sampleRate) ? this._countSampledOutError(event, hint, currentScope, isolationScope).then(() => {
+			throw _makeSampledOutError(sampleRate);
+		}) : this._applyFilters(event, hint, currentScope, isolationScope).then((processedEvent) => {
+			if (isErrorEvent(event)) this._updateSessions(processedEvent, currentScope, isolationScope);
+			this.sendEvent(processedEvent, hint);
+			return processedEvent;
+		})).then(null, (reason) => {
+			if (_isDoNotSendEventError(reason) || _isInternalError(reason)) throw reason;
+			this.captureException(reason, {
+				mechanism: {
+					handled: false,
+					type: "internal"
+				},
+				data: { __sentry__: true },
+				originalException: reason
+			});
+			throw _makeInternalError(`Event processing pipeline threw an error, original event will not be sent. Details have been sent as a new event.\nReason: ${reason}`);
+		});
+	}
+	/**
+	* Runs the event processors and the matching `beforeSend*` callback, and records an outcome when one of them drops
+	* the event.
+	*
+	* @returns A SyncPromise that resolves with the processed event, or rejects when the event is dropped.
+	*/
+	_applyFilters(event, hint, currentScope, isolationScope) {
+		const options = this.getOptions();
+		const isTransaction = isTransactionEvent(event);
+		const beforeSendLabel = `before send for type \`${event.type || "error"}\``;
+		const dataCategory = getDataCategoryByType(event.type);
+		let beforeSendDropReason = "before_send";
+		let ignoredSpanCount = 0;
+		let preparedSpanCount = 0;
+		return this._prepareEvent(event, hint, currentScope, isolationScope).then((prepared) => {
+			if (prepared === null) throw _makeDoNotSendEventError("An event processor returned `null`, will not send event.");
+			preparedSpanCount = prepared.spans?.length || 0;
+			if (isInternalException(hint)) return prepared;
+			return processBeforeSend(options, prepared, hint, (reason) => {
+				beforeSendDropReason = reason;
+			}, (count) => {
+				ignoredSpanCount = count;
+			});
+		}).then((processedEvent) => {
+			if (ignoredSpanCount) this.recordDroppedEvent("ignored", "span", ignoredSpanCount);
+			if (!isPlainObject(processedEvent) || processedEvent === null) {
+				this.recordDroppedEvent(beforeSendDropReason, dataCategory);
+				if (isTransaction) this.recordDroppedEvent(beforeSendDropReason, "span", 1 + preparedSpanCount - ignoredSpanCount);
+				if (processedEvent !== null) throw _makeInternalError(`${beforeSendLabel} must return \`null\` or a valid event.`);
+				throw _makeDoNotSendEventError(`${beforeSendDropReason === "ignored" ? "Transaction matched `ignoreSpans`" : `${beforeSendLabel} ${beforeSendDropReason === "callback_error" ? "threw an error" : "returned `null`"}`}, will not send event.`);
+			}
+			if (isTransaction) {
+				const droppedSpanCount = preparedSpanCount - ignoredSpanCount - (processedEvent.spans?.length || 0);
+				if (droppedSpanCount > 0) this.recordDroppedEvent("before_send", "span", droppedSpanCount);
+			}
+			const transactionInfo = processedEvent.transaction_info;
+			if (isTransaction && transactionInfo && processedEvent.transaction !== event.transaction) {
+				const source = "custom";
+				processedEvent.transaction_info = {
+					...transactionInfo,
+					source
+				};
+			}
+			return processedEvent;
+		});
+	}
+	/**
+	* Occupies the client with processing and event
+	*/
+	_process(taskProducer, dataCategory) {
+		this._numProcessing++;
+		this._promiseBuffer.add(taskProducer).then((value) => {
+			this._numProcessing--;
+			return value;
+		}, (reason) => {
+			this._numProcessing--;
+			if (reason === SENTRY_BUFFER_FULL_ERROR) this.recordDroppedEvent("queue_overflow", dataCategory);
+			return reason;
+		});
+	}
+	/**
+	* Clears outcomes on this client and returns them.
+	*/
+	_clearOutcomes() {
+		const outcomes = this._outcomes;
+		this._outcomes = {};
+		return Object.entries(outcomes).map(([key, quantity]) => {
+			const [reason, category] = key.split(":");
+			return {
+				reason,
+				category,
+				quantity
+			};
+		});
+	}
+	/**
+	* Sends client reports as an envelope.
+	*/
+	_flushOutcomes() {
+		DEBUG_BUILD$1 && debug$1.log("Flushing outcomes...");
+		const outcomes = this._clearOutcomes();
+		if (outcomes.length === 0) {
+			DEBUG_BUILD$1 && debug$1.log("No outcomes to send");
+			return;
+		}
+		if (!this._dsn) {
+			DEBUG_BUILD$1 && debug$1.log("No dsn provided, will not send outcomes");
+			return;
+		}
+		DEBUG_BUILD$1 && debug$1.log("Sending outcomes:", outcomes);
+		const envelope = createClientReportEnvelope(outcomes, this._options.tunnel && dsnToString(this._dsn));
+		this.sendEnvelope(envelope);
+	}
+};
+/**
+* Process the matching `beforeSendXXX` callback.
+*/
+function processBeforeSend(options, event, hint, onDrop, onIgnoredSpans) {
+	const { beforeSend, ignoreSpans, beforeSendTransaction } = options;
+	const beforeSendSpan = isStaticBeforeSendSpanCallback(options.beforeSendSpan) && options.beforeSendSpan;
+	let processedEvent = event;
+	if (isErrorEvent(processedEvent) && beforeSend) {
+		const errorEvent = processedEvent;
+		return safeCallback(DEBUG_BUILD$1 ? "The `beforeSend` callback threw an error, dropping the event:" : "", () => beforeSend(errorEvent, hint), () => {
+			onDrop("callback_error");
+			return null;
+		});
+	}
+	if (isTransactionEvent(processedEvent)) {
+		if (beforeSendSpan || ignoreSpans) {
+			const rootSpanJson = convertTransactionEventToSpanJson(processedEvent);
+			if (ignoreSpans?.length && shouldIgnoreSpan({
+				description: rootSpanJson.description,
+				op: rootSpanJson.op,
+				attributes: rootSpanJson.data
+			}, ignoreSpans)) {
+				onDrop("ignored");
+				return null;
+			}
+			if (beforeSendSpan) {
+				const processedRootSpanJson = applyBeforeSendSpanCallback(rootSpanJson, beforeSendSpan);
+				processedEvent = merge(event, convertSpanJsonToTransactionEvent(processedRootSpanJson));
+			}
+			if (processedEvent.spans) {
+				const processedSpans = [];
+				const initialSpans = processedEvent.spans;
+				for (const span of initialSpans) {
+					if (ignoreSpans?.length && shouldIgnoreSpan({
+						description: span.description,
+						op: span.op,
+						attributes: span.data
+					}, ignoreSpans)) {
+						reparentChildSpans(initialSpans, span);
+						continue;
+					}
+					if (beforeSendSpan) processedSpans.push(applyBeforeSendSpanCallback(span, beforeSendSpan));
+					else processedSpans.push(span);
+				}
+				onIgnoredSpans(initialSpans.length - processedSpans.length);
+				processedEvent.spans = processedSpans;
+			}
+		}
+		if (beforeSendTransaction) return safeCallback(DEBUG_BUILD$1 ? "The `beforeSendTransaction` callback threw an error, dropping the event:" : "", () => beforeSendTransaction(processedEvent, hint), () => {
+			onDrop("callback_error");
+			return null;
+		});
+	}
+	return processedEvent;
+}
+/**
+* Rolls the dice for `sampleRate`. Only errors are sampled here, transactions are sampled when they start.
+*/
+function rollSampleRate(event, sampleRate) {
+	const parsedSampleRate = typeof sampleRate === "undefined" ? void 0 : parseSampleRate(sampleRate);
+	return isErrorEvent(event) && typeof parsedSampleRate === "number" && safeMathRandom() > parsedSampleRate;
+}
+function isErrorEvent(event) {
+	return event.type === void 0;
+}
+function isTransactionEvent(event) {
+	return event.type === "transaction";
+}
+
+/**
+* Logs a warning when a client that is not closed is bound to the current scope.
+*/
+function warnIfClientIsActive() {
+	const client = getClient();
+	if (client && !isClientClosed(client)) consoleSandbox(() => {
+		console.warn("[Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.");
+	});
+}
+
+// src/utils/ai/providerSkip.ts
+/**
+* Registry tracking which AI provider modules should skip instrumentation wrapping.
+*
+* This prevents duplicate spans when a higher-level integration (like LangChain)
+* already instruments AI providers at a higher abstraction level.
+*/
+const SKIPPED_AI_PROVIDERS = /* @__PURE__ */ new Set();
+/**
+* Clear all AI provider skip registrations.
+*
+* This is automatically called at the start of Sentry.init() to ensure a clean state
+* between different client initializations.
+*
+* @internal
+*/
+function _INTERNAL_clearAiProviderSkips() {
+	SKIPPED_AI_PROVIDERS.clear();
+	DEBUG_BUILD$1 && debug$1.log("Cleared AI provider skip registrations");
+}
+
+// src/utils/envToBool.ts
+const FALSY_ENV_VALUES = /* @__PURE__ */ new Set([
+	"false",
+	"f",
+	"n",
+	"no",
+	"off",
+	"0"
+]);
+const TRUTHY_ENV_VALUES = /* @__PURE__ */ new Set([
+	"true",
+	"t",
+	"y",
+	"yes",
+	"on",
+	"1"
+]);
+/**
+* A helper function which casts an ENV variable value to `true` or `false` using the constants defined above.
+* In strict mode, it may return `null` if the value doesn't match any of the predefined values.
+*
+* @param value The value of the env variable
+* @param options -- Only has `strict` key for now, which requires a strict match for `true` in TRUTHY_ENV_VALUES
+* @returns true/false if the lowercase value matches the predefined values above. If not, null in strict mode,
+*          and Boolean(value) in loose mode.
+*/
+function envToBool(value, options) {
+	const normalized = String(value).toLowerCase();
+	if (FALSY_ENV_VALUES.has(normalized)) return false;
+	if (TRUTHY_ENV_VALUES.has(normalized)) return true;
+	return options?.strict ? null : Boolean(value);
+}
+
+// src/checkin.ts
+/**
+* Create envelope from check in item.
+*/
+function createCheckInEnvelope(checkIn, dynamicSamplingContext, metadata, tunnel, dsn) {
+	const headers = { sent_at: new Date(safeDateNow()).toISOString() };
+	if (metadata?.sdk) headers.sdk = {
+		name: metadata.sdk.name,
+		version: metadata.sdk.version
+	};
+	if (!!tunnel && !!dsn) headers.dsn = dsnToString(dsn);
+	if (dynamicSamplingContext) headers.trace = dynamicSamplingContext;
+	const item = createCheckInEnvelopeItem(checkIn);
+	return createEnvelope(headers, [item]);
+}
+function createCheckInEnvelopeItem(checkIn) {
+	return [{ type: "check_in" }, checkIn];
+}
+
+// src/utils/hash.ts
+/**
+* 32-bit FNV-1a. Keep this algorithm stable: tunnel paths must match across SDK versions.
+*/
+function fnv1a32(input) {
+	let hash = 0x811c9dc5;
+	for (let i = 0; i < input.length; i++) {
+		hash ^= input.charCodeAt(i);
+		hash = Math.imul(hash, 16777619);
+	}
+	return (hash >>> 0).toString(36);
+}
+
+// src/utils/tunnelStore.ts
+/**
+* Only this module touches the store, through the functions below.
+*/
+function getTunnelStore() {
+	return getGlobalSingleton("tunnelStore", () => ({ clients: /* @__PURE__ */ new WeakMap() }));
+}
+/**
+* What the tunnel keeps for a client.
+*/
+function getClientTunnel(client) {
+	return getTunnelStore().clients.get(client);
+}
+/**
+* Sets what the tunnel keeps for a client. Merges into what is already there, like `scope.setTags`.
+*/
+function setClientTunnel(client, state) {
+	const { clients } = getTunnelStore();
+	clients.set(client, {
+		...clients.get(client),
+		...state
+	});
+}
+/**
+* The framework-known tunnel settings, see `setTunnelDefaults`.
+*/
+function getStoredTunnelDefaults() {
+	return getTunnelStore().defaults;
+}
+
+// src/utils/tunnel.ts
+/**
+* Computes a server client's served tunnel from its resolved options, and stores it.
+*/
+function setServedTunnel(client, tunnelOptions, forward) {
+	const allowedDsns = resolveAllowedDsns(tunnelOptions.allowedDsns, client.getDsn());
+	const servedTunnel = {
+		paths: resolveTunnelPaths(tunnelOptions, allowedDsns),
+		basePath: tunnelOptions.basePath,
+		allowedDsns,
+		forward,
+		intercept: tunnelOptions.intercept !== false
+	};
+	setClientTunnel(client, { served: servedTunnel });
+	return servedTunnel;
+}
+/**
+* Returns the same-origin tunnel path for a DSN, e.g. `/k3x9q2a`, by default the active client's. Browser and server
+* derive it independently, and as a hash it gives ad-blocker filter lists nothing to match.
+*/
+function getTunnelPath(dsn) {
+	const components = dsn ? makeDsn(dsn) : getClient()?.getDsn();
+	return components ? `/${fnv1a32(dsnToString(components))}` : void 0;
+}
+/**
+* The paths a managed tunnel is served at: the fixed `path`, or else one per allowed DSN.
+*/
+function resolveTunnelPaths(tunnelOptions, allowedDsns) {
+	const fixedPath = tunnelOptions.path?.replace(/\/$/, "");
+	if (fixedPath) return [fixedPath];
+	const paths = allowedDsns.map((dsn) => getTunnelPath(dsn));
+	return [...new Set(paths.filter((path) => !!path))];
+}
+/**
+* `ignoreSpans` filters for the server spans of tunnel requests. They match `url.path` and the legacy `http.url`,
+* which some framework spans start with (SvelteKit's `sveltekit.handle.root`).
+*/
+function getTunnelIgnoreSpanFilters(tunnelOptions, paths) {
+	if (!paths.length) return [];
+	const pathPattern = `${escapeStringForRegex(normalizeTunnelBasePath(tunnelOptions.basePath))}(?:${paths.map(escapeStringForRegex).join("|")})/?`;
+	return [{ attributes: { [Hy]: new RegExp(`^${pathPattern}$`) } }, { attributes: { "http.url": new RegExp(`^[a-z][a-z\\d+.-]*://[^/]+${pathPattern}(?:[?#].*)?$`) } }];
+}
+/**
+* Normalizes a base path to `/app`, or `''` for the root.
+*/
+function normalizeTunnelBasePath(basePath) {
+	const path = (basePath?.startsWith("./") ? basePath.slice(1) : basePath ?? "").replace(/\/$/, "");
+	return !path || path.startsWith("/") ? path : `/${path}`;
+}
+/**
+* `allowedDsns` plus the server's own DSN, which is always allowed.
+*/
+function resolveAllowedDsns(allowedDsns, ownDsn) {
+	const dsns = /* @__PURE__ */ new Set();
+	for (const components of [...(allowedDsns ?? []).map((dsn) => makeDsn(dsn)), ownDsn]) if (components) dsns.add(dsnToString(components));
+	return [...dsns];
+}
+
+// src/utils/array.ts
+/**
+* Return a new array with duplicate values removed, preserving first-occurrence order.
+*
+* @param input the array to deduplicate
+* @returns a new array containing each distinct value once, in the order it first appeared
+*/
+function uniq(input) {
+	return Array.from(new Set(input));
+}
+
+// src/utils/sdkMetadata.ts
+/**
+* Preserve user-provided option keys before SDK wrappers add defaults.
+* @internal
+*/
+function captureOptionsSetByUser(options) {
+	if (options._metadata?.optionsSetByUser) return options;
+	const { integrations } = options;
+	const metadata = {
+		...options._metadata,
+		optionsSetByUser: Object.keys(options).filter((key) => key !== "_metadata").sort()
+	};
+	if (Array.isArray(integrations)) metadata.integrationsSetByUser = uniq(integrations.map((integration) => integration.name));
+	return {
+		...options,
+		_metadata: metadata,
+		...typeof integrations === "function" && { integrations: (defaults) => {
+			const passedIn = new Set(defaults);
+			const result = integrations(defaults);
+			const resolved = Array.isArray(result) ? result : [result];
+			const resolvedNames = /* @__PURE__ */ new Set();
+			const setByUser = /* @__PURE__ */ new Set();
+			for (const integration of resolved) {
+				resolvedNames.add(integration.name);
+				if (!passedIn.has(integration) && !integration.isDefaultInstance) setByUser.add(integration.name);
+			}
+			const removed = /* @__PURE__ */ new Set();
+			for (const integration of passedIn) if (!resolvedNames.has(integration.name)) removed.add(integration.name);
+			metadata.integrationsSetByUser = Array.from(setByUser);
+			if (removed.size) metadata.removedDefaultIntegrations = Array.from(removed).sort();
+			return resolved;
+		} }
+	};
+}
+/**
+* A builder for the SDK metadata in the options for the SDK initialization.
+*
+* Note: This function is identical to `buildMetadata` in Remix and NextJS and SvelteKit.
+* We don't extract it for bundle size reasons.
+* @see https://github.com/getsentry/sentry-javascript/pull/7404
+* @see https://github.com/getsentry/sentry-javascript/pull/4196
+*
+* If you make changes to this function consider updating the others as well.
+*
+* @param options SDK options object that gets mutated
+* @param names list of package names
+*/
+function applySdkMetadata(options, name, names = [name], source = "npm") {
+	const sdk = (options._metadata = options._metadata || {}).sdk = options._metadata.sdk || {};
+	if (!sdk.name) {
+		sdk.name = `sentry.javascript.${name}`;
+		sdk.packages = names.map((name) => ({
+			name: `${source}:@sentry/${name}`,
+			version: SDK_VERSION$2
+		}));
+		sdk.version = SDK_VERSION$2;
+	}
+}
+
+// src/utils/traceData.ts
+/**
+* Extracts trace propagation data from the current span or from the client's scope (via transaction or propagation
+* context) and serializes it to `sentry-trace` and `baggage` values. These values can be used to propagate
+* a trace via our tracing Http headers or Html `<meta>` tags.
+*
+* This function also applies some validation to the generated sentry-trace and baggage values to ensure that
+* only valid strings are returned.
+*
+* When an external propagation context is registered (e.g. via the OTLP integration) and there is no active
+* Sentry span, this function returns an empty object to defer outgoing request propagation to the external
+* propagator (e.g. an OpenTelemetry propagator).
+*
+* If (@param options.propagateTraceparent) is `true`, the function will also generate a `traceparent` value,
+* following the W3C traceparent header format.
+*
+* @returns an object with the tracing data values. The object keys are the name of the tracing key to be used as header
+* or meta tag name.
+*/
+function getTraceData(options = {}) {
+	const client = options.client || getClient();
+	if (!isEnabled() || !client) return {};
+	const carrier = getMainCarrier();
+	const acs = getAsyncContextStrategy(carrier);
+	if (acs.getTraceData) return acs.getTraceData(options);
+	const scope = options.scope || getCurrentScope();
+	const span = options.span || getActiveSpan$2();
+	const isTwpPlaceholder = spanIsNonRecordingSpan(span) && !hasSpansEnabled(client.getOptions());
+	if (!span && hasExternalPropagationContext()) return {};
+	const sentryTrace = span && !isTwpPlaceholder ? spanToTraceHeader(span) : scopeToTraceHeader(scope);
+	const dsc = span ? getDynamicSamplingContextFromSpan(span) : getDynamicSamplingContextFromScope(client, scope);
+	const baggage = dynamicSamplingContextToSentryBaggageHeader(dsc);
+	if (!TRACEPARENT_REGEXP.test(sentryTrace)) {
+		DEBUG_BUILD$1 && debug$1.warn("Invalid sentry-trace data. Cannot generate trace data");
+		return {};
+	}
+	const traceData = {
+		"sentry-trace": sentryTrace,
+		baggage
+	};
+	if (options.propagateTraceparent) traceData.traceparent = span && !isTwpPlaceholder ? spanToTraceparentHeader(span) : scopeToTraceparentHeader(scope);
+	return traceData;
+}
+/**
+* Get a sentry-trace header value for the given scope.
+*/
+function scopeToTraceHeader(scope) {
+	const { traceId, sampled, propagationSpanId } = scope.getPropagationContext();
+	return generateSentryTraceHeader(traceId, propagationSpanId, sampled);
+}
+function scopeToTraceparentHeader(scope) {
+	const { traceId, sampled, propagationSpanId } = scope.getPropagationContext();
+	return generateTraceparentHeader(traceId, propagationSpanId, sampled);
+}
+
+// src/spanKind.ts
+/**
+* Map of otel span kind numbers to span kind names.
+*/
+const SPAN_KIND_NUMBER_TO_NAME = {
+	[0]: void 0,
+	[1]: "server",
+	[2]: "client",
+	[3]: "producer",
+	[4]: "consumer"
+};
+/**
+* Resolve the string name of a span kind value (e.g. `1` → `'SERVER'`), mirroring the reverse
+* mapping of OpenTelemetry's `SpanKind` enum. Used for the `otel.kind` span attribute, so SDK
+* code doesn't need to import `@opentelemetry/api` just for that reverse lookup.
+*/
+function spanKindToName(kind) {
+	return SPAN_KIND_NUMBER_TO_NAME[kind];
+}
+
+// src/utils/aggregate-errors.ts
+/**
+* Creates exceptions inside `event.exception.values` for errors that are nested on properties based on the `key` parameter.
+*/
+function applyAggregateErrorsToEvent(exceptionFromErrorImplementation, parser, key, limit, event, hint) {
+	if (!event.exception?.values || !hint || !isError$2(hint.originalException)) return;
+	const originalException = event.exception.values.length > 0 ? event.exception.values[event.exception.values.length - 1] : void 0;
+	if (originalException) event.exception.values = aggregateExceptionsFromError(exceptionFromErrorImplementation, parser, limit, hint.originalException, key, event.exception.values, originalException, 0);
+}
+function aggregateExceptionsFromError(exceptionFromErrorImplementation, parser, limit, error, key, prevExceptions, exception, exceptionId) {
+	if (prevExceptions.length >= limit + 1) return prevExceptions;
+	let newExceptions = [...prevExceptions];
+	if (isError$2(error[key])) {
+		applyExceptionGroupFieldsForParentException(exception, exceptionId, error);
+		const newException = exceptionFromErrorImplementation(parser, error[key]);
+		const newExceptionId = newExceptions.length;
+		applyExceptionGroupFieldsForChildException(newException, key, newExceptionId, exceptionId);
+		newExceptions = aggregateExceptionsFromError(exceptionFromErrorImplementation, parser, limit, error[key], key, [newException, ...newExceptions], newException, newExceptionId);
+	}
+	if (isExceptionGroup(error)) error.errors.forEach((childError, i) => {
+		if (newExceptions.length < limit + 1 && isError$2(childError)) {
+			applyExceptionGroupFieldsForParentException(exception, exceptionId, error);
+			const newException = exceptionFromErrorImplementation(parser, childError);
+			const newExceptionId = newExceptions.length;
+			applyExceptionGroupFieldsForChildException(newException, `errors[${i}]`, newExceptionId, exceptionId);
+			newExceptions = aggregateExceptionsFromError(exceptionFromErrorImplementation, parser, limit, childError, key, [newException, ...newExceptions], newException, newExceptionId);
+		}
+	});
+	if (isSuppressedError(error)) ["error", "suppressed"].forEach((property) => {
+		const childError = error[property];
+		if (newExceptions.length < limit + 1 && isError$2(childError)) {
+			applyExceptionGroupFieldsForParentException(exception, exceptionId, error);
+			const newException = exceptionFromErrorImplementation(parser, childError);
+			const newExceptionId = newExceptions.length;
+			applyExceptionGroupFieldsForChildException(newException, property, newExceptionId, exceptionId);
+			newExceptions = aggregateExceptionsFromError(exceptionFromErrorImplementation, parser, limit, childError, key, [newException, ...newExceptions], newException, newExceptionId);
+		}
+	});
+	return newExceptions;
+}
+function isExceptionGroup(error) {
+	return Array.isArray(error.errors);
+}
+function isSuppressedError(error) {
+	return "error" in error && "suppressed" in error;
+}
+function applyExceptionGroupFieldsForParentException(exception, exceptionId, error) {
+	exception.mechanism = {
+		handled: true,
+		type: "auto.core.linked_errors",
+		...isExceptionGroup(error) && { is_exception_group: true },
+		...exception.mechanism,
+		exception_id: exceptionId
+	};
+}
+function applyExceptionGroupFieldsForChildException(exception, source, exceptionId, parentId) {
+	exception.mechanism = {
+		handled: true,
+		...exception.mechanism,
+		type: "chained",
+		source,
+		exception_id: exceptionId,
+		parent_id: parentId
+	};
+}
+
+// src/utils/eventbuilder.ts
+/**
+* Extracts stack frames from the error.stack string
+*/
+function parseStackFrames(stackParser, error) {
+	return stackParser(error.stack || getFetchErrorStack(error) || "", 1);
+}
+const FETCH_ERROR_STACK_KEY = "__sentry_fetch_stack__";
+/**
+* Returns the call-site stack the fetch instrumentation stored for a fetch error that has no stack.
+*/
+function getFetchErrorStack(error) {
+	const stack = error[FETCH_ERROR_STACK_KEY];
+	return typeof stack === "string" ? stack : void 0;
+}
+const FETCH_ERROR_URL_HOST_KEY = "__sentry_fetch_url_host__";
+/**
+* Returns the host the fetch instrumentation stored for a failed fetch.
+*/
+function getFetchErrorUrlHost(error) {
+	const host = isError$2(error) ? error[FETCH_ERROR_URL_HOST_KEY] : void 0;
+	return typeof host === "string" ? host : void 0;
+}
+/**
+* Enhances the error message with the hostname for better Sentry error reporting.
+* This allows third-party packages to still match on the original error message,
+* while Sentry gets the enhanced version with context.
+*
+* Only used internally
+* @hidden
+*/
+function _enhanceErrorWithSentryInfo(error) {
+	const message = errorMessageToString(error.message);
+	const host = getFetchErrorUrlHost(error);
+	if (host) return `${message} (${host})`;
+	return message;
+}
+function errorMessageToString(message) {
+	if (typeof message === "string") return message;
+	if (message == null) return "";
+	if (isPrimitive(message)) return String(message);
+	if (isPlainObject(message) || Array.isArray(message)) {
+		const json = stringify(message, "");
+		if (json) return json;
+	}
+	return stringifyValue(void 0, message);
+}
+/**
+* Extracts stack frames from the error and builds a Sentry Exception
+*/
+function exceptionFromError(stackParser, error) {
+	const exception = {
+		type: error.name || error.constructor.name,
+		value: _enhanceErrorWithSentryInfo(error)
+	};
+	const frames = parseStackFrames(stackParser, error);
+	if (frames.length) exception.stacktrace = { frames };
+	return exception;
+}
+/** If a plain object has a property that is an `Error`, return this error. */
+function getErrorPropertyFromObject(obj) {
+	for (const prop in obj) if (Object.prototype.hasOwnProperty.call(obj, prop)) {
+		const value = obj[prop];
+		if (isError$2(value)) return value;
+	}
+}
+function getMessageForObject(exception) {
+	if ("name" in exception && typeof exception.name === "string") {
+		let message = `'${exception.name}' captured as exception`;
+		if ("message" in exception && typeof exception.message === "string") message += ` with message '${exception.message}'`;
+		return message;
+	} else if ("message" in exception && typeof exception.message === "string") return exception.message;
+	const keys = extractExceptionKeysForMessage(exception);
+	if (isErrorEvent$1(exception)) return `Event \`ErrorEvent\` captured as exception with message \`${exception.message}\``;
+	const className = getObjectClassName(exception);
+	return `${className && className !== "Object" ? `'${className}'` : "Object"} captured as exception with keys: ${keys}`;
+}
+function getObjectClassName(obj) {
+	try {
+		const prototype = Object.getPrototypeOf(obj);
+		return prototype ? prototype.constructor.name : void 0;
+	} catch {}
+}
+function getException(client, mechanism, exception, hint) {
+	if (isError$2(exception)) return [exception, void 0];
+	mechanism.synthetic = true;
+	if (isPlainObject(exception)) {
+		const normalizeDepth = client?.getOptions().normalizeDepth;
+		const extras = { ["__serialized__"]: normalizeToSize(exception, normalizeDepth) };
+		const errorFromProp = getErrorPropertyFromObject(exception);
+		if (errorFromProp) return [errorFromProp, extras];
+		const message = getMessageForObject(exception);
+		const ex = hint?.syntheticException || new Error(message);
+		ex.message = message;
+		return [ex, extras];
+	}
+	const ex = hint?.syntheticException || new Error(exception);
+	ex.message = `${exception}`;
+	return [ex, void 0];
+}
+/**
+* Builds and Event from a Exception
+* @hidden
+*/
+function eventFromUnknownInput(client, stackParser, exception, hint) {
+	const mechanism = hint?.data && hint.data.mechanism || {
+		handled: true,
+		type: "generic"
+	};
+	const [ex, extras] = getException(client, mechanism, exception, hint);
+	const event = { exception: { values: [exceptionFromError(stackParser, ex)] } };
+	if (extras) event.extra = extras;
+	addExceptionTypeValue(event);
+	addExceptionMechanism(event, mechanism);
+	return {
+		...event,
+		event_id: hint?.event_id
+	};
+}
+/**
+* Builds and Event from a Message
+* @hidden
+*/
+function eventFromMessage(stackParser, message, level = "info", hint, attachStacktrace) {
+	const event = {
+		event_id: hint?.event_id,
+		level
+	};
+	if (attachStacktrace && hint?.syntheticException) {
+		const frames = parseStackFrames(stackParser, hint.syntheticException);
+		if (frames.length) {
+			event.exception = { values: [{
+				value: message,
+				stacktrace: { frames }
+			}] };
+			addExceptionMechanism(event, { synthetic: true });
+		}
+	}
+	if (isParameterizedString(message)) {
+		const { __sentry_template_string__, __sentry_template_values__ } = message;
+		event.logentry = {
+			message: __sentry_template_string__,
+			params: __sentry_template_values__
+		};
+		return event;
+	}
+	event.message = message;
+	return event;
+}
+
+// src/integrations/linkederrors.ts
+const DEFAULT_KEY = "cause";
+const DEFAULT_LIMIT = 5;
+const INTEGRATION_NAME$2 = "LinkedErrors";
+const _linkedErrorsIntegration = ((options = {}) => {
+	const limit = options.limit || DEFAULT_LIMIT;
+	const key = options.key || DEFAULT_KEY;
+	return {
+		name: INTEGRATION_NAME$2,
+		preprocessEvent(event, hint, client) {
+			const options = client.getOptions();
+			applyAggregateErrorsToEvent(exceptionFromError, options.stackParser, key, limit, event, hint);
+		}
+	};
+});
+const linkedErrorsIntegration = /* @__PURE__ */ defineIntegration(_linkedErrorsIntegration);
+
+// src/integrations/dedupe.ts
+const INTEGRATION_NAME$1 = "Dedupe";
+const _dedupeIntegration = (() => {
+	let previousSerializedEvent = [];
+	return {
+		name: INTEGRATION_NAME$1,
+		processEvent(currentEvent) {
+			if (currentEvent.type) return currentEvent;
+			const serializedEvent = _serializeEvent(currentEvent);
+			if (_isSameEvent(serializedEvent, previousSerializedEvent)) {
+				DEBUG_BUILD$1 && debug$1.warn("Event dropped due to being a duplicate of previously captured event.");
+				return null;
+			}
+			previousSerializedEvent = serializedEvent;
+			return currentEvent;
+		}
+	};
+});
+/**
+* Drops an error or message event if it is equal to the previous error or message event.
+* Two events are equal if they have the same message (or the same exception type and value),
+* the same stack trace and the same fingerprint.
+*
+* A repeated `captureException` of the same error object is dropped by the client, also without
+* this integration (see `checkOrSetAlreadyCaught`).
+*/
+const dedupeIntegration = /* @__PURE__ */ defineIntegration(_dedupeIntegration);
+function _isSameEvent(serializedEvent, previousSerializedEvent) {
+	return serializedEvent.some((field, i) => field && field === previousSerializedEvent[i]);
+}
+function _serializeEvent(event) {
+	const exception = event.exception?.values?.[0];
+	try {
+		const fingerprintAndFrames = JSON.stringify([event.fingerprint, getFramesFromEvent(event)?.map((frame) => [
+			frame.filename,
+			frame.lineno,
+			frame.colno,
+			frame.function
+		])]);
+		return [event.message ? JSON.stringify(event.message) + fingerprintAndFrames : void 0, exception ? JSON.stringify([exception.type, exception.value]) + fingerprintAndFrames : void 0];
+	} catch {
+		return [];
+	}
+}
+
+// src/utils/trace-info.ts
+/** Extract trace information from scope */
+function _getTraceInfoFromScope(client, scope) {
+	if (!scope) return [void 0, void 0];
+	return withScope(scope, () => {
+		const span = getActiveSpan$2();
+		const traceContext = span ? spanToTraceContext(span) : getTraceContextFromScope(scope);
+		return [span ? getDynamicSamplingContextFromSpan(span) : getDynamicSamplingContextFromScope(client, scope), traceContext];
+	});
+}
+
+// src/utils/path.ts
+/** JSDoc */
+const splitPathRe = /^(\S+:\\|\/?)([\s\S]*?)((?:\.{1,2}|[^/\\]+?|)(\.[^./\\]*|))(?:[/\\]*)$/;
+/** JSDoc */
+function splitPath(filename) {
+	const truncated = filename.length > 1024 ? `<truncated>${filename.slice(-1024)}` : filename;
+	const parts = splitPathRe.exec(truncated);
+	return parts ? parts.slice(1) : [];
+}
+/** JSDoc */
+function dirname(path) {
+	const result = splitPath(path);
+	const root = result[0] || "";
+	let dir = result[1];
+	if (!root && !dir) return ".";
+	if (dir) dir = dir.slice(0, dir.length - 1);
+	return root + dir;
+}
+
+// src/integrations/mcp-server/wrappedServers.ts
+/**
+* Servers wrapped at module scope, before `Sentry.init()`, such as on Cloudflare where `init` runs in the first
+* request.
+*/
+const serversWrappedBeforeInit = /* @__PURE__ */ new Set();
+/**
+* Emits `afterWrapMcpServer` on the client for every server wrapped before it existed.
+* Runs after the client set up its integrations, so they receive the servers.
+*/
+function emitMcpServersWrappedBeforeInit(client) {
+	for (const server of serversWrappedBeforeInit) client.emit("afterWrapMcpServer", server);
+	serversWrappedBeforeInit.clear();
+}
+
+// src/transports/userAgent.ts
+/**
+* Takes the SDK metadata and adds the user-agent header to the transport options.
+* This ensures that the SDK sends the user-agent header with SDK name and version to
+* all requests made by the transport.
+*
+* @see https://develop.sentry.dev/sdk/overview/#user-agent
+*/
+function addUserAgentToTransportHeaders(options) {
+	const sdkMetadata = options._metadata?.sdk;
+	const sdkUserAgent = sdkMetadata?.name && sdkMetadata?.version ? `${sdkMetadata?.name}/${sdkMetadata?.version}` : void 0;
+	options.transportOptions = {
+		...options.transportOptions,
+		headers: {
+			...sdkUserAgent && { "user-agent": sdkUserAgent },
+			...options.transportOptions?.headers
+		}
+	};
+}
+
+/**
+* Resolves a server client's managed tunnel (from `serveTunnelIntegration` or the defaults), computes its paths and
+* allowed DSNs, and installs its span filters. Runs when a server client is created and from
+* {@link setTunnelDefaults}.
+*/
+function applyServerTunnelDefaults(client) {
+	const tunnelDefaults = getStoredTunnelDefaults();
+	const options = client?.getOptions();
+	const tunnelOptions = options?._managedTunnel ?? tunnelDefaults?.tunnel;
+	const forward = client && (getClientTunnel(client)?.forward ?? tunnelDefaults?.forward);
+	if (!client || !options || !tunnelOptions || !forward) return;
+	const basePath = normalizeTunnelBasePath(tunnelDefaults?.basePath);
+	const resolved = tunnelOptions.basePath === void 0 && !tunnelOptions.path && basePath ? {
+		...tunnelOptions,
+		basePath
+	} : tunnelOptions;
+	options._managedTunnel = resolved;
+	const { paths } = setServedTunnel(client, resolved, forward);
+	const previousFilters = getClientTunnel(client)?.spanFilters ?? [];
+	const spanFilters = getTunnelIgnoreSpanFilters(resolved, paths);
+	options.ignoreSpans = [...(options.ignoreSpans ?? []).filter((filter) => !previousFilters.includes(filter)), ...spanFilters];
+	setClientTunnel(client, { spanFilters });
+}
+
+// src/server-runtime-client.ts
+/**
+* The Sentry Server Runtime Client SDK.
+*/
+var ServerRuntimeClient = class extends Client {
+	/**
+	* Creates a new Edge SDK instance.
+	* @param options Configuration options for this SDK.
+	*/
+	constructor(options) {
+		addUserAgentToTransportHeaders(options);
+		if ((typeof __SENTRY_TRACING__ === "undefined" || __SENTRY_TRACING__) && options.traceLifecycle !== "static" && !options.integrations.some((i) => i.name === "SpanStreaming")) options.integrations.push(spanStreamingIntegration());
+		super(options);
+		this._disposeCallbacks = [];
+		applyServerTunnelDefaults(this);
+		this._setUpMetricsProcessing();
+	}
+	/**
+	* @inheritDoc
+	*/
+	init() {
+		super.init();
+		emitMcpServersWrappedBeforeInit(this);
+	}
+	/**
+	* @inheritDoc
+	*/
+	eventFromException(exception, hint) {
+		const event = eventFromUnknownInput(this, this._options.stackParser, exception, hint);
+		event.level = "error";
+		return resolvedSyncPromise(event);
+	}
+	/**
+	* @inheritDoc
+	*/
+	eventFromMessage(message, level = "info", hint) {
+		return resolvedSyncPromise(eventFromMessage(this._options.stackParser, message, level, hint, this._options.attachStacktrace));
+	}
+	/**
+	* @inheritDoc
+	*/
+	captureException(exception, hint, scope) {
+		setCurrentRequestSessionErroredOrCrashed(hint);
+		return super.captureException(exception, hint, scope);
+	}
+	/**
+	* @inheritDoc
+	*/
+	captureEvent(event, hint, scope) {
+		if (!event.type && event.exception?.values && event.exception.values.length > 0) setCurrentRequestSessionErroredOrCrashed(hint);
+		return super.captureEvent(event, hint, scope);
+	}
+	/**
+	* Create a cron monitor check in and send it to Sentry.
+	*
+	* @param checkIn An object that describes a check in.
+	* @param upsertMonitorConfig An optional object that describes a monitor config. Use this if you want
+	* to create a monitor automatically when sending a check in.
+	*/
+	captureCheckIn(checkIn, monitorConfig, scope) {
+		const id = "checkInId" in checkIn && checkIn.checkInId ? checkIn.checkInId : uuid4();
+		if (!this._isEnabled()) {
+			DEBUG_BUILD$1 && debug$1.warn("SDK not enabled, will not capture check-in.");
+			return id;
+		}
+		const { release, environment, tunnel } = this.getOptions();
+		const serializedCheckIn = {
+			check_in_id: id,
+			monitor_slug: checkIn.monitorSlug,
+			status: checkIn.status,
+			release,
+			environment
+		};
+		if ("duration" in checkIn) serializedCheckIn.duration = checkIn.duration;
+		if (monitorConfig) serializedCheckIn.monitor_config = {
+			schedule: monitorConfig.schedule,
+			checkin_margin: monitorConfig.checkinMargin,
+			max_runtime: monitorConfig.maxRuntime,
+			timezone: monitorConfig.timezone,
+			failure_issue_threshold: monitorConfig.failureIssueThreshold,
+			recovery_threshold: monitorConfig.recoveryThreshold
+		};
+		const [dynamicSamplingContext, traceContext] = _getTraceInfoFromScope(this, scope);
+		if (traceContext) serializedCheckIn.contexts = { trace: traceContext };
+		const envelope = createCheckInEnvelope(serializedCheckIn, dynamicSamplingContext, this.getSdkMetadata(), tunnel, this.getDsn());
+		DEBUG_BUILD$1 && debug$1.log("Sending checkin:", checkIn.monitorSlug, checkIn.status);
+		this.sendEnvelope(envelope);
+		return id;
+	}
+	/**
+	* @inheritDoc
+	*/
+	registerCleanup(callback) {
+		this._disposeCallbacks.push(callback);
+	}
+	/**
+	* Disposes of the client and releases all resources.
+	*
+	* This method clears all internal state to allow the client to be garbage collected.
+	* It clears hooks, event processors, integrations, transport, and other internal references.
+	*
+	* Call this method after flushing to allow the client to be garbage collected.
+	* After calling dispose(), the client should not be used anymore.
+	*
+	* Subclasses should override this method to clean up their own resources and call `super.dispose()`.
+	*/
+	dispose() {
+		DEBUG_BUILD$1 && debug$1.log("Disposing client...");
+		for (const callback of this._disposeCallbacks) try {
+			callback();
+		} catch {}
+		this._disposeCallbacks.length = 0;
+		for (const hookName of Object.keys(this._hooks)) this._hooks[hookName]?.clear();
+		this._hooks = {};
+		this._eventProcessors.length = 0;
+		this._integrations = {};
+		this._outcomes = {};
+		this._transport = void 0;
+		this._promiseBuffer = makePromiseBuffer(64);
+	}
+	/**
+	* @inheritDoc
+	*/
+	_prepareEvent(event, hint, currentScope, isolationScope) {
+		if (this._options.platform) event.platform = event.platform || this._options.platform;
+		if (this._options.runtime) event.contexts = {
+			...event.contexts,
+			runtime: event.contexts?.runtime || this._options.runtime
+		};
+		if (this._options.serverName) event.server_name = event.server_name || this._options.serverName;
+		return super._prepareEvent(event, hint, currentScope, isolationScope);
+	}
+	/**
+	* Process a server-side metric before it is captured.
+	*/
+	_setUpMetricsProcessing() {
+		this.on("processMetric", (metric) => {
+			if (this._options.serverName) metric.attributes = {
+				[zg]: this._options.serverName,
+				...metric.attributes
+			};
+		});
+	}
+};
+function setCurrentRequestSessionErroredOrCrashed(eventHint) {
+	const requestSession = getIsolationScope().getScopeData().sdkProcessingMetadata.requestSession;
+	if (requestSession) {
+		const isHandledException = eventHint?.mechanism?.handled ?? true;
+		if (isHandledException && requestSession.status !== "crashed") requestSession.status = "errored";
+		else if (!isHandledException) requestSession.status = "crashed";
+	}
+}
+
+// src/utils/node-stack-trace.ts
+/**
+* Does this filename look like it's part of the app code?
+*/
+function filenameIsInApp(filename, isNative = false) {
+	return !(isNative || filename && !filename.startsWith("/") && !filename.match(/^[A-Z]:/) && !filename.startsWith(".") && !filename.match(/^[a-zA-Z]([a-zA-Z0-9.\-+])*:\/\//)) && filename !== void 0 && !filename.includes("node_modules/");
+}
+/** Node Stack line parser */
+function node$2(getModule) {
+	const FILENAME_MATCH = /^\s*[-]{4,}$/;
+	const FULL_MATCH = /at (?:async )?(?:(?=.*\)\s*$)(.+?)\s+\()?(?:(.+):(\d+):(\d+)?|([^)]+))\)?/;
+	const DATA_URI_MATCH = /at (?:async )?(.+?) \(data:(.*?),/;
+	return (line) => {
+		const dataUriMatch = line.match(DATA_URI_MATCH);
+		if (dataUriMatch) return {
+			filename: `<data:${dataUriMatch[2]}>`,
+			function: dataUriMatch[1]
+		};
+		const lineMatch = line.match(FULL_MATCH);
+		if (lineMatch) {
+			let object;
+			let method;
+			let functionName;
+			let typeName;
+			let methodName;
+			if (lineMatch[1]) {
+				functionName = lineMatch[1];
+				let methodStart = functionName.lastIndexOf(".");
+				if (functionName[methodStart - 1] === ".") methodStart--;
+				if (methodStart > 0) {
+					object = functionName.slice(0, methodStart);
+					method = functionName.slice(methodStart + 1);
+					const objectEnd = object.indexOf(".Module");
+					if (objectEnd > 0) {
+						functionName = functionName.slice(objectEnd + 1);
+						object = object.slice(0, objectEnd);
+					}
+				}
+				typeName = void 0;
+			}
+			if (method) {
+				typeName = object;
+				methodName = method;
+			}
+			if (method === "<anonymous>") {
+				methodName = void 0;
+				functionName = void 0;
+			}
+			if (functionName === void 0) {
+				methodName = methodName || "?";
+				functionName = typeName ? `${typeName}.${methodName}` : methodName;
+			}
+			let filename = normalizeStackTracePath(lineMatch[2]);
+			const isNative = lineMatch[5] === "native";
+			if (!filename && lineMatch[5] && !isNative) filename = lineMatch[5];
+			const maybeDecodedFilename = filename ? _safeDecodeURI(filename) : void 0;
+			return {
+				filename: maybeDecodedFilename ?? filename,
+				module: maybeDecodedFilename && getModule?.(maybeDecodedFilename),
+				function: functionName,
+				lineno: _parseIntOrUndefined(lineMatch[3]),
+				colno: _parseIntOrUndefined(lineMatch[4]),
+				in_app: filenameIsInApp(filename || "", isNative)
+			};
+		}
+		if (line.match(FILENAME_MATCH)) return { filename: line };
+	};
+}
+/**
+* Node.js stack line parser
+*
+* This is in @sentry/core so it can be used from the Electron SDK in the browser for when `nodeIntegration == true`.
+* This allows it to be used without referencing or importing any node specific code which causes bundlers to complain
+*/
+function nodeStackLineParser(getModule) {
+	return [90, node$2(getModule)];
+}
+function _parseIntOrUndefined(input) {
+	return parseInt(input || "", 10) || void 0;
+}
+function _safeDecodeURI(filename) {
+	try {
+		return decodeURI(filename);
+	} catch {
+		return;
+	}
+}
+
+// src/utils/commitEnv.ts
+/**
+* Environment variables that CI and hosting providers set to the commit being built, in the order
+* release detection checks them. The list is in approximate alpha order, separated into 3 categories:
+* 1. Git providers
+* 2. CI providers with specific environment variables (has the provider name in the variable name)
+* 3. CI providers with generic environment variables (checked for last to prevent possible false positives)
+*/
+const COMMIT_ENV_VARS = [
+	"GITHUB_SHA",
+	"CI_MERGE_REQUEST_SOURCE_BRANCH_SHA",
+	"CI_BUILD_REF",
+	"CI_COMMIT_SHA",
+	"BITBUCKET_COMMIT",
+	"APPVEYOR_PULL_REQUEST_HEAD_COMMIT",
+	"APPVEYOR_REPO_COMMIT",
+	"CODEBUILD_RESOLVED_SOURCE_VERSION",
+	"AWS_COMMIT_ID",
+	"BUILD_SOURCEVERSION",
+	"GIT_CLONE_COMMIT_HASH",
+	"BUDDY_EXECUTION_REVISION",
+	"BUILDKITE_COMMIT",
+	"CIRCLE_SHA1",
+	"CIRRUS_CHANGE_IN_REPO",
+	"CF_REVISION",
+	"CM_COMMIT",
+	"CF_PAGES_COMMIT_SHA",
+	"DRONE_COMMIT_SHA",
+	"FC_GIT_COMMIT_SHA",
+	"HEROKU_TEST_RUN_COMMIT_VERSION",
+	"HEROKU_BUILD_COMMIT",
+	"HEROKU_SLUG_COMMIT",
+	"RAILWAY_GIT_COMMIT_SHA",
+	"RENDER_GIT_COMMIT",
+	"SEMAPHORE_GIT_SHA",
+	"TRAVIS_PULL_REQUEST_SHA",
+	"VERCEL_GIT_COMMIT_SHA",
+	"VERCEL_GITHUB_COMMIT_SHA",
+	"VERCEL_GITLAB_COMMIT_SHA",
+	"VERCEL_BITBUCKET_COMMIT_SHA",
+	"ZEIT_GITHUB_COMMIT_SHA",
+	"ZEIT_GITLAB_COMMIT_SHA",
+	"ZEIT_BITBUCKET_COMMIT_SHA",
+	"CI_COMMIT_ID",
+	"SOURCE_COMMIT",
+	"SOURCE_VERSION",
+	"GIT_COMMIT",
+	"COMMIT_REF",
+	"BUILD_VCS_NUMBER"
+];
+function warnAboutPlaceholderCommitEnvVar(name) {
+	consoleSandbox(() => {
+		console.warn(`[Sentry] Ignoring the ${name} environment variable as a release name, because its value is its own name. Set the release explicitly, or fix the variable in your build environment.`);
+	});
+}
+/**
+* Reads an environment variable that should hold a commit SHA. A value that is the variable's own
+* name, such as `VERCEL_GIT_COMMIT_SHA=VERCEL_GIT_COMMIT_SHA`, is ignored: it never changes, so as
+* a release name it would put every build into one release. `onPlaceholder` is called for such a
+* value and warns on the console by default.
+*/
+function readCommitEnvVar(name, onPlaceholder = warnAboutPlaceholderCommitEnvVar) {
+	if (typeof process === "undefined") return;
+	const value = process.env[name];
+	if (value?.trim() === name) {
+		onPlaceholder(name);
+		return;
+	}
+	return value || void 0;
+}
+/**
+* Returns the commit that CI or the hosting provider is building, read from the first of the known
+* commit environment variables that is set. Variables are read in order and only until one is
+* found, so a placeholder value is only reported when it would otherwise have become the release.
+*/
+function getReleaseFromCommitEnv(onPlaceholder = warnAboutPlaceholderCommitEnvVar) {
+	for (const name of COMMIT_ENV_VARS) {
+		const value = readCommitEnvVar(name, onPlaceholder);
+		if (value) return value;
+	}
+}
+
+// src/async-context.ts
+/**
+* Sets the async context strategy to use AsyncLocalStorage.
+*
+* Returns the underlying `AsyncLocalStorage` whose store is the `{ scope, isolationScope }` object, so
+* callers (e.g. `@sentry/node-native`) can read scope out of it from a native thread.
+*/
+function setAsyncLocalStorageAsyncContextStrategy() {
+	const asyncStorage = getAsyncContextStrategy(getMainCarrier()).getTracingChannelBinding?.()?.asyncLocalStorage ?? new AsyncLocalStorage();
+	function getScopes() {
+		const scopes = asyncStorage.getStore();
+		if (scopes) return scopes;
+		return {
+			scope: getDefaultCurrentScope(),
+			isolationScope: getDefaultIsolationScope()
+		};
+	}
+	function withScope(callback) {
+		const scope = getScopes().scope.clone();
+		const isolationScope = getScopes().isolationScope;
+		return asyncStorage.run({
+			scope,
+			isolationScope
+		}, () => {
+			return callback(scope);
+		});
+	}
+	function withSetScope(scope, callback) {
+		const isolationScope = getScopes().isolationScope;
+		return asyncStorage.run({
+			scope,
+			isolationScope
+		}, () => {
+			return callback(scope);
+		});
+	}
+	function withIsolationScope(callback) {
+		const scope = getScopes().scope.clone();
+		const isolationScope = getScopes().isolationScope.clone();
+		if (!isContinuingTrace(scope.getPropagationContext())) scope.setPropagationContext({
+			traceId: generateTraceId(),
+			sampleRand: safeMathRandom()
+		});
+		return asyncStorage.run({
+			scope,
+			isolationScope
+		}, () => {
+			return callback(isolationScope);
+		});
+	}
+	function withSetIsolationScope(isolationScope, callback) {
+		const scope = getScopes().scope.clone();
+		return asyncStorage.run({
+			scope,
+			isolationScope
+		}, () => {
+			return callback(isolationScope);
+		});
+	}
+	setAsyncContextStrategy({
+		withScope,
+		withSetScope,
+		withIsolationScope,
+		withSetIsolationScope,
+		getCurrentScope: () => getScopes().scope,
+		getIsolationScope: () => getScopes().isolationScope,
+		getTracingChannelBinding: () => {
+			return { asyncLocalStorage: asyncStorage };
+		}
+	});
+	return asyncStorage;
+}
+
+//#region src/diag/types.ts
+/**
+* Defines the available internal logging levels for the diagnostic logger, the numeric values
+* of the levels are defined to match the original values from the initial LogLevel to avoid
+* compatibility/migration issues for any implementation that assume the numeric ordering.
+*
+* @since 1.0.0
+*/
+let DiagLogLevel = /* @__PURE__ */ function(DiagLogLevel) {
+	/** Diagnostic Logging level setting to disable all logging (except and forced logs) */
+	DiagLogLevel[DiagLogLevel["NONE"] = 0] = "NONE";
+	/** Identifies an error scenario */
+	DiagLogLevel[DiagLogLevel["ERROR"] = 30] = "ERROR";
+	/** Identifies a warning scenario */
+	DiagLogLevel[DiagLogLevel["WARN"] = 50] = "WARN";
+	/** General informational log message */
+	DiagLogLevel[DiagLogLevel["INFO"] = 60] = "INFO";
+	/** General debug log message */
+	DiagLogLevel[DiagLogLevel["DEBUG"] = 70] = "DEBUG";
+	/**
+	* Detailed trace level logging should only be used for development, should only be set
+	* in a development environment.
+	*/
+	DiagLogLevel[DiagLogLevel["VERBOSE"] = 80] = "VERBOSE";
+	/** Used to set the logging level to include all logging */
+	DiagLogLevel[DiagLogLevel["ALL"] = 9999] = "ALL";
+	return DiagLogLevel;
+}({});
+
+//#region src/version.ts
+const VERSION$1 = "1.10.0";
+
+//#region src/internal/semver.ts
+const re = /^(\d+)\.(\d+)\.(\d+)(-(.+))?$/;
+/**
+* Create a function to test an API version to see if it is compatible with the provided ownVersion.
+*
+* The returned function has the following semantics:
+* - Exact match is always compatible
+* - Major versions must match exactly
+*    - 1.x package cannot use global 2.x package
+*    - 2.x package cannot use global 1.x package
+* - The minor version of the API module requesting access to the global API must be less than or equal to the minor version of this API
+*    - 1.3 package may use 1.4 global because the later global contains all functions 1.3 expects
+*    - 1.4 package may NOT use 1.3 global because it may try to call functions which don't exist on 1.3
+* - If the major version is 0, the minor version is treated as the major and the patch is treated as the minor
+* - Patch and build tag differences are not considered at this time
+*
+* @param ownVersion version which should be checked against
+*/
+function _makeCompatibilityCheck(ownVersion) {
+	const acceptedVersions = /* @__PURE__ */ new Set([ownVersion]);
+	const rejectedVersions = /* @__PURE__ */ new Set();
+	const myVersionMatch = ownVersion.match(re);
+	if (!myVersionMatch) return () => false;
+	const ownVersionParsed = {
+		major: +myVersionMatch[1],
+		minor: +myVersionMatch[2],
+		patch: +myVersionMatch[3],
+		prerelease: myVersionMatch[4]
+	};
+	if (ownVersionParsed.prerelease != null) return function isExactmatch(globalVersion) {
+		return globalVersion === ownVersion;
+	};
+	function _reject(v) {
+		rejectedVersions.add(v);
+		return false;
+	}
+	function _accept(v) {
+		acceptedVersions.add(v);
+		return true;
+	}
+	return function isCompatible(globalVersion) {
+		if (acceptedVersions.has(globalVersion)) return true;
+		if (rejectedVersions.has(globalVersion)) return false;
+		const globalVersionMatch = globalVersion.match(re);
+		if (!globalVersionMatch) return _reject(globalVersion);
+		const globalVersionParsed = {
+			major: +globalVersionMatch[1],
+			minor: +globalVersionMatch[2],
+			patch: +globalVersionMatch[3],
+			prerelease: globalVersionMatch[4]
+		};
+		if (globalVersionParsed.prerelease != null) return _reject(globalVersion);
+		if (ownVersionParsed.major !== globalVersionParsed.major) return _reject(globalVersion);
+		if (ownVersionParsed.major === 0) {
+			if (ownVersionParsed.minor === globalVersionParsed.minor && ownVersionParsed.patch <= globalVersionParsed.patch) return _accept(globalVersion);
+			return _reject(globalVersion);
+		}
+		if (ownVersionParsed.minor <= globalVersionParsed.minor) return _accept(globalVersion);
+		return _reject(globalVersion);
+	};
+}
+/**
+* Test an API version to see if it is compatible with this API.
+*
+* - Exact match is always compatible
+* - Major versions must match exactly
+*    - 1.x package cannot use global 2.x package
+*    - 2.x package cannot use global 1.x package
+* - The minor version of the API module requesting access to the global API must be less than or equal to the minor version of this API
+*    - 1.3 package may use 1.4 global because the later global contains all functions 1.3 expects
+*    - 1.4 package may NOT use 1.3 global because it may try to call functions which don't exist on 1.3
+* - If the major version is 0, the minor version is treated as the major and the patch is treated as the minor
+* - Patch and build tag differences are not considered at this time
+*
+* @param version version of the API requesting an instance of the global API
+*/
+const isCompatible = _makeCompatibilityCheck(VERSION$1);
+
+//#region src/internal/global-utils.ts
+const major = VERSION$1.split(".")[0];
+const GLOBAL_OPENTELEMETRY_API_KEY = Symbol.for(`opentelemetry.js.api.${major}`);
+const _global = typeof globalThis === "object" ? globalThis : typeof self === "object" ? self : typeof window === "object" ? window : typeof global === "object" ? global : {};
+function _makeGlobalApi() {
+	return Object.defineProperty({}, "version", {
+		value: VERSION$1,
+		enumerable: true,
+		writable: false,
+		configurable: false
+	});
+}
+function registerGlobal(type, instance, diag, allowOverride = false) {
+	var _global$GLOBAL_OPENTE;
+	const api = _global[GLOBAL_OPENTELEMETRY_API_KEY] = (_global$GLOBAL_OPENTE = _global[GLOBAL_OPENTELEMETRY_API_KEY]) !== null && _global$GLOBAL_OPENTE !== void 0 ? _global$GLOBAL_OPENTE : _makeGlobalApi();
+	if (!allowOverride && api[type]) {
+		const err = /* @__PURE__ */ new Error(`@opentelemetry/api: Attempted duplicate registration of API: ${type}`);
+		diag.error(err.stack || err.message);
+		return false;
+	}
+	if (api.version !== "1.10.0") {
+		const err = /* @__PURE__ */ new Error(`@opentelemetry/api: Registration of version v${api.version} for ${type} does not match previously registered API v${VERSION$1}`);
+		diag.error(err.stack || err.message);
+		return false;
+	}
+	api[type] = instance;
+	diag.debug(`@opentelemetry/api: Registered a global for ${type} v${VERSION$1}.`);
+	return true;
+}
+let _compatibleGlobalApi;
+function getGlobal(type) {
+	const api = _global[GLOBAL_OPENTELEMETRY_API_KEY];
+	if (api == null) return;
+	if (api !== _compatibleGlobalApi) {
+		if (!api.version || !isCompatible(api.version)) return;
+		_compatibleGlobalApi = api;
+	}
+	return api[type];
+}
+function unregisterGlobal(type, diag) {
+	diag.debug(`@opentelemetry/api: Unregistering a global for ${type} v${VERSION$1}.`);
+	const api = _global[GLOBAL_OPENTELEMETRY_API_KEY];
+	if (api) delete api[type];
+}
+
+//#region src/diag/ComponentLogger.ts
+/**
+* Component Logger which is meant to be used as part of any component which
+* will add automatically additional namespace in front of the log message.
+* It will then forward all message to global diag logger
+* @example
+* const cLogger = diag.createComponentLogger({ namespace: '@opentelemetry/instrumentation-http' });
+* cLogger.debug('test');
+* // @opentelemetry/instrumentation-http test
+*/
+var DiagComponentLogger = class {
+	constructor(props) {
+		this._namespace = props.namespace || "DiagComponentLogger";
+	}
+	debug(...args) {
+		return logProxy("debug", this._namespace, args);
+	}
+	error(...args) {
+		return logProxy("error", this._namespace, args);
+	}
+	info(...args) {
+		return logProxy("info", this._namespace, args);
+	}
+	warn(...args) {
+		return logProxy("warn", this._namespace, args);
+	}
+	verbose(...args) {
+		return logProxy("verbose", this._namespace, args);
+	}
+};
+function logProxy(funcName, namespace, args) {
+	const logger = getGlobal("diag");
+	if (!logger) return;
+	return logger[funcName](namespace, ...args);
+}
+
+//#region src/diag/internal/logLevelLogger.ts
+function createLogLevelDiagLogger(maxLevel, logger) {
+	if (maxLevel < 0) maxLevel = 0;
+	else if (maxLevel > 9999) maxLevel = 9999;
+	logger = logger || {};
+	function _filterFunc(funcName, theLevel) {
+		const theFunc = logger[funcName];
+		if (typeof theFunc === "function" && maxLevel >= theLevel) return theFunc.bind(logger);
+		return function() {};
+	}
+	return {
+		error: _filterFunc("error", 30),
+		warn: _filterFunc("warn", 50),
+		info: _filterFunc("info", 60),
+		debug: _filterFunc("debug", 70),
+		verbose: _filterFunc("verbose", 80)
+	};
+}
+
+//#region src/api/diag.ts
+const API_NAME$3 = "diag";
+/**
+* Singleton object which represents the entry point to the OpenTelemetry internal
+* diagnostic API
+*
+* @since 1.0.0
+*/
+var DiagAPI = class DiagAPI {
+	/** Get the singleton instance of the DiagAPI API */
+	static instance() {
+		if (!this._instance) this._instance = new DiagAPI();
+		return this._instance;
+	}
+	/**
+	* Private internal constructor
+	* @private
+	*/
+	constructor() {
+		function _logProxy(funcName) {
+			return function(...args) {
+				const logger = getGlobal("diag");
+				if (!logger) return;
+				return logger[funcName](...args);
+			};
+		}
+		const self = this;
+		const setLogger = (logger, optionsOrLogLevel = { logLevel: 60 }) => {
+			var _optionsOrLogLevel$lo;
+			if (logger === self) {
+				var _err$stack;
+				const err = /* @__PURE__ */ new Error("Cannot use diag as the logger for itself. Please use a DiagLogger implementation like ConsoleDiagLogger or a custom implementation");
+				self.error((_err$stack = err.stack) !== null && _err$stack !== void 0 ? _err$stack : err.message);
+				return false;
+			}
+			if (typeof optionsOrLogLevel === "number") optionsOrLogLevel = { logLevel: optionsOrLogLevel };
+			const oldLogger = getGlobal("diag");
+			const newLogger = createLogLevelDiagLogger((_optionsOrLogLevel$lo = optionsOrLogLevel.logLevel) !== null && _optionsOrLogLevel$lo !== void 0 ? _optionsOrLogLevel$lo : 60, logger);
+			if (oldLogger && !optionsOrLogLevel.suppressOverrideMessage) {
+				var _Error$stack;
+				const stack = (_Error$stack = (/* @__PURE__ */ new Error()).stack) !== null && _Error$stack !== void 0 ? _Error$stack : "<failed to generate stacktrace>";
+				oldLogger.warn(`Current logger will be overwritten from ${stack}`);
+				newLogger.warn(`Current logger will overwrite one already registered from ${stack}`);
+			}
+			return registerGlobal("diag", newLogger, self, true);
+		};
+		self.setLogger = setLogger;
+		self.disable = () => {
+			unregisterGlobal(API_NAME$3, self);
+		};
+		self.createComponentLogger = (options) => {
+			return new DiagComponentLogger(options);
+		};
+		self.verbose = _logProxy("verbose");
+		self.debug = _logProxy("debug");
+		self.info = _logProxy("info");
+		self.warn = _logProxy("warn");
+		self.error = _logProxy("error");
+	}
+};
+
+//#region src/baggage/internal/baggage-impl.ts
+var BaggageImpl = class BaggageImpl {
+	constructor(entries) {
+		this._entries = entries ? new Map(entries) : /* @__PURE__ */ new Map();
+	}
+	getEntry(key) {
+		const entry = this._entries.get(key);
+		if (!entry) return;
+		return Object.assign({}, entry);
+	}
+	getAllEntries() {
+		return Array.from(this._entries.entries());
+	}
+	setEntry(key, entry) {
+		const newBaggage = new BaggageImpl(this._entries);
+		newBaggage._entries.set(key, entry);
+		return newBaggage;
+	}
+	removeEntry(key) {
+		const newBaggage = new BaggageImpl(this._entries);
+		newBaggage._entries.delete(key);
+		return newBaggage;
+	}
+	removeEntries(...keys) {
+		const newBaggage = new BaggageImpl(this._entries);
+		for (const key of keys) newBaggage._entries.delete(key);
+		return newBaggage;
+	}
+	clear() {
+		return new BaggageImpl();
+	}
+};
+
+//#region src/baggage/utils.ts
+DiagAPI.instance();
+/**
+* Create a new Baggage with optional entries
+*
+* @param entries An array of baggage entries the new baggage should contain
+*/
+function createBaggage(entries = {}) {
+	return new BaggageImpl(new Map(Object.entries(entries)));
+}
+
+//#region src/context/context.ts
+/**
+* Get a key to uniquely identify a context value
+*
+* @since 1.0.0
+*/
+function createContextKey(description) {
+	return Symbol.for(description);
+}
+/**
+* The root context is used as the default parent context when there is no active context
+*
+* @since 1.0.0
+*/
+const ROOT_CONTEXT = new class BaseContext {
+	/**
+	* Construct a new context which inherits values from an optional parent context.
+	*
+	* @param parentContext a context from which to inherit values
+	*/
+	constructor(parentContext) {
+		const self = this;
+		self._currentContext = parentContext ? new Map(parentContext) : /* @__PURE__ */ new Map();
+		self.getValue = (key) => self._currentContext.get(key);
+		self.setValue = (key, value) => {
+			const context = new BaseContext(self._currentContext);
+			context._currentContext.set(key, value);
+			return context;
+		};
+		self.deleteValue = (key) => {
+			const context = new BaseContext(self._currentContext);
+			context._currentContext.delete(key);
+			return context;
+		};
+	}
+}();
+
+//#region src/propagation/TextMapPropagator.ts
+/**
+* @since 1.0.0
+*/
+const defaultTextMapGetter = {
+	get(carrier, key) {
+		if (carrier == null) return;
+		return carrier[key];
+	},
+	keys(carrier) {
+		if (carrier == null) return [];
+		return Object.keys(carrier);
+	}
+};
+/**
+* @since 1.0.0
+*/
+const defaultTextMapSetter = { set(carrier, key, value) {
+	if (carrier == null) return;
+	carrier[key] = value;
+} };
+
+//#region src/trace/trace_flags.ts
+/**
+* @since 1.0.0
+*/
+let TraceFlags = /* @__PURE__ */ function(TraceFlags) {
+	/** Represents no flag set. */
+	TraceFlags[TraceFlags["NONE"] = 0] = "NONE";
+	/** Bit to represent whether trace is sampled in trace flags. */
+	TraceFlags[TraceFlags["SAMPLED"] = 1] = "SAMPLED";
+	return TraceFlags;
+}({});
+
+//#region src/trace/invalid-span-constants.ts
+/**
+* @since 1.0.0
+*/
+const INVALID_SPANID = "0000000000000000";
+/**
+* @since 1.0.0
+*/
+const INVALID_TRACEID = "00000000000000000000000000000000";
+/**
+* @since 1.0.0
+*/
+const INVALID_SPAN_CONTEXT = {
+	traceId: INVALID_TRACEID,
+	spanId: INVALID_SPANID,
+	traceFlags: 0
+};
+
+//#region src/trace/NonRecordingSpan.ts
+/**
+* The NonRecordingSpan is the default {@link Span} that is used when no Span
+* implementation is available. All operations are no-op including context
+* propagation.
+*/
+var NonRecordingSpan = class {
+	constructor(spanContext = INVALID_SPAN_CONTEXT) {
+		this._spanContext = spanContext;
+	}
+	spanContext() {
+		return this._spanContext;
+	}
+	setAttribute(_key, _value) {
+		return this;
+	}
+	setAttributes(_attributes) {
+		return this;
+	}
+	addEvent(_name, _attributes) {
+		return this;
+	}
+	addLink(_link) {
+		return this;
+	}
+	addLinks(_links) {
+		return this;
+	}
+	setStatus(_status) {
+		return this;
+	}
+	updateName(_name) {
+		return this;
+	}
+	end(_endTime) {}
+	isRecording() {
+		return false;
+	}
+	recordException(_exception, _time) {}
+};
+
+//#region src/trace/spancontext-utils.ts
+const isHex = new Uint8Array([
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	1,
+	1,
+	1,
+	1,
+	1,
+	1,
+	1,
+	1,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	1,
+	1,
+	1,
+	1,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	1,
+	1,
+	1,
+	1
+]);
+function isValidHex(id, length) {
+	if (typeof id !== "string" || id.length !== length) return false;
+	let r = 0;
+	for (let i = 0; i < id.length; i += 4) r += (isHex[id.charCodeAt(i)] | 0) + (isHex[id.charCodeAt(i + 1)] | 0) + (isHex[id.charCodeAt(i + 2)] | 0) + (isHex[id.charCodeAt(i + 3)] | 0);
+	return r === length;
+}
+/**
+* @since 1.0.0
+*/
+function isValidTraceId(traceId) {
+	return isValidHex(traceId, 32) && traceId !== "00000000000000000000000000000000";
+}
+/**
+* @since 1.0.0
+*/
+function isValidSpanId(spanId) {
+	return isValidHex(spanId, 16) && spanId !== "0000000000000000";
+}
+/**
+* Returns true if this {@link SpanContext} is valid.
+* @return true if this {@link SpanContext} is valid.
+*
+* @since 1.0.0
+*/
+function isSpanContextValid(spanContext) {
+	return isValidTraceId(spanContext.traceId) && isValidSpanId(spanContext.spanId);
+}
+/**
+* Wrap the given {@link SpanContext} in a new non-recording {@link Span}
+*
+* @param spanContext span context to be wrapped
+* @returns a new non-recording {@link Span} with the provided context
+*/
+function wrapSpanContext(spanContext) {
+	return new NonRecordingSpan(spanContext);
+}
+
+//#region src/context/NoopContextManager.ts
+var NoopContextManager = class {
+	active() {
+		return ROOT_CONTEXT;
+	}
+	with(_context, fn, thisArg, ...args) {
+		return fn.call(thisArg, ...args);
+	}
+	bind(_context, target) {
+		return target;
+	}
+	enable() {
+		return this;
+	}
+	disable() {
+		return this;
+	}
+	/** @experimental This API is experimental and may change in minor releases without prior notice. */
+	attach(_context) {
+		return { dispose() {} };
+	}
+};
+
+//#region src/api/context.ts
+const API_NAME$2 = "context";
+const NOOP_CONTEXT_MANAGER = new NoopContextManager();
+const NOOP_TOKEN = Object.freeze({ dispose: () => {} });
+/**
+* Singleton object which represents the entry point to the OpenTelemetry Context API
+*
+* @since 1.0.0
+*/
+var ContextAPI = class ContextAPI {
+	/** Empty private constructor prevents end users from constructing a new instance of the API */
+	constructor() {
+		this._attachUnsupportedWarned = false;
+	}
+	/** Get the singleton instance of the Context API */
+	static getInstance() {
+		if (!this._instance) this._instance = new ContextAPI();
+		return this._instance;
+	}
+	/**
+	* Set the current context manager.
+	*
+	* @returns true if the context manager was successfully registered, else false
+	*/
+	setGlobalContextManager(contextManager) {
+		return registerGlobal(API_NAME$2, contextManager, DiagAPI.instance());
+	}
+	/**
+	* Get the currently active context
+	*/
+	active() {
+		return this._getContextManager().active();
+	}
+	/**
+	* Execute a function with an active context
+	*
+	* @param context context to be active during function execution
+	* @param fn function to execute in a context
+	* @param thisArg optional receiver to be used for calling fn
+	* @param args optional arguments forwarded to fn
+	*/
+	with(context, fn, thisArg, ...args) {
+		return this._getContextManager().with(context, fn, thisArg, ...args);
+	}
+	/**
+	* Bind a context to a target function or event emitter
+	*
+	* @param context context to bind to the event emitter or function. Defaults to the currently active context
+	* @param target function or event emitter to bind
+	*/
+	bind(context, target) {
+		return this._getContextManager().bind(context, target);
+	}
+	/**
+	* Imperatively sets `context` as active, returning a {@link ContextManagementToken} whose
+	* {@link ContextManagementToken.dispose} restores the previous context.
+	*
+	* This is a delicate, low-level API - prefer {@link with}/{@link bind}, which
+	* restore context automatically. Use `attach` only to bridge callback
+	* boundaries that `with` cannot wrap. Call `token.dispose()` when the
+	* operation is done.
+	*
+	* **Caveat for async functions:** If called inside an async function before
+	* the first `await`, the context change may leak into the caller's context
+	* and remain active there. Prefer {@link with} for async code.
+	*
+	* Support is best-effort and varies by the active ContextManager (see
+	* {@link ContextManager.attach}); if it does not implement `attach`, this logs
+	* a warning and returns a no-op token.
+	*
+	* @param context The Context to attach
+	* @returns A {@link ContextManagementToken} whose dispose() restores the previous Context
+	* @since 1.10.0
+	* @experimental This API is experimental and may change in minor releases without prior notice.
+	*/
+	attach(context) {
+		const contextManager = this._getContextManager();
+		if (contextManager.attach) return contextManager.attach(context);
+		if (!this._attachUnsupportedWarned) {
+			this._attachUnsupportedWarned = true;
+			DiagAPI.instance().warn("The current ContextManager does not implement attach(). The context will not be attached. Use a ContextManager that supports attach() (e.g. AsyncLocalStorageContextManager) or use with()/bind() instead.");
+		}
+		return NOOP_TOKEN;
+	}
+	_getContextManager() {
+		return getGlobal(API_NAME$2) || NOOP_CONTEXT_MANAGER;
+	}
+	/** Disable and remove the global context manager */
+	disable() {
+		this._getContextManager().disable();
+		unregisterGlobal(API_NAME$2, DiagAPI.instance());
+	}
+};
+
+//#region src/trace/context-utils.ts
+/**
+* span key
+*/
+const SPAN_KEY = createContextKey("OpenTelemetry Context Key SPAN");
+/**
+* Return the span if one exists
+*
+* @param context context to get span from
+*/
+function getSpan(context) {
+	return context.getValue(SPAN_KEY) || void 0;
+}
+/**
+* Gets the span from the current context, if one exists.
+*/
+function getActiveSpan$1() {
+	return getSpan(ContextAPI.getInstance().active());
+}
+/**
+* Set the span on a context
+*
+* @param context context to use as parent
+* @param span span to set active
+*/
+function setSpan(context, span) {
+	return context.setValue(SPAN_KEY, span);
+}
+/**
+* Remove current span stored in the context
+*
+* @param context context to delete span from
+*/
+function deleteSpan(context) {
+	return context.deleteValue(SPAN_KEY);
+}
+/**
+* Wrap span context in a NoopSpan and set as span in a new
+* context
+*
+* @param context context to set active span on
+* @param spanContext span context to be wrapped
+*/
+function setSpanContext(context, spanContext) {
+	return setSpan(context, new NonRecordingSpan(spanContext));
+}
+/**
+* Get the span context of the span if it exists.
+*
+* @param context context to get values from
+*/
+function getSpanContext(context) {
+	var _getSpan;
+	return (_getSpan = getSpan(context)) === null || _getSpan === void 0 ? void 0 : _getSpan.spanContext();
+}
+
+//#region src/trace/NoopTracer.ts
+const contextApi = ContextAPI.getInstance();
+/**
+* No-op implementations of {@link Tracer}.
+*/
+var NoopTracer = class {
+	startSpan(name, options, context = contextApi.active()) {
+		if (Boolean(options === null || options === void 0 ? void 0 : options.root)) return new NonRecordingSpan();
+		const parentFromContext = context && getSpanContext(context);
+		if (isSpanContext(parentFromContext) && isSpanContextValid(parentFromContext)) return new NonRecordingSpan(parentFromContext);
+		else return new NonRecordingSpan();
+	}
+	startActiveSpan(name, arg2, arg3, arg4) {
+		var _ctx;
+		let opts;
+		let ctx;
+		let fn;
+		if (arguments.length < 2) return;
+		else if (arguments.length === 2) fn = arg2;
+		else if (arguments.length === 3) {
+			opts = arg2;
+			fn = arg3;
+		} else {
+			opts = arg2;
+			ctx = arg3;
+			fn = arg4;
+		}
+		const parentContext = (_ctx = ctx) !== null && _ctx !== void 0 ? _ctx : contextApi.active();
+		const span = this.startSpan(name, opts, parentContext);
+		const contextWithSpanSet = setSpan(parentContext, span);
+		return contextApi.with(contextWithSpanSet, fn, void 0, span);
+	}
+};
+function isSpanContext(spanContext) {
+	return spanContext !== null && typeof spanContext === "object" && "spanId" in spanContext && typeof spanContext["spanId"] === "string" && "traceId" in spanContext && typeof spanContext["traceId"] === "string" && "traceFlags" in spanContext && typeof spanContext["traceFlags"] === "number";
+}
+
+//#region src/trace/ProxyTracer.ts
+const NOOP_TRACER = new NoopTracer();
+/**
+* Proxy tracer provided by the proxy tracer provider
+*
+* @since 1.0.0
+*/
+var ProxyTracer = class {
+	constructor(provider, name, version, options) {
+		this._provider = provider;
+		this.name = name;
+		this.version = version;
+		this.options = options;
+	}
+	startSpan(name, options, context) {
+		return this._getTracer().startSpan(name, options, context);
+	}
+	startActiveSpan(_name, _options, _context, _fn) {
+		const tracer = this._getTracer();
+		return Reflect.apply(tracer.startActiveSpan, tracer, arguments);
+	}
+	/**
+	* Try to get a tracer from the proxy tracer provider.
+	* If the proxy tracer provider has no delegate, return a noop tracer.
+	*/
+	_getTracer() {
+		if (this._delegate) return this._delegate;
+		const tracer = this._provider.getDelegateTracer(this.name, this.version, this.options);
+		if (!tracer) return NOOP_TRACER;
+		this._delegate = tracer;
+		return this._delegate;
+	}
+};
+
+//#region src/trace/NoopTracerProvider.ts
+/**
+* An implementation of the {@link TracerProvider} which returns an impotent
+* Tracer for all calls to `getTracer`.
+*
+* All operations are no-op.
+*/
+var NoopTracerProvider = class {
+	getTracer(_name, _version, _options) {
+		return new NoopTracer();
+	}
+};
+
+//#region src/trace/ProxyTracerProvider.ts
+const NOOP_TRACER_PROVIDER = new NoopTracerProvider();
+/**
+* Tracer provider which provides {@link ProxyTracer}s.
+*
+* Before a delegate is set, tracers provided are NoOp.
+*   When a delegate is set, traces are provided from the delegate.
+*   When a delegate is set after tracers have already been provided,
+*   all tracers already provided will use the provided delegate implementation.
+*
+* @deprecated This will be removed in the next major version.
+* @since 1.0.0
+*/
+var ProxyTracerProvider = class {
+	/**
+	* Get a {@link ProxyTracer}
+	*/
+	getTracer(name, version, options) {
+		var _this$getDelegateTrac;
+		return (_this$getDelegateTrac = this.getDelegateTracer(name, version, options)) !== null && _this$getDelegateTrac !== void 0 ? _this$getDelegateTrac : new ProxyTracer(this, name, version, options);
+	}
+	getDelegate() {
+		var _this$_delegate;
+		return (_this$_delegate = this._delegate) !== null && _this$_delegate !== void 0 ? _this$_delegate : NOOP_TRACER_PROVIDER;
+	}
+	/**
+	* Set the delegate tracer provider
+	*/
+	setDelegate(delegate) {
+		this._delegate = delegate;
+	}
+	getDelegateTracer(name, version, options) {
+		var _this$_delegate2;
+		return (_this$_delegate2 = this._delegate) === null || _this$_delegate2 === void 0 ? void 0 : _this$_delegate2.getTracer(name, version, options);
+	}
+};
+
+//#region src/context-api.ts
+/**
+* Entrypoint for context API
+* @since 1.0.0
+*/
+const context$2 = ContextAPI.getInstance();
+
+//#region src/diag-api.ts
+/**
+* Entrypoint for Diag API.
+* Defines Diagnostic handler used for internal diagnostic logging operations.
+* The default provides a Noop DiagLogger implementation which may be changed via the
+* diag.setLogger(logger: DiagLogger) function.
+*
+* @since 1.0.0
+*/
+const diag = DiagAPI.instance();
+
+//#region src/propagation/NoopTextMapPropagator.ts
+/**
+* No-op implementations of {@link TextMapPropagator}.
+*/
+var NoopTextMapPropagator = class {
+	/** Noop inject function does nothing */
+	inject(_context, _carrier) {}
+	/** Noop extract function does nothing and returns the input context */
+	extract(context, _carrier) {
+		return context;
+	}
+	fields() {
+		return [];
+	}
+};
+
+//#region src/baggage/context-helpers.ts
+/**
+* Baggage key
+*/
+const BAGGAGE_KEY = createContextKey("OpenTelemetry Baggage Key");
+/**
+* Retrieve the current baggage from the given context
+*
+* @param {Context} Context that manage all context values
+* @returns {Baggage} Extracted baggage from the context
+*/
+function getBaggage(context) {
+	return context.getValue(BAGGAGE_KEY) || void 0;
+}
+/**
+* Retrieve the current baggage from the active/current context
+*
+* @returns {Baggage} Extracted baggage from the context
+*/
+function getActiveBaggage() {
+	return getBaggage(ContextAPI.getInstance().active());
+}
+/**
+* Store a baggage in the given context
+*
+* @param {Context} Context that manage all context values
+* @param {Baggage} baggage that will be set in the actual context
+*/
+function setBaggage(context, baggage) {
+	return context.setValue(BAGGAGE_KEY, baggage);
+}
+/**
+* Delete the baggage stored in the given context
+*
+* @param {Context} Context that manage all context values
+*/
+function deleteBaggage(context) {
+	return context.deleteValue(BAGGAGE_KEY);
+}
+
+//#region src/api/propagation.ts
+const API_NAME$1 = "propagation";
+const NOOP_TEXT_MAP_PROPAGATOR = new NoopTextMapPropagator();
+/**
+* Singleton object which represents the entry point to the OpenTelemetry Propagation API
+*
+* @since 1.0.0
+*/
+var PropagationAPI = class PropagationAPI {
+	/** Empty private constructor prevents end users from constructing a new instance of the API */
+	constructor() {
+		this.createBaggage = createBaggage;
+		this.getBaggage = getBaggage;
+		this.getActiveBaggage = getActiveBaggage;
+		this.setBaggage = setBaggage;
+		this.deleteBaggage = deleteBaggage;
+	}
+	/** Get the singleton instance of the Propagator API */
+	static getInstance() {
+		if (!this._instance) this._instance = new PropagationAPI();
+		return this._instance;
+	}
+	/**
+	* Set the current propagator.
+	*
+	* @returns true if the propagator was successfully registered, else false
+	*/
+	setGlobalPropagator(propagator) {
+		return registerGlobal(API_NAME$1, propagator, DiagAPI.instance());
+	}
+	/**
+	* Inject context into a carrier to be propagated inter-process
+	*
+	* @param context Context carrying tracing data to inject
+	* @param carrier carrier to inject context into
+	* @param setter Function used to set values on the carrier
+	*/
+	inject(context, carrier, setter = defaultTextMapSetter) {
+		return this._getGlobalPropagator().inject(context, carrier, setter);
+	}
+	/**
+	* Extract context from a carrier
+	*
+	* @param context Context which the newly created context will inherit from
+	* @param carrier Carrier to extract context from
+	* @param getter Function used to extract keys from a carrier
+	*/
+	extract(context, carrier, getter = defaultTextMapGetter) {
+		return this._getGlobalPropagator().extract(context, carrier, getter);
+	}
+	/**
+	* Return a list of all fields which may be used by the propagator.
+	*/
+	fields() {
+		return this._getGlobalPropagator().fields();
+	}
+	/** Remove the global propagator */
+	disable() {
+		unregisterGlobal(API_NAME$1, DiagAPI.instance());
+	}
+	_getGlobalPropagator() {
+		return getGlobal(API_NAME$1) || NOOP_TEXT_MAP_PROPAGATOR;
+	}
+};
+
+//#region src/propagation-api.ts
+/**
+* Entrypoint for propagation API
+*
+* @since 1.0.0
+*/
+const propagation = PropagationAPI.getInstance();
+
+//#region src/api/trace.ts
+const API_NAME = "trace";
+/**
+* Singleton object which represents the entry point to the OpenTelemetry Tracing API
+*
+* @since 1.0.0
+*/
+var TraceAPI = class TraceAPI {
+	/** Empty private constructor prevents end users from constructing a new instance of the API */
+	constructor() {
+		this._proxyTracerProvider = new ProxyTracerProvider();
+		this.wrapSpanContext = wrapSpanContext;
+		this.isSpanContextValid = isSpanContextValid;
+		this.deleteSpan = deleteSpan;
+		this.getSpan = getSpan;
+		this.getActiveSpan = getActiveSpan$1;
+		this.getSpanContext = getSpanContext;
+		this.setSpan = setSpan;
+		this.setSpanContext = setSpanContext;
+	}
+	/** Get the singleton instance of the Trace API */
+	static getInstance() {
+		if (!this._instance) this._instance = new TraceAPI();
+		return this._instance;
+	}
+	/**
+	* Set the current global tracer.
+	*
+	* @returns true if the tracer provider was successfully registered, else false
+	*/
+	setGlobalTracerProvider(provider) {
+		const success = registerGlobal(API_NAME, this._proxyTracerProvider, DiagAPI.instance());
+		if (success) this._proxyTracerProvider.setDelegate(provider);
+		return success;
+	}
+	/**
+	* Returns the global tracer provider.
+	*/
+	getTracerProvider() {
+		return getGlobal(API_NAME) || this._proxyTracerProvider;
+	}
+	/**
+	* Returns a tracer from the global tracer provider.
+	*/
+	getTracer(name, version) {
+		return this.getTracerProvider().getTracer(name, version);
+	}
+	/** Remove the global tracer provider */
+	disable() {
+		unregisterGlobal(API_NAME, DiagAPI.instance());
+		this._proxyTracerProvider = new ProxyTracerProvider();
+	}
+};
+
+//#region src/trace-api.ts
+/**
+* Entrypoint for trace API
+*
+* @since 1.0.0
+*/
+const trace = TraceAPI.getInstance();
+
+// src/utils/runtime.ts
+/** Whether the SDK runs in Bun. */
+function isBun() {
+	return typeof GLOBAL_OBJ.Bun !== "undefined";
+}
+
+/**
+* Verifies that the diagnostics channels have been injected either by the
+* runtime `--import` hook (or init-time registration), a bundler plugin, or
+* both, and warns if not. When at least one injector is active, logs for each
+* mechanism whether it hooked (a defined list, even empty, means it did) and
+* which libraries it injected. For the bundler path, the entry banner ensures
+* an empty `Set` at boot; module names arrive as each transformed module is
+* evaluated, so an empty set can also just mean none has loaded yet.
+*
+* Both injectors being active at once is fine: they operate on disjoint module
+* sets (a module is either loaded through Node's loader and transformed by the
+* runtime hook, or inlined by the bundler and transformed by the plugin), so
+* a single module can't be double-wrapped. A hybrid setup, with some deps
+* external and runtime-instrumented, others bundled and plugin-instrumented,
+* is fine.
+*/
+function detectOrchestrionSetup() {
+	const marker = GLOBAL_OBJ.__SENTRY_ORCHESTRION__ ?? {};
+	const { runtime, bundler, channelIntegrations } = marker;
+	if (!runtime && !bundler) {
+		if (channelIntegrations && isBun()) {
+			if (!marker.warnedBunRunNotInjected) {
+				marker.warnedBunRunNotInjected = true;
+				consoleSandbox(() => {
+					console.warn("[Sentry] No diagnostics-channel injection detected. Channel-based integrations will not record spans or capture errors. On Bun 1.4.6 or later, run your app with `bun --preload @sentry/bun/import`. Or build your app with `@sentry/bun/plugin`.");
+				});
+			}
+			return;
+		}
+		debug$1.warn("[Sentry] No diagnostics-channel injection detected. Channel-based integrations will not record spans. Make sure the diagnostics channels are injected via the runtime `--import` hook or a bundler plugin before the instrumented modules load.");
+		return;
+	}
+	debug$1.log(runtime ? `[Sentry] Runtime hook registered, injected libraries=${JSON.stringify(runtime)}` : "[Sentry] Runtime hook not registered");
+	debug$1.log(bundler ? `[Sentry] Bundler plugin ran, injected libraries=${JSON.stringify(bundler instanceof Set ? [...bundler] : bundler)}` : "[Sentry] Bundler plugin did not run");
+}
+
+// src/orchestrion/config/module-names.ts
+/**
+* The distinct instrumented package names (`module.name`) across a library's
+* channel configs. Integrations pass this to `invokeOrchestrionInstrumentation`
+* so they subscribe only once one of their packages is actually injected.
+*/
+function getModuleNames(configs) {
+	return [...new Set(configs.map((config) => config.module.name))];
+}
+
+// src/orchestrion/config/pi-ai.ts
+const module$8 = {
+	name: "@earendil-works/pi-ai",
+	versionRange: ">=0.80.0 <2.0.0"
+};
+const modelsMethod = (methodName, channelName, kind) => ({
+	channelName,
+	module: {
+		...module$8,
+		filePath: "dist/models.js"
+	},
+	functionQuery: {
+		className: "ModelsImpl",
+		methodName,
+		kind
+	}
+});
+const compatFunction = (functionName, channelName, kind) => ({
+	channelName,
+	module: {
+		...module$8,
+		filePath: "dist/compat.js"
+	},
+	functionQuery: {
+		functionName,
+		kind
+	}
+});
+const piAiConfig = /* @__PURE__ */ (() => [
+	modelsMethod("stream", "stream", "Sync"),
+	modelsMethod("streamSimple", "stream", "Sync"),
+	compatFunction("stream", "stream", "Sync"),
+	compatFunction("streamSimple", "stream", "Sync"),
+	modelsMethod("complete", "complete", "Async"),
+	modelsMethod("completeSimple", "complete", "Async"),
+	compatFunction("complete", "complete", "Async"),
+	compatFunction("completeSimple", "complete", "Async"),
+	modelsMethod("streamDeferred", "stream", "Sync"),
+	modelsMethod("fetchDeferred", "complete", "Async")
+])();
+
+// src/utils/diagnosticsChannel.ts
+const keepChannelsReferenced = /* @__PURE__ */ isBun();
+const channelsByName = /* @__PURE__ */ new Map();
+/** `diagnostics_channel.channel()`, with the returned channel kept referenced on Bun. */
+const channel = /* @__PURE__ */ (() => keepChannelsReferenced ? (name) => {
+	let result = channelsByName.get(name);
+	if (!result) {
+		result = nodeDiagnosticsChannel.channel(name);
+		channelsByName.set(name, result);
+	}
+	return result;
+} : nodeDiagnosticsChannel.channel)();
+/** `diagnostics_channel.subscribe()`, on Bun on a channel kept referenced by {@link channel}. */
+const subscribe = /* @__PURE__ */ (() => keepChannelsReferenced ? (name, onMessage) => {
+	channel(name).subscribe(onMessage);
+} : nodeDiagnosticsChannel.subscribe)();
+
+// src/orchestrion/config/aws-sdk.ts
+const awsSdkConfig = [
+	{
+		channelName: "send",
+		module: {
+			name: "@smithy/core",
+			versionRange: ">=3.24.0 <4",
+			filePath: "dist-cjs/submodules/client/index.js"
+		},
+		functionQuery: {
+			className: "Client",
+			methodName: "send",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "send",
+		module: {
+			name: "@smithy/smithy-client",
+			versionRange: ">=1.0.3 <5",
+			filePath: "dist-cjs/index.js"
+		},
+		functionQuery: {
+			className: "Client",
+			methodName: "send",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "send",
+		module: {
+			name: "@aws-sdk/smithy-client",
+			versionRange: "^3.1.0",
+			filePath: "dist-cjs/index.js"
+		},
+		functionQuery: {
+			className: "Client",
+			methodName: "send",
+			kind: "Async"
+		}
+	}
+];
+
+// src/orchestrion/config/amqplib.ts
+const module$7 = {
+	name: "amqplib",
+	versionRange: ">=0.5.5 <3"
+};
+const amqplibConfig = /* @__PURE__ */ (() => [
+	...["lib/channel_model.js", "lib/callback_model.js"].flatMap((filePath) => [
+		{
+			channelName: "publish",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "Channel",
+				methodName: "publish",
+				kind: "Sync"
+			}
+		},
+		{
+			channelName: "confirmPublish",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "ConfirmChannel",
+				methodName: "publish",
+				kind: "Callback"
+			}
+		},
+		{
+			channelName: "consume",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "Channel",
+				methodName: "consume",
+				kind: "Sync"
+			}
+		},
+		{
+			channelName: "ack",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "Channel",
+				methodName: "ack",
+				kind: "Sync"
+			}
+		},
+		{
+			channelName: "nack",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "Channel",
+				methodName: "nack",
+				kind: "Sync"
+			}
+		},
+		{
+			channelName: "reject",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "Channel",
+				methodName: "reject",
+				kind: "Sync"
+			}
+		},
+		{
+			channelName: "ackAll",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "Channel",
+				methodName: "ackAll",
+				kind: "Sync"
+			}
+		},
+		{
+			channelName: "nackAll",
+			module: {
+				...module$7,
+				filePath
+			},
+			functionQuery: {
+				className: "Channel",
+				methodName: "nackAll",
+				kind: "Sync"
+			}
+		}
+	]),
+	{
+		channelName: "registerConsumer",
+		module: {
+			...module$7,
+			filePath: "lib/channel.js"
+		},
+		functionQuery: {
+			className: "BaseChannel",
+			methodName: "registerConsumer",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "dispatch",
+		module: {
+			...module$7,
+			filePath: "lib/channel.js"
+		},
+		functionQuery: {
+			className: "BaseChannel",
+			methodName: "dispatchMessage",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			...module$7,
+			filePath: "lib/connect.js"
+		},
+		functionQuery: {
+			functionName: "connect",
+			kind: "Callback"
+		}
+	}
+])();
+
+// src/orchestrion/config/anthropic-ai.ts
+const anthropicAiConfig = /* @__PURE__ */ (() => [
+	...["resources/messages/messages.js", "resources/messages/messages.mjs"].map((filePath) => ({
+		channelName: "chat",
+		module: {
+			name: "@anthropic-ai/sdk",
+			versionRange: ">=0.19.2 <2",
+			filePath
+		},
+		functionQuery: {
+			className: "Messages",
+			methodName: "create",
+			kind: "Sync"
+		}
+	})),
+	...["resources/completions.js", "resources/completions.mjs"].map((filePath) => ({
+		channelName: "chat",
+		module: {
+			name: "@anthropic-ai/sdk",
+			versionRange: ">=0.19.2 <1",
+			filePath
+		},
+		functionQuery: {
+			className: "Completions",
+			methodName: "create",
+			kind: "Sync"
+		}
+	})),
+	...["resources/beta/messages/messages.js", "resources/beta/messages/messages.mjs"].map((filePath) => ({
+		channelName: "chat",
+		module: {
+			name: "@anthropic-ai/sdk",
+			versionRange: ">=0.19.2 <2",
+			filePath
+		},
+		functionQuery: {
+			className: "Messages",
+			methodName: "create",
+			kind: "Sync"
+		}
+	})),
+	...["resources/messages/messages.js", "resources/messages/messages.mjs"].map((filePath) => ({
+		channelName: "messages-stream",
+		module: {
+			name: "@anthropic-ai/sdk",
+			versionRange: ">=0.19.2 <2",
+			filePath
+		},
+		functionQuery: {
+			className: "Messages",
+			methodName: "stream",
+			kind: "Sync"
+		}
+	})),
+	...["resources/beta/messages/messages.js", "resources/beta/messages/messages.mjs"].map((filePath) => ({
+		channelName: "tool-runner",
+		module: {
+			name: "@anthropic-ai/sdk",
+			versionRange: ">=0.63.0 <2",
+			filePath
+		},
+		functionQuery: {
+			className: "Messages",
+			methodName: "toolRunner",
+			kind: "Sync"
+		}
+	})),
+	...["lib/tools/SessionToolRunner.js", "lib/tools/SessionToolRunner.mjs"].map((filePath) => ({
+		channelName: "session-tool-runner",
+		module: {
+			name: "@anthropic-ai/sdk",
+			versionRange: ">=0.97.0 <2",
+			filePath
+		},
+		functionQuery: { className: "SessionToolRunner" }
+	})),
+	...["lib/BetaMessageStream.js", "lib/BetaMessageStream.mjs"].map((filePath) => ({
+		channelName: "thread-stream",
+		module: {
+			name: "@anthropic-ai/sdk",
+			versionRange: ">=1.2.0 <2",
+			filePath
+		},
+		functionQuery: {
+			className: "BetaMessageStream",
+			methodName: "_start",
+			kind: "Sync"
+		}
+	}))
+])();
+
+// src/orchestrion/config/clickhouse.ts
+const METHODS$1 = [
+	"query",
+	"command",
+	"exec",
+	"insert"
+];
+const MODULES = [
+	{
+		name: "@clickhouse/client-common",
+		versionRange: ">=1.1.0 <1.23.0",
+		filePath: "dist/client.js"
+	},
+	{
+		name: "@clickhouse/client",
+		versionRange: ">=1.23.0 <2",
+		filePath: "dist/common/client.js"
+	},
+	{
+		name: "@clickhouse/client-web",
+		versionRange: ">=1.23.0 <2",
+		filePath: "dist/common/client.js"
+	}
+];
+const clickhouseConfig = /* @__PURE__ */ (() => MODULES.flatMap((module) => METHODS$1.map((methodName) => ({
+	channelName: methodName,
+	module,
+	functionQuery: {
+		className: "ClickHouseClient",
+		methodName,
+		kind: "Async"
+	}
+}))))();
+
+// src/orchestrion/config/cron.ts
+const cronConfig = [{
+	channelName: "cronJobConstructor",
+	module: {
+		name: "cron",
+		versionRange: ">=4.3.0 <5",
+		filePath: "dist/job.js"
+	},
+	functionQuery: { className: "CronJob" }
+}, {
+	channelName: "cronJobSetTime",
+	module: {
+		name: "cron",
+		versionRange: ">=4.3.0 <5",
+		filePath: "dist/job.js"
+	},
+	functionQuery: {
+		className: "CronJob",
+		methodName: "setTime",
+		kind: "Sync"
+	}
+}];
+
+// src/orchestrion/config/dataloader.ts
+const module$6 = {
+	name: "dataloader",
+	versionRange: ">=2.0.0 <3",
+	filePath: "index.js"
+};
+const dataloaderConfig = [
+	{
+		channelName: "construct",
+		module: module$6,
+		functionQuery: {
+			functionName: "DataLoader",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "load",
+		module: module$6,
+		functionQuery: {
+			expressionName: "load",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "loadMany",
+		module: module$6,
+		functionQuery: {
+			expressionName: "loadMany",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "prime",
+		module: module$6,
+		functionQuery: {
+			expressionName: "prime",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "clear",
+		module: module$6,
+		functionQuery: {
+			expressionName: "clear",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "clearAll",
+		module: module$6,
+		functionQuery: {
+			expressionName: "clearAll",
+			kind: "Sync"
+		}
+	}
+];
+
+// src/orchestrion/config/express.ts
+const expressConfig = [
+	{
+		channelName: "handle",
+		module: {
+			name: "express",
+			versionRange: ">=4.0.0 <5",
+			filePath: "lib/router/layer.js"
+		},
+		functionQuery: {
+			expressionName: "handle_request",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "handle",
+		module: {
+			name: "router",
+			versionRange: ">=2.0.0 <3",
+			filePath: "lib/layer.js"
+		},
+		functionQuery: {
+			expressionName: "handleRequest",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "register",
+		module: {
+			name: "express",
+			versionRange: ">=4.0.0 <5",
+			filePath: "lib/router/index.js"
+		},
+		functionQuery: {
+			expressionName: "route",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "register",
+		module: {
+			name: "express",
+			versionRange: ">=4.0.0 <5",
+			filePath: "lib/router/index.js"
+		},
+		functionQuery: {
+			expressionName: "use",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "register",
+		module: {
+			name: "router",
+			versionRange: ">=2.0.0 <3",
+			filePath: "index.js"
+		},
+		functionQuery: {
+			expressionName: "route",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "register",
+		module: {
+			name: "router",
+			versionRange: ">=2.0.0 <3",
+			filePath: "index.js"
+		},
+		functionQuery: {
+			expressionName: "use",
+			kind: "Sync"
+		}
+	}
+];
+
+// src/orchestrion/config/firebase.ts
+const FIRESTORE_VERSION_RANGE = ">=3.0.0 <5";
+const FIRESTORE_FILE = /dist\/lite\/(index|common-[^/]+)\.node\.(cjs\.js|mjs)$/;
+const FIRESTORE_OPERATIONS = [
+	{
+		functionName: "addDoc",
+		channelName: "add-doc"
+	},
+	{
+		functionName: "getDocs",
+		channelName: "get-docs"
+	},
+	{
+		functionName: "setDoc",
+		channelName: "set-doc"
+	},
+	{
+		functionName: "deleteDoc",
+		channelName: "delete-doc"
+	}
+];
+const FUNCTIONS_VERSION_RANGE = ">=6.0.0 <7";
+const FUNCTIONS_TRIGGERS = [
+	{
+		file: "lib/v2/providers/https.js",
+		functionName: "onRequest",
+		channelName: "http-request"
+	},
+	{
+		file: "lib/v2/providers/https.js",
+		functionName: "onCall",
+		channelName: "http-call"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentCreated",
+		channelName: "firestore-created"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentCreatedWithAuthContext",
+		channelName: "firestore-created"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentUpdated",
+		channelName: "firestore-updated"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentUpdatedWithAuthContext",
+		channelName: "firestore-updated"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentDeleted",
+		channelName: "firestore-deleted"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentDeletedWithAuthContext",
+		channelName: "firestore-deleted"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentWritten",
+		channelName: "firestore-written"
+	},
+	{
+		file: "lib/v2/providers/firestore.js",
+		functionName: "onDocumentWrittenWithAuthContext",
+		channelName: "firestore-written"
+	},
+	{
+		file: "lib/v2/providers/scheduler.js",
+		functionName: "onSchedule",
+		channelName: "scheduler"
+	},
+	{
+		file: "lib/v2/providers/storage.js",
+		functionName: "onObjectFinalized",
+		channelName: "storage-finalized"
+	},
+	{
+		file: "lib/v2/providers/storage.js",
+		functionName: "onObjectArchived",
+		channelName: "storage-archived"
+	},
+	{
+		file: "lib/v2/providers/storage.js",
+		functionName: "onObjectDeleted",
+		channelName: "storage-deleted"
+	},
+	{
+		file: "lib/v2/providers/storage.js",
+		functionName: "onObjectMetadataUpdated",
+		channelName: "storage-metadata-updated"
+	}
+];
+const firebaseConfig = /* @__PURE__ */ (() => [...FIRESTORE_OPERATIONS.map(({ functionName, channelName }) => ({
+	channelName,
+	module: {
+		name: "@firebase/firestore",
+		versionRange: FIRESTORE_VERSION_RANGE,
+		filePath: FIRESTORE_FILE
+	},
+	functionQuery: {
+		functionName,
+		kind: "Auto"
+	}
+})), ...FUNCTIONS_TRIGGERS.map(({ file, functionName, channelName }) => ({
+	channelName,
+	module: {
+		name: "firebase-functions",
+		versionRange: FUNCTIONS_VERSION_RANGE,
+		filePath: file
+	},
+	functionQuery: {
+		functionName,
+		kind: "Sync"
+	}
+}))])();
+
+// src/orchestrion/config/generic-pool.ts
+const genericPoolConfig = [{
+	channelName: "acquire",
+	module: {
+		name: "generic-pool",
+		versionRange: ">=3.0.0 <4",
+		filePath: "lib/Pool.js"
+	},
+	functionQuery: {
+		className: "Pool",
+		methodName: "acquire",
+		kind: "Auto"
+	}
+}, {
+	channelName: "acquire",
+	module: {
+		name: "generic-pool",
+		versionRange: ">=2.4.0 <3",
+		filePath: "lib/generic-pool.js"
+	},
+	functionQuery: {
+		expressionName: "acquire",
+		kind: "Callback"
+	}
+}];
+
+// src/orchestrion/config/google-genai.ts
+const NODE_DIST_FILES = [
+	"dist/node/index.js",
+	"dist/node/index.mjs",
+	"dist/node/index.cjs"
+];
+const googleGenAiConfig = /* @__PURE__ */ (() => [
+	...NODE_DIST_FILES.flatMap((filePath) => ["generateContent", "generateContentStream"].map((expressionName) => ({
+		channelName: "generate-content",
+		module: {
+			name: "@google/genai",
+			versionRange: ">=0.10.0 <4",
+			filePath
+		},
+		functionQuery: {
+			expressionName,
+			kind: "Auto"
+		}
+	}))),
+	...NODE_DIST_FILES.map((filePath) => ({
+		channelName: "embed-content",
+		module: {
+			name: "@google/genai",
+			versionRange: ">=0.10.0 <4",
+			filePath
+		},
+		functionQuery: {
+			className: "Models",
+			methodName: "embedContent",
+			kind: "Auto"
+		}
+	})),
+	...NODE_DIST_FILES.flatMap((filePath) => ["sendMessage", "sendMessageStream"].map((methodName) => ({
+		channelName: "chat",
+		module: {
+			name: "@google/genai",
+			versionRange: ">=0.10.0 <4",
+			filePath
+		},
+		functionQuery: {
+			className: "Chat",
+			methodName,
+			kind: "Auto"
+		}
+	}))),
+	...NODE_DIST_FILES.map((filePath) => ({
+		channelName: "decide",
+		module: {
+			name: "@google/genai",
+			versionRange: ">=3.2.0 <4",
+			filePath
+		},
+		functionQuery: {
+			className: "GeminiNextGenDecisions",
+			methodName: "create",
+			kind: "Async"
+		}
+	})),
+	...NODE_DIST_FILES.flatMap((filePath) => [{
+		channelName: "interactions",
+		module: {
+			name: "@google/genai",
+			versionRange: ">=1.33.0 <4",
+			filePath
+		},
+		functionQuery: {
+			className: "BaseInteractions",
+			methodName: "create",
+			kind: "Sync"
+		}
+	}, {
+		channelName: "interactions",
+		module: {
+			name: "@google/genai",
+			versionRange: ">=1.33.0 <4",
+			filePath
+		},
+		functionQuery: {
+			className: "GeminiNextGenInteractions",
+			methodName: "create",
+			kind: "Async"
+		}
+	}])
+])();
+
+// src/orchestrion/config/graphql.ts
+const graphqlConfig = /* @__PURE__ */ (() => [
+	...["language/parser.js", "language/parser.mjs"].map((filePath) => ({
+		channelName: "parse",
+		module: {
+			name: "graphql",
+			versionRange: ">=14.0.0 <17",
+			filePath
+		},
+		functionQuery: {
+			functionName: "parse",
+			kind: "Sync"
+		}
+	})),
+	...["validation/validate.js", "validation/validate.mjs"].map((filePath) => ({
+		channelName: "validate",
+		module: {
+			name: "graphql",
+			versionRange: ">=14.0.0 <17",
+			filePath
+		},
+		functionQuery: {
+			functionName: "validate",
+			kind: "Sync"
+		}
+	})),
+	...["execution/execute.js", "execution/execute.mjs"].map((filePath) => ({
+		channelName: "execute",
+		module: {
+			name: "graphql",
+			versionRange: ">=14.0.0 <17",
+			filePath
+		},
+		functionQuery: {
+			functionName: "execute",
+			kind: "Auto"
+		}
+	}))
+])();
+
+// src/orchestrion/config/openai-compatible.ts
+/**
+* Many providers (Groq, Together, ...) ship a Stainless-generated SDK that mirrors the classic `openai`
+* file layout: `resources/chat/completions.{js,mjs}` (class `Completions`) and
+* `resources/embeddings.{js,mjs}` (class `Embeddings`), each with a `create(body, options)` that returns
+* a thenable `APIPromise`. Sync tracing preserves its lazy body parsing; Auto would trigger it via `.then()`.
+* A streaming call resolves to the same OpenAI-style async-iterable `Stream` the openai integration consumes. These
+* SDKs ship dual CJS/ESM and the matcher compares `filePath` exactly, hence one entry per built file.
+* `classNames` covers SDKs that moved `create` onto a base class while keeping this layout.
+*
+* Because the wire format is OpenAI-compatible, the span building, streaming and response parsing are all
+* reused from `ai/openai`; only the module name, channels and `gen_ai.provider.name` differ per provider.
+*/
+function openAiCompatibleConfig(module, classNames = {
+	chat: "Completions",
+	embeddings: "Embeddings"
+}) {
+	return [...["resources/chat/completions.js", "resources/chat/completions.mjs"].map((filePath) => ({
+		channelName: "chat",
+		module: {
+			...module,
+			filePath
+		},
+		functionQuery: {
+			className: classNames.chat,
+			methodName: "create",
+			kind: "Sync"
+		}
+	})), ...["resources/embeddings.js", "resources/embeddings.mjs"].map((filePath) => ({
+		channelName: "embeddings",
+		module: {
+			...module,
+			filePath
+		},
+		functionQuery: {
+			className: classNames.embeddings,
+			methodName: "create",
+			kind: "Sync"
+		}
+	}))];
+}
+
+// src/orchestrion/config/groq.ts
+const groqConfig = /* @__PURE__ */ (() => openAiCompatibleConfig({
+	name: "groq-sdk",
+	versionRange: ">=0.3.0 <2"
+}))();
+
+// src/orchestrion/config/hapi.ts
+const hapiConfig = [
+	{
+		channelName: "route",
+		module: {
+			name: "@hapi/hapi",
+			versionRange: ">=17.0.0 <22.0.0",
+			filePath: "lib/server.js"
+		},
+		functionQuery: {
+			methodName: "route",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "ext",
+		module: {
+			name: "@hapi/hapi",
+			versionRange: ">=17.0.0 <22.0.0",
+			filePath: "lib/server.js"
+		},
+		functionQuery: {
+			methodName: "ext",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "start",
+		module: {
+			name: "@hapi/hapi",
+			versionRange: ">=17.0.0 <22.0.0",
+			filePath: "lib/server.js"
+		},
+		functionQuery: {
+			methodName: "start",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "initialize",
+		module: {
+			name: "@hapi/hapi",
+			versionRange: ">=17.0.0 <22.0.0",
+			filePath: "lib/server.js"
+		},
+		functionQuery: {
+			methodName: "initialize",
+			kind: "Sync"
+		}
+	}
+];
+
+const honoConfig = [{
+	channelName: "context",
+	module: {
+		name: "hono",
+		versionRange: ">=4.0.0 <6",
+		filePath: /^dist\/(?:cjs\/)?context\.js$/
+	},
+	functionQuery: { className: "Context" }
+}, {
+	channelName: "request",
+	module: {
+		name: "hono",
+		versionRange: ">=4.0.0 <6",
+		filePath: /^dist\/(?:cjs\/)?hono-base\.js$/
+	},
+	astQuery: "PropertyDefinition[key.name='request'] > ArrowFunctionExpression",
+	functionQuery: { kind: "Auto" }
+}];
+
+// src/orchestrion/config/registration-only.ts
+/**
+* Name of the custom transform (see `bundler/moduleInjectedTransform.ts`) that
+* splices only the module-injected registration snippet — no channel machinery.
+* Prefixed so it can never shadow a built-in operator (`traceSync`,
+* `tracingChannelImport`, ...), which the custom-transforms map overrides by
+* name.
+*/
+const MODULE_REGISTRATION_TRANSFORM = "sentryModuleRegistration";
+/**
+* Build a registration-only config for one file of a library whose tracing
+* channels are native (published by the library itself): no channels are
+* injected, but transforming the file registers the module's channel-subscriber
+* integration at evaluation time. `astQuery: 'Program'` matches the file root
+* unconditionally, so no anchor function inside the library needs to exist.
+*/
+function registrationOnly(module) {
+	return {
+		channelName: "module-registration",
+		module,
+		astQuery: "Program",
+		transform: MODULE_REGISTRATION_TRANSFORM
+	};
+}
+
+// src/orchestrion/config/ioredis.ts
+const ioredisConfig = /* @__PURE__ */ (() => [
+	registrationOnly({
+		name: "ioredis",
+		versionRange: ">=5.11.0",
+		filePath: "built/Redis.js"
+	}),
+	...[
+		"lib/redis.js",
+		"built/redis.js",
+		"built/redis/index.js"
+	].flatMap((filePath) => [{
+		channelName: "command",
+		module: {
+			name: "ioredis",
+			versionRange: ">=2.0.0 <5.0.0",
+			filePath
+		},
+		functionQuery: {
+			expressionName: "sendCommand",
+			kind: "Async"
+		}
+	}, {
+		channelName: "connect",
+		module: {
+			name: "ioredis",
+			versionRange: ">=2.0.0 <5.0.0",
+			filePath
+		},
+		functionQuery: {
+			expressionName: "connect",
+			kind: "Async"
+		}
+	}]),
+	{
+		channelName: "command",
+		module: {
+			name: "ioredis",
+			versionRange: ">=5.0.0 <5.11.0",
+			filePath: "built/Redis.js"
+		},
+		functionQuery: {
+			className: "Redis",
+			methodName: "sendCommand",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			name: "ioredis",
+			versionRange: ">=5.0.0 <5.11.0",
+			filePath: "built/Redis.js"
+		},
+		functionQuery: {
+			className: "Redis",
+			methodName: "connect",
+			kind: "Async"
+		}
+	}
+])();
+
+// src/orchestrion/config/kafkajs.ts
+const kafkajsConfig = [{
+	channelName: "send_batch",
+	module: {
+		name: "kafkajs",
+		versionRange: ">=2.0.0 <3",
+		filePath: "src/producer/messageProducer.js"
+	},
+	functionQuery: {
+		expressionName: "sendBatch",
+		kind: "Async"
+	}
+}, {
+	channelName: "consumer_run",
+	module: {
+		name: "kafkajs",
+		versionRange: ">=2.0.0 <3",
+		filePath: "src/consumer/index.js"
+	},
+	functionQuery: {
+		expressionName: "run",
+		kind: "Async"
+	}
+}];
+
+// src/orchestrion/config/knex.ts
+const MODULE_NAME$2 = "knex";
+const RUNNER_FILES = [
+	{
+		filePath: "lib/execution/runner.js",
+		versionRange: ">=0.22.0 <4"
+	},
+	{
+		filePath: "lib/runner.js",
+		versionRange: ">=0.10.0 <0.22.0"
+	},
+	{
+		filePath: "src/runner.js",
+		versionRange: ">=0.18.0 <0.19.0"
+	}
+];
+const CLIENT_FILES = [{
+	filePath: "lib/client.js",
+	versionRange: ">=0.10.0 <4"
+}, {
+	filePath: "src/client.js",
+	versionRange: ">=0.18.0 <0.19.0"
+}];
+const CLIENT_METHODS = [
+	"queryBuilder",
+	"schemaBuilder",
+	"raw"
+];
+function runnerQuery(filePath, versionRange) {
+	return {
+		channelName: "query",
+		module: {
+			name: MODULE_NAME$2,
+			versionRange,
+			filePath
+		},
+		functionQuery: {
+			className: "Runner",
+			methodName: "query",
+			kind: "Async"
+		}
+	};
+}
+function clientMethod(methodName, filePath, versionRange) {
+	return {
+		channelName: methodName,
+		module: {
+			name: MODULE_NAME$2,
+			versionRange,
+			filePath
+		},
+		functionQuery: {
+			className: "Client",
+			methodName,
+			kind: "Sync"
+		}
+	};
+}
+const knexConfig = /* @__PURE__ */ (() => [...RUNNER_FILES.map(({ filePath, versionRange }) => runnerQuery(filePath, versionRange)), ...CLIENT_FILES.flatMap(({ filePath, versionRange }) => CLIENT_METHODS.map((methodName) => clientMethod(methodName, filePath, versionRange)))])();
+
+// src/orchestrion/config/koa.ts
+const koaConfig = [{
+	channelName: "use",
+	module: {
+		name: "koa",
+		versionRange: ">=2.0.0 <4",
+		filePath: "lib/application.js"
+	},
+	functionQuery: {
+		className: "Application",
+		methodName: "use",
+		kind: "Sync"
+	}
+}, {
+	channelName: "callback",
+	module: {
+		name: "koa",
+		versionRange: ">=2.0.0 <4",
+		filePath: "lib/application.js"
+	},
+	functionQuery: {
+		className: "Application",
+		methodName: "callback",
+		kind: "Sync"
+	}
+}];
+
+// src/orchestrion/config/langchain.ts
+const chatModelConfig = /* @__PURE__ */ (() => ["dist/language_models/chat_models.cjs", "dist/language_models/chat_models.js"].flatMap((filePath) => {
+	const module = {
+		name: "@langchain/core",
+		versionRange: ">=0.1.0 <2.0.0",
+		filePath
+	};
+	return [{
+		channelName: "chatModelInvoke",
+		module,
+		functionQuery: {
+			className: "BaseChatModel",
+			methodName: "invoke",
+			kind: "Async"
+		}
+	}, {
+		channelName: "chatModelStream",
+		module,
+		functionQuery: {
+			className: "BaseChatModel",
+			methodName: "_streamIterator",
+			kind: "Async"
+		}
+	}];
+}))();
+const EMBED_QUERY = "embedQuery";
+const EMBED_DOCUMENTS = "embedDocuments";
+const EMBEDDINGS_PROVIDERS = [
+	{
+		name: "@langchain/openai",
+		versionRange: ">=0.1.0 <2.0.0",
+		methods: [EMBED_QUERY, EMBED_DOCUMENTS]
+	},
+	{
+		name: "@langchain/google-genai",
+		versionRange: ">=0.1.0 <3.0.0",
+		methods: [EMBED_QUERY, EMBED_DOCUMENTS]
+	},
+	{
+		name: "@langchain/mistralai",
+		versionRange: ">=0.1.0 <2.0.0",
+		methods: [EMBED_QUERY, EMBED_DOCUMENTS]
+	},
+	{
+		name: "@langchain/google-common",
+		versionRange: ">=0.1.0 <3.0.0",
+		methods: [EMBED_DOCUMENTS]
+	}
+];
+const embeddingsConfig = /* @__PURE__ */ (() => EMBEDDINGS_PROVIDERS.flatMap(({ name, versionRange, methods }) => ["dist/embeddings.cjs", "dist/embeddings.js"].flatMap((filePath) => methods.map((method) => ({
+	channelName: method,
+	module: {
+		name,
+		versionRange,
+		filePath
+	},
+	functionQuery: {
+		methodName: method,
+		kind: "Async"
+	}
+})))))();
+const typesafeClassifierConfig = /* @__PURE__ */ (() => ["dist/classifier.cjs", "dist/classifier.js"].map((filePath) => ({
+	channelName: "typesafeClassifierInvoke",
+	module: {
+		name: "@langchain/typesafe",
+		versionRange: ">=0.0.1 <1.0.0",
+		filePath
+	},
+	functionQuery: {
+		className: "TypeSafeClassifier",
+		methodName: "invoke",
+		kind: "Async"
+	}
+})))();
+const langchainConfig = /* @__PURE__ */ (() => [
+	...chatModelConfig,
+	...embeddingsConfig,
+	...typesafeClassifierConfig
+])();
+
+// src/orchestrion/config/langgraph.ts
+const module$5 = (filePath) => ({
+	name: "@langchain/langgraph",
+	versionRange: ">=0.0.0 <2.0.0",
+	filePath
+});
+const compileConfig = /* @__PURE__ */ (() => ["dist/graph/state.cjs", "dist/graph/state.js"].map((filePath) => ({
+	channelName: "stateGraphCompile",
+	module: module$5(filePath),
+	functionQuery: {
+		className: "StateGraph",
+		methodName: "compile",
+		kind: "Sync"
+	}
+})))();
+const createReactAgentConfig = /* @__PURE__ */ (() => ["dist/prebuilt/react_agent_executor.cjs", "dist/prebuilt/react_agent_executor.js"].map((filePath) => ({
+	channelName: "createReactAgent",
+	module: module$5(filePath),
+	functionQuery: {
+		functionName: "createReactAgent",
+		kind: "Sync"
+	}
+})))();
+const langgraphConfig = /* @__PURE__ */ (() => [...compileConfig, ...createReactAgentConfig])();
+
+// src/orchestrion/config/lru-memoizer.ts
+const lruMemoizerConfig = [{
+	channelName: "load",
+	module: {
+		name: "lru-memoizer",
+		versionRange: ">=2.1.0 <4",
+		filePath: "lib/async.js"
+	},
+	functionQuery: {
+		functionName: "memoizedFunction",
+		kind: "Callback"
+	}
+}];
+
+// src/orchestrion/config/flue.ts
+/**
+* Flue publishes no diagnostics channels and needs none: it is instrumented by registering with
+* `instrument()`, not by patching call sites. Transforming the entry is only how the module's
+* integration gets registered at evaluation time, which is what installs it on a bundler-only SDK
+* like `@sentry/cloudflare`. With `selfProvidedModules`, the entry also publishes its namespace.
+*/
+const flueConfig = /* @__PURE__ */ (() => [registrationOnly({
+	name: "@flue/runtime",
+	versionRange: ">=2.0.0 <3.0.0",
+	filePath: "dist/index.mjs"
+})])();
+
+// src/orchestrion/config/mastra.ts
+const mastraConstructorConfig = [{
+	channelName: "mastraConstructor",
+	module: {
+		name: "@mastra/core",
+		versionRange: ">=1.63.2 <2.0.0",
+		filePath: /^dist\/(?:[\w.-]+\/)?mastra[\w.-]*\.(?:cjs|mjs|js)$/
+	},
+	functionQuery: { className: "Mastra" }
+}];
+const mastraContextConfig = /* @__PURE__ */ (() => ["executeWithContext", "executeWithContextSync"].map((functionName) => ({
+	channelName: "mastraExecuteWithContext",
+	module: {
+		name: "@mastra/core",
+		versionRange: ">=1.63.2 <2.0.0",
+		filePath: /^dist\/observability\/context-storage\.(?:cjs|mjs|js)$/
+	},
+	functionQuery: {
+		functionName,
+		kind: "Auto"
+	}
+})))();
+const mastraClassifierConfig = [{
+	channelName: "mastraClassifierEvaluate",
+	module: {
+		name: "@mastra/core",
+		versionRange: ">=1.63.2 <2.0.0",
+		filePath: /^dist\/classifier\/index\.(?:cjs|mjs|js)$/
+	},
+	functionQuery: {
+		className: "Classifier",
+		methodName: "evaluate",
+		kind: "Async"
+	}
+}];
+const mastraConfig = /* @__PURE__ */ (() => [
+	...mastraConstructorConfig,
+	...mastraContextConfig,
+	...mastraClassifierConfig
+])();
+
+// src/orchestrion/config/pi-durable.ts
+const module$4 = {
+	name: "@earendil-works/pi-durable",
+	versionRange: ">=1.0.0 <2.0.0"
+};
+const piDurableConfig = /* @__PURE__ */ (() => [{
+	channelName: "harnessOpen",
+	module: {
+		...module$4,
+		filePath: "dist/harness/harness.js"
+	},
+	functionQuery: {
+		methodName: "open",
+		kind: "Async"
+	}
+}, ...[
+	["bash", "createBashTool"],
+	["read", "createReadTool"],
+	["edit", "createEditTool"],
+	["write", "createWriteTool"]
+].map(([file, functionName]) => ({
+	channelName: "codingTool",
+	module: {
+		...module$4,
+		filePath: `dist/tools/${file}.js`
+	},
+	functionQuery: {
+		functionName,
+		kind: "Sync"
+	}
+}))])();
+
+// src/orchestrion/config/mcp-server.ts
+const mcpServerV2Config = [{
+	channelName: "mcpServerConstructor",
+	module: {
+		name: "@modelcontextprotocol/server",
+		versionRange: ">=2.0.0 <3",
+		filePath: /^dist\/mcp-[\w-]+\.(?:cjs|mjs)$/
+	},
+	functionQuery: { className: "McpServer" }
+}];
+const mcpServerV1Config = [{
+	channelName: "mcpServerConstructor",
+	module: {
+		name: "@modelcontextprotocol/sdk",
+		versionRange: ">=1.9.0 <2",
+		filePath: /(?:^|\/)server\/mcp\.js$/
+	},
+	functionQuery: { className: "McpServer" }
+}];
+const mcpServerConfig = /* @__PURE__ */ (() => [...mcpServerV2Config, ...mcpServerV1Config])();
+
+// src/orchestrion/config/mistral.ts
+const MODULE = {
+	name: "@mistralai/mistralai",
+	versionRange: ">=2.0.0 <5"
+};
+const CHAT_FILE = /* @__PURE__ */ (() => ({
+	...MODULE,
+	filePath: "esm/sdk/chat.js"
+}))();
+const AGENTS_FILE = /* @__PURE__ */ (() => ({
+	...MODULE,
+	filePath: "esm/sdk/agents.js"
+}))();
+const mistralConfig = /* @__PURE__ */ (() => [
+	{
+		channelName: "chat",
+		module: CHAT_FILE,
+		functionQuery: {
+			className: "Chat",
+			methodName: "complete",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "chat",
+		module: CHAT_FILE,
+		functionQuery: {
+			className: "Chat",
+			methodName: "parse",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "chat-stream",
+		module: CHAT_FILE,
+		functionQuery: {
+			className: "Chat",
+			methodName: "stream",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "chat-stream",
+		module: CHAT_FILE,
+		functionQuery: {
+			className: "Chat",
+			methodName: "parseStream",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "embeddings",
+		module: {
+			...MODULE,
+			filePath: "esm/sdk/embeddings.js"
+		},
+		functionQuery: {
+			className: "Embeddings",
+			methodName: "create",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "agents",
+		module: AGENTS_FILE,
+		functionQuery: {
+			className: "Agents",
+			methodName: "complete",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "agents-stream",
+		module: AGENTS_FILE,
+		functionQuery: {
+			className: "Agents",
+			methodName: "stream",
+			kind: "Auto"
+		}
+	}
+])();
+
+// src/orchestrion/config/mongodb.ts
+const module$3 = { name: "mongodb" };
+const mongodbConfig = /* @__PURE__ */ (() => [
+	{
+		channelName: "command",
+		module: {
+			...module$3,
+			versionRange: ">=6.4.0 <8",
+			filePath: "lib/cmap/connection.js"
+		},
+		functionQuery: {
+			methodName: "command",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "command",
+		module: {
+			...module$3,
+			versionRange: ">=4.0.0 <6.4",
+			filePath: "lib/cmap/connection.js"
+		},
+		functionQuery: {
+			methodName: "command",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "checkout",
+		module: {
+			...module$3,
+			versionRange: ">=4.0.0 <6.4",
+			filePath: "lib/cmap/connection_pool.js"
+		},
+		functionQuery: {
+			methodName: "checkOut",
+			kind: "Callback"
+		}
+	},
+	...[
+		"insert",
+		"update",
+		"remove"
+	].map((op) => ({
+		channelName: `v3_${op}`,
+		module: {
+			...module$3,
+			versionRange: ">=3.3.0 <4",
+			filePath: "lib/core/wireprotocol/index.js"
+		},
+		functionQuery: {
+			expressionName: op,
+			kind: "Callback"
+		}
+	})),
+	{
+		channelName: "v3_command",
+		module: {
+			...module$3,
+			versionRange: ">=3.3.0 <4",
+			filePath: "lib/core/wireprotocol/command.js"
+		},
+		functionQuery: {
+			functionName: "command",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "v3_query",
+		module: {
+			...module$3,
+			versionRange: ">=3.3.0 <4",
+			filePath: "lib/core/wireprotocol/query.js"
+		},
+		functionQuery: {
+			functionName: "query",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "v3_get_more",
+		module: {
+			...module$3,
+			versionRange: ">=3.3.0 <4",
+			filePath: "lib/core/wireprotocol/get_more.js"
+		},
+		functionQuery: {
+			functionName: "getMore",
+			kind: "Callback"
+		}
+	}
+])();
+
+// src/orchestrion/config/mongoose.ts
+const module$2 = {
+	name: "mongoose",
+	versionRange: ">=5.9.7 <9.7.0"
+};
+const CONTEXT_CAPTURE_QUERY_METHODS = [
+	"find",
+	"findOne",
+	"deleteOne",
+	"deleteMany",
+	"estimatedDocumentCount",
+	"countDocuments",
+	"distinct",
+	"where",
+	"$where",
+	"findOneAndUpdate",
+	"findOneAndDelete",
+	"findOneAndReplace",
+	"remove",
+	"count",
+	"findOneAndRemove"
+];
+const mongooseConfig = /* @__PURE__ */ (() => [
+	registrationOnly({
+		name: "mongoose",
+		versionRange: ">=9.7.0",
+		filePath: "lib/query.js"
+	}),
+	{
+		channelName: "query_exec",
+		module: {
+			...module$2,
+			filePath: "lib/query.js"
+		},
+		functionQuery: {
+			expressionName: "exec",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "aggregate_exec",
+		module: {
+			...module$2,
+			filePath: "lib/aggregate.js"
+		},
+		functionQuery: {
+			expressionName: "exec",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "model_save",
+		module: {
+			...module$2,
+			filePath: "lib/model.js"
+		},
+		functionQuery: {
+			expressionName: "save",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "model_insert_many",
+		module: {
+			...module$2,
+			filePath: "lib/model.js"
+		},
+		functionQuery: {
+			expressionName: "insertMany",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "model_bulk_write",
+		module: {
+			...module$2,
+			filePath: "lib/model.js"
+		},
+		functionQuery: {
+			expressionName: "bulkWrite",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "model_remove",
+		module: {
+			...module$2,
+			filePath: "lib/model.js"
+		},
+		functionQuery: {
+			expressionName: "remove",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "model_aggregate",
+		module: {
+			...module$2,
+			filePath: "lib/model.js"
+		},
+		functionQuery: {
+			expressionName: "aggregate",
+			kind: "Sync"
+		}
+	},
+	...CONTEXT_CAPTURE_QUERY_METHODS.map((methodName) => ({
+		channelName: `ctx_${methodName}`,
+		module: {
+			...module$2,
+			filePath: "lib/query.js"
+		},
+		functionQuery: {
+			expressionName: methodName,
+			kind: "Sync"
+		}
+	}))
+])();
+
+// src/orchestrion/config/mysql2.ts
+const mysql2Config = /* @__PURE__ */ (() => [
+	registrationOnly({
+		name: "mysql2",
+		versionRange: ">=3.20.0",
+		filePath: "lib/base/connection.js"
+	}),
+	{
+		channelName: "query",
+		module: {
+			name: "mysql2",
+			versionRange: ">=1.4.2 <3.11.5",
+			filePath: "lib/connection.js"
+		},
+		functionQuery: {
+			className: "Connection",
+			methodName: "query",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "execute",
+		module: {
+			name: "mysql2",
+			versionRange: ">=1.4.2 <3.11.5",
+			filePath: "lib/connection.js"
+		},
+		functionQuery: {
+			className: "Connection",
+			methodName: "execute",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "query",
+		module: {
+			name: "mysql2",
+			versionRange: ">=3.11.5 <3.20.0",
+			filePath: "lib/base/connection.js"
+		},
+		functionQuery: {
+			className: "BaseConnection",
+			methodName: "query",
+			kind: "Callback"
+		}
+	},
+	{
+		channelName: "execute",
+		module: {
+			name: "mysql2",
+			versionRange: ">=3.11.5 <3.20.0",
+			filePath: "lib/base/connection.js"
+		},
+		functionQuery: {
+			className: "BaseConnection",
+			methodName: "execute",
+			kind: "Callback"
+		}
+	}
+])();
+
+// src/orchestrion/config/mysql.ts
+const mysqlConfig = [{
+	channelName: "query",
+	module: {
+		name: "mysql",
+		versionRange: ">=2.0.0 <3",
+		filePath: "lib/Connection.js"
+	},
+	functionQuery: {
+		expressionName: "query",
+		kind: "Auto"
+	}
+}];
+
+// src/orchestrion/config/neon.ts
+const module$1 = {
+	name: "@neondatabase/serverless",
+	versionRange: ">=1.0.0 <2",
+	filePath: /^index\.m?js$/
+};
+const neonConfig = [
+	{
+		channelName: "query",
+		module: module$1,
+		astQuery: "ClassBody:has(MethodDefinition[key.name=\"_pulseQueryQueue\"]) > MethodDefinition[key.name=\"query\"] > FunctionExpression",
+		functionQuery: {
+			methodName: "query",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "http-query",
+		module: module$1,
+		astQuery: "FunctionDeclaration[async=true]:has(Literal[value=\"Neon-Connection-String\"])",
+		functionQuery: { kind: "Async" }
+	},
+	{
+		channelName: "resolve-connection",
+		module: module$1,
+		astQuery: "FunctionDeclaration[async=true]:has(ReturnStatement > ObjectExpression > Property[key.name=\"resolvedURL\"])",
+		functionQuery: { kind: "Async" }
+	}
+];
+
+// src/orchestrion/config/nestjs.ts
+/**
+* Wrap an instrumentation that targets nodes via a raw esquery selector
+* (`NstQuery`) rather than the structured `functionQuery`. Needed when the
+* target can't be named, e.g. the anonymous arrow a decorator factory returns
+* The transformer supports `astQuery` at runtime (it takes precedence over
+* `functionQuery`, which then only supplies `kind`), but it isn't in the
+* published `InstrumentationConfig` type. Hence the cast.
+*/
+function astQueryInstrumentation(config) {
+	return config;
+}
+/**
+* NestJS is different from the other instrumentations here. It's a standalone
+* metaframework SDK (`@sentry/nestjs`), so its channel LISTENER lives in that
+* package rather than in `server-utils`. Only the code-transform config (and
+* the channel names below) live here, so `@nestjs/*` is transformed whenever
+* orchestrion is enabled, same as every other library.
+*
+* `@sentry/nestjs` imports {@link nestjsChannels} to subscribe, and picks the
+* channel-vs-OTel path based on the global injection flag.
+*/
+const nestjsConfig = /* @__PURE__ */ (() => [
+	{
+		channelName: "nestFactoryCreate",
+		module: {
+			name: "@nestjs/core",
+			versionRange: ">=8.0.0 <13",
+			filePath: "nest-factory.js"
+		},
+		functionQuery: {
+			className: "NestFactoryStatic",
+			methodName: "create",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "routerExecutionContextCreate",
+		module: {
+			name: "@nestjs/core",
+			versionRange: ">=8.0.0 <13",
+			filePath: "router/router-execution-context.js"
+		},
+		functionQuery: {
+			className: "RouterExecutionContext",
+			methodName: "create",
+			kind: "Sync"
+		}
+	},
+	astQueryInstrumentation({
+		channelName: "injectableDecorator",
+		module: {
+			name: "@nestjs/common",
+			versionRange: ">=8.0.0 <13",
+			filePath: "decorators/core/injectable.decorator.js"
+		},
+		astQuery: "FunctionDeclaration[id.name=\"Injectable\"] ReturnStatement > ArrowFunctionExpression",
+		functionQuery: { kind: "Sync" }
+	}),
+	astQueryInstrumentation({
+		channelName: "catchDecorator",
+		module: {
+			name: "@nestjs/common",
+			versionRange: ">=8.0.0 <13",
+			filePath: "decorators/core/catch.decorator.js"
+		},
+		astQuery: "FunctionDeclaration[id.name=\"Catch\"] ReturnStatement > ArrowFunctionExpression",
+		functionQuery: { kind: "Sync" }
+	}),
+	{
+		channelName: "cronDecorator",
+		module: {
+			name: "@nestjs/schedule",
+			versionRange: ">=2.0.0",
+			filePath: "dist/decorators/cron.decorator.js"
+		},
+		functionQuery: {
+			functionName: "Cron",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "intervalDecorator",
+		module: {
+			name: "@nestjs/schedule",
+			versionRange: ">=2.0.0",
+			filePath: "dist/decorators/interval.decorator.js"
+		},
+		functionQuery: {
+			functionName: "Interval",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "timeoutDecorator",
+		module: {
+			name: "@nestjs/schedule",
+			versionRange: ">=2.0.0",
+			filePath: "dist/decorators/timeout.decorator.js"
+		},
+		functionQuery: {
+			functionName: "Timeout",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "scheduleExplorerWrap",
+		module: {
+			name: "@nestjs/schedule",
+			versionRange: ">=6.0.0",
+			filePath: "dist/schedule.explorer.js"
+		},
+		functionQuery: {
+			className: "ScheduleExplorer",
+			methodName: "wrapFunctionInTryCatchBlocks",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "onEventDecorator",
+		module: {
+			name: "@nestjs/event-emitter",
+			versionRange: ">=2.0.0",
+			filePath: "dist/decorators/on-event.decorator.js"
+		},
+		functionQuery: {
+			expressionName: "OnEvent",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "processorDecorator",
+		module: {
+			name: "@nestjs/bullmq",
+			versionRange: ">=10.0.0",
+			filePath: "dist/decorators/processor.decorator.js"
+		},
+		functionQuery: {
+			functionName: "Processor",
+			kind: "Sync"
+		}
+	}
+])();
+
+// src/orchestrion/config/nitro.ts
+/**
+* Nitro's instrumentation consumes tracing channels that h3, srvx and unstorage publish natively, so
+* no channels are injected: transforming h3's entry file only registers `nitroIntegration` at
+* evaluation time, which is what installs it on a bundler-only SDK like `@sentry/cloudflare`. On
+* `@sentry/node` (and deno/bun) the integration is registered statically, so this is a no-op there.
+*
+* Anchored on `h3` because every HTTP-serving Nitro app loads it. The anchor only triggers
+* registration; the integration then subscribes to all of its channels (including unstorage's),
+* independent of which module loaded it.
+*
+* The `-0` in the version range matters: h3 ships the version Nitro 3 uses as a prerelease
+* (`2.0.1-rc.*`). The orchestrion matcher is the vendored `semifies` (used by both the runtime loader
+* and the bundler plugins), where a range carrying a prerelease tag enables prerelease matching
+* across patch tuples — so `>=2.0.0-0` matches `2.0.1-rc.*`. (Plain node-semver would not: it drops
+* prereleases of a higher patch tuple.)
+*/
+const nitroConfig = /* @__PURE__ */ (() => [registrationOnly({
+	name: "h3",
+	versionRange: ">=2.0.0-0",
+	filePath: "dist/h3.mjs"
+})])();
+
+// src/orchestrion/config/node-cron.ts
+const createTask = {
+	functionName: "createTask",
+	kind: "Sync"
+};
+const nodeCronConfig = [
+	{
+		channelName: "createTask",
+		module: {
+			name: "node-cron",
+			versionRange: ">=4.6.0 <5",
+			filePath: "dist/node-cron.cjs"
+		},
+		functionQuery: createTask
+	},
+	{
+		channelName: "createTask",
+		module: {
+			name: "node-cron",
+			versionRange: ">=4.6.0 <5",
+			filePath: "dist/node-cron.js"
+		},
+		functionQuery: createTask
+	},
+	{
+		channelName: "v4_createTask",
+		module: {
+			name: "node-cron",
+			versionRange: ">=4.3.0 <4.6.0",
+			filePath: "dist/node-cron.cjs"
+		},
+		functionQuery: createTask
+	},
+	{
+		channelName: "v4_createTask",
+		module: {
+			name: "node-cron",
+			versionRange: ">=4.0.0 <4.6.0",
+			filePath: "dist/node-cron.js"
+		},
+		functionQuery: createTask
+	},
+	{
+		channelName: "v4_createTask",
+		module: {
+			name: "node-cron",
+			versionRange: ">=4.0.0 <4.3.0",
+			filePath: "dist/cjs/node-cron.js"
+		},
+		functionQuery: createTask
+	},
+	{
+		channelName: "v4_createTask",
+		module: {
+			name: "node-cron",
+			versionRange: ">=4.0.0 <4.3.0",
+			filePath: "dist/esm/node-cron.js"
+		},
+		functionQuery: createTask
+	},
+	{
+		channelName: "v3_createTask",
+		module: {
+			name: "node-cron",
+			versionRange: ">=3.0.0 <4",
+			filePath: "src/node-cron.js"
+		},
+		functionQuery: createTask
+	}
+];
+
+// src/orchestrion/config/node-schedule.ts
+const schedule = {
+	channelName: "schedule",
+	astQuery: "AssignmentExpression[left.object.property.name='prototype'][left.property.name='schedule'] > FunctionExpression",
+	functionQuery: {
+		methodName: "schedule",
+		kind: "Sync"
+	}
+};
+const nodeScheduleConfig = /* @__PURE__ */ (() => [{
+	...schedule,
+	module: {
+		name: "node-schedule",
+		versionRange: ">=1.3.0 <2",
+		filePath: "lib/schedule.js"
+	}
+}, {
+	...schedule,
+	module: {
+		name: "node-schedule",
+		versionRange: ">=2.0.0 <3",
+		filePath: "lib/Job.js"
+	}
+}])();
+
+// src/orchestrion/config/openai.ts
+const openaiConfig = /* @__PURE__ */ (() => [
+	...["resources/chat/completions/completions.js", "resources/chat/completions/completions.mjs"].map((filePath) => ({
+		channelName: "chat",
+		module: {
+			name: "openai",
+			versionRange: ">=4.0.0 <8",
+			filePath
+		},
+		functionQuery: {
+			className: "Completions",
+			methodName: "create",
+			kind: "Sync"
+		}
+	})),
+	...["resources/responses/responses.js", "resources/responses/responses.mjs"].map((filePath) => ({
+		channelName: "chat",
+		module: {
+			name: "openai",
+			versionRange: ">=4.0.0 <8",
+			filePath
+		},
+		functionQuery: {
+			className: "Responses",
+			methodName: "create",
+			kind: "Sync"
+		}
+	})),
+	...["resources/embeddings.js", "resources/embeddings.mjs"].map((filePath) => ({
+		channelName: "embeddings",
+		module: {
+			name: "openai",
+			versionRange: ">=4.0.0 <8",
+			filePath
+		},
+		functionQuery: {
+			className: "Embeddings",
+			methodName: "create",
+			kind: "Sync"
+		}
+	})),
+	...["resources/conversations/conversations.js", "resources/conversations/conversations.mjs"].map((filePath) => ({
+		channelName: "chat",
+		module: {
+			name: "openai",
+			versionRange: ">=4.0.0 <8",
+			filePath
+		},
+		functionQuery: {
+			className: "Conversations",
+			methodName: "create",
+			kind: "Sync"
+		}
+	})),
+	...["resources/decisions.js", "resources/decisions.mjs"].map((filePath) => ({
+		channelName: "decide",
+		module: {
+			name: "openai",
+			versionRange: ">=7.30.0 <8",
+			filePath
+		},
+		functionQuery: {
+			className: "Decisions",
+			methodName: "create",
+			kind: "Sync"
+		}
+	}))
+])();
+
+// src/orchestrion/config/orpc.ts
+const rpcHandlerCodecModule = {
+	name: "@orpc/server",
+	versionRange: ">=2.0.0-0 <3",
+	filePath: "dist/adapters/standard/rpc-handler-codec.js"
+};
+const orpcConfig = [
+	{
+		channelName: "executeProcedure",
+		module: {
+			name: "@orpc/server",
+			versionRange: ">=2.0.0-0 <3",
+			filePath: "dist/procedure-client.js"
+		},
+		functionQuery: {
+			functionName: "executeProcedureInternal",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "encodeOutput",
+		module: rpcHandlerCodecModule,
+		functionQuery: {
+			className: "RPCHandlerCodec",
+			methodName: "encodeOutput",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "encodeError",
+		module: rpcHandlerCodecModule,
+		functionQuery: {
+			className: "RPCHandlerCodec",
+			methodName: "encodeError",
+			kind: "Sync"
+		}
+	}
+];
+getModuleNames(orpcConfig);
+
+// src/orchestrion/config/pg.ts
+const pgConfig = [
+	{
+		channelName: "query",
+		module: {
+			name: "pg",
+			versionRange: ">=8.0.3 <9",
+			filePath: "lib/client.js"
+		},
+		functionQuery: {
+			className: "Client",
+			methodName: "query",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			name: "pg",
+			versionRange: ">=8.0.3 <9",
+			filePath: "lib/client.js"
+		},
+		functionQuery: {
+			className: "Client",
+			methodName: "connect",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "query",
+		module: {
+			name: "pg",
+			versionRange: ">=8.0.3 <9",
+			filePath: "lib/native/client.js"
+		},
+		functionQuery: {
+			expressionName: "query",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			name: "pg",
+			versionRange: ">=8.0.3 <9",
+			filePath: "lib/native/client.js"
+		},
+		functionQuery: {
+			expressionName: "connect",
+			kind: "Auto"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			name: "pg-pool",
+			versionRange: ">=2.0.0 <4",
+			filePath: "index.js"
+		},
+		functionQuery: {
+			className: "Pool",
+			methodName: "connect",
+			kind: "Auto"
+		}
+	}
+];
+
+// src/orchestrion/config/postgres.ts
+const postgresJsInstrumentationConfig = (dir) => [
+	{
+		channelName: "handle",
+		module: {
+			name: "postgres",
+			versionRange: ">=3.0.0 <4",
+			filePath: `${dir}/query.js`
+		},
+		functionQuery: {
+			className: "Query",
+			methodName: "handle",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "connection",
+		module: {
+			name: "postgres",
+			versionRange: ">=3.0.0 <4",
+			filePath: `${dir}/connection.js`
+		},
+		functionQuery: {
+			functionName: "Connection",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "execute",
+		module: {
+			name: "postgres",
+			versionRange: ">=3.0.0 <4",
+			filePath: `${dir}/connection.js`
+		},
+		functionQuery: {
+			functionName: "execute",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			name: "postgres",
+			versionRange: ">=3.0.0 <4",
+			filePath: `${dir}/connection.js`
+		},
+		functionQuery: {
+			methodName: "connect",
+			kind: "Sync"
+		}
+	}
+];
+const postgresJsConfig = /* @__PURE__ */ (() => [registrationOnly({
+	name: "postgres",
+	versionRange: ">=4.0.0",
+	filePath: "src/query.js"
+}), ...["src", "cjs/src"].flatMap(postgresJsInstrumentationConfig)])();
+
+// src/orchestrion/config/prisma.ts
+const MODULE_NAME$1 = "@prisma/orm-family-sql";
+const ORM_CLIENT_FILE = "dist/orm-client.mjs";
+const VERSION_RANGE$1 = ">=8.0.0-rc.15 <9";
+const PRISMA_ASYNC_TERMINALS = [
+	"aggregate",
+	"first",
+	"firstOrThrow",
+	"create",
+	"createAndCount",
+	"upsert",
+	"update",
+	"updateAndCount",
+	"delete",
+	"deleteAndCount"
+];
+const PRISMA_LAZY_TERMINALS = [
+	"all",
+	"createAll",
+	"updateAll",
+	"deleteAll"
+];
+function terminalConfig(methodName, kind) {
+	return {
+		channelName: methodName,
+		module: {
+			name: MODULE_NAME$1,
+			versionRange: VERSION_RANGE$1,
+			filePath: ORM_CLIENT_FILE
+		},
+		functionQuery: {
+			className: "CollectionBase",
+			methodName,
+			kind
+		}
+	};
+}
+const prismaConfig = /* @__PURE__ */ (() => [...PRISMA_ASYNC_TERMINALS.map((methodName) => terminalConfig(methodName, "Async")), ...PRISMA_LAZY_TERMINALS.map((methodName) => terminalConfig(methodName, "Sync"))])();
+
+// src/orchestrion/config/redis.ts
+const redisConfig = /* @__PURE__ */ (() => [
+	registrationOnly({
+		name: "@redis/client",
+		versionRange: ">=5.12.0",
+		filePath: "dist/lib/client/index.js"
+	}),
+	{
+		channelName: "command",
+		module: {
+			name: "redis",
+			versionRange: ">=2.6.0 <4",
+			filePath: "index.js"
+		},
+		functionQuery: {
+			expressionName: "internal_send_command",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "executor",
+		module: {
+			name: "@redis/client",
+			versionRange: "^1.0.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "commandsExecutor",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "command",
+		module: {
+			name: "@redis/client",
+			versionRange: "^1.0.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "sendCommand",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			name: "@redis/client",
+			versionRange: "^1.0.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "connect",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "command",
+		module: {
+			name: "@redis/client",
+			versionRange: ">=5.0.0 <5.12.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "sendCommand",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "connect",
+		module: {
+			name: "@redis/client",
+			versionRange: ">=5.0.0 <5.12.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "connect",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "multi",
+		module: {
+			name: "@redis/client",
+			versionRange: ">=5.0.0 <5.12.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "_executeMulti",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "pipeline",
+		module: {
+			name: "@redis/client",
+			versionRange: ">=5.0.0 <5.12.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "_executePipeline",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "batch",
+		module: {
+			name: "@redis/client",
+			versionRange: "^1.0.0",
+			filePath: "dist/lib/client/index.js"
+		},
+		functionQuery: {
+			className: "RedisClient",
+			methodName: "multiExecutor",
+			kind: "Async"
+		}
+	}
+])();
+
+// src/orchestrion/config/remix.ts
+const remixInstrumentationConfig = (dir) => [
+	{
+		channelName: "requestHandler",
+		module: {
+			name: "@remix-run/server-runtime",
+			versionRange: ">=2.0.0 <3",
+			filePath: `${dir}/server.js`
+		},
+		astQuery: "FunctionExpression[id.name=\"requestHandler\"]",
+		functionQuery: { kind: "Async" }
+	},
+	{
+		channelName: "matchServerRoutes",
+		module: {
+			name: "@remix-run/server-runtime",
+			versionRange: ">=2.0.0 <3",
+			filePath: `${dir}/routeMatching.js`
+		},
+		functionQuery: {
+			functionName: "matchServerRoutes",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "callRouteLoader",
+		module: {
+			name: "@remix-run/server-runtime",
+			versionRange: ">=2.9.0 <3",
+			filePath: `${dir}/data.js`
+		},
+		functionQuery: {
+			functionName: "callRouteLoader",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "callRouteAction",
+		module: {
+			name: "@remix-run/server-runtime",
+			versionRange: ">=2.9.0 <3",
+			filePath: `${dir}/data.js`
+		},
+		functionQuery: {
+			functionName: "callRouteAction",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "callRouteLoader",
+		module: {
+			name: "@remix-run/server-runtime",
+			versionRange: ">=2.0.0 <2.9.0",
+			filePath: `${dir}/data.js`
+		},
+		functionQuery: {
+			functionName: "callRouteLoaderRR",
+			kind: "Async"
+		}
+	},
+	{
+		channelName: "callRouteAction",
+		module: {
+			name: "@remix-run/server-runtime",
+			versionRange: ">=2.0.0 <2.9.0",
+			filePath: `${dir}/data.js`
+		},
+		functionQuery: {
+			functionName: "callRouteActionRR",
+			kind: "Async"
+		}
+	}
+];
+const remixConfig = /* @__PURE__ */ (() => ["dist", "dist/esm"].flatMap(remixInstrumentationConfig))();
+
+// src/orchestrion/config/remix-v3.ts
+const remixV3Config = [
+	{
+		channelName: "createRouter",
+		module: {
+			name: "@remix-run/fetch-router",
+			versionRange: ">=0.21.0 <2",
+			filePath: "dist/lib/router.js"
+		},
+		functionQuery: {
+			functionName: "createRouter",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "createAssetServer",
+		module: {
+			name: "@remix-run/assets",
+			versionRange: ">=0.6.0 <2",
+			filePath: "dist/lib/asset-server.js"
+		},
+		functionQuery: {
+			functionName: "createAssetServer",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "createRequestListener",
+		module: {
+			name: "@remix-run/node-fetch-server",
+			versionRange: ">=0.14.0 <2",
+			filePath: "dist/lib/request-listener.js"
+		},
+		functionQuery: {
+			functionName: "createRequestListener",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "run",
+		module: {
+			name: "@remix-run/ui",
+			versionRange: ">=0.8.0 <1",
+			filePath: "dist/runtime/run.js"
+		},
+		functionQuery: {
+			functionName: "run",
+			kind: "Sync"
+		}
+	},
+	{
+		channelName: "run",
+		module: {
+			name: "@remix-run/component",
+			versionRange: ">=1.0.0 <2",
+			filePath: "dist/runtime/run.js"
+		},
+		functionQuery: {
+			functionName: "run",
+			kind: "Sync"
+		}
+	}
+];
+
+// src/orchestrion/config/tanstack-ai.ts
+const tanstackAiConfig = [{
+	channelName: "chat",
+	module: {
+		name: "@tanstack/ai",
+		versionRange: ">=1.0.0 <2.0.0",
+		filePath: "dist/esm/activities/chat/index.js"
+	},
+	functionQuery: {
+		functionName: "chat",
+		kind: "Sync"
+	}
+}];
+
+// src/orchestrion/config/tedious.ts
+const MODULE_NAME = "tedious";
+const FILE_PATH = "lib/connection.js";
+const VERSION_RANGE = ">=1.11.0 <21";
+const METHODS = [
+	"connect",
+	"execSql",
+	"execSqlBatch",
+	"callProcedure",
+	"execBulkLoad",
+	"prepare",
+	"execute"
+];
+const tediousConfig = /* @__PURE__ */ (() => METHODS.map((methodName) => ({
+	channelName: methodName,
+	module: {
+		name: MODULE_NAME,
+		versionRange: VERSION_RANGE,
+		filePath: FILE_PATH
+	},
+	functionQuery: {
+		className: "Connection",
+		methodName,
+		kind: "Sync"
+	}
+})))();
+
+// src/orchestrion/config/together-ai.ts
+const togetherAiConfig = /* @__PURE__ */ (() => [...openAiCompatibleConfig({
+	name: "together-ai",
+	versionRange: ">=0.6.0 <1"
+}), ...openAiCompatibleConfig({
+	name: "together-ai",
+	versionRange: ">=1.0.0 <2"
+}, {
+	chat: "BaseCompletions",
+	embeddings: "BaseEmbeddings"
+})])();
+
+// src/orchestrion/config/typesafe.ts
+const typesafeConfig = /* @__PURE__ */ (() => ["dist/index.mjs", "dist/index.cjs"].map((filePath) => ({
+	channelName: "system-one",
+	module: {
+		name: "@typesafe-ai/sdk",
+		versionRange: ">=0.5.0 <1",
+		filePath
+	},
+	functionQuery: {
+		className: "TypeSafeClient",
+		methodName: "systemOne",
+		kind: "Sync"
+	}
+})))();
+
+// src/orchestrion/config/vercel-ai.ts
+const vercelAiConfig = /* @__PURE__ */ (() => [
+	...["dist/index.js", "dist/index.mjs"].map((filePath) => registrationOnly({
+		name: "ai",
+		versionRange: ">=7.0.0",
+		filePath
+	})),
+	...vercelAiEntries(">=4.0.0 <7.0.0", "generateText", "generateText", "Async"),
+	...vercelAiEntries(">=4.0.0 <7.0.0", "streamText", "streamText", "Sync"),
+	...vercelAiEntries(">=4.0.0 <7.0.0", "streamObject", "streamObject", "Sync"),
+	...vercelAiEntries(">=4.0.0 <7.0.0", "generateObject", "generateObject", "Async"),
+	...vercelAiEntries(">=4.0.0 <7.0.0", "embed", "embed", "Async"),
+	...vercelAiEntries(">=4.0.0 <7.0.0", "embedMany", "embedMany", "Async"),
+	...vercelAiEntries(">=5.0.0 <7.0.0", "resolveLanguageModel", "resolveLanguageModel", "Sync"),
+	...vercelAiEntries(">=6.0.0 <7.0.0", "executeToolCall", "executeToolCall", "Async")
+])();
+/**
+* The central list of channel injections orchestrion should perform.
+*
+* This module has NO side effects — it's the only thing both the runtime hook
+* (`runtime/import-hook.mjs`) and the bundler plugins (`bundler/vite.ts`, …)
+* import from. Adding a new instrumented method is one entry here plus one
+* subscriber in `integrations/<lib>/tracing-channel.ts`.
+*
+* `channelName` here is the unprefixed suffix; the actual diagnostics_channel
+* name is `orchestrion:${module.name}:${channelName}` (see `channels.ts`).
+*/
+/**
+* `ai` ships a single bundled entry per module system, so each instrumented
+* function needs one config entry per file (the app loads whichever matches its
+* module system). This expands a single target into both.
+*/
+function vercelAiEntries(versionRange, channelName, functionName, kind) {
+	return ["dist/index.js", "dist/index.mjs"].map((filePath) => ({
+		channelName,
+		module: {
+			name: "ai",
+			versionRange,
+			filePath
+		},
+		functionQuery: {
+			functionName,
+			kind
+		}
+	}));
+}
+
+// src/orchestrion/config/index.ts
+/**
+* The orchestrion code-transform configs. Every instrumentable library is here
+* so the transform is all-or-nothing: whenever orchestrion is enabled, all of
+* these are injected. The channel LISTENERS may live elsewhere (e.g. the NestJS
+* one lives in `@sentry/nestjs`), but the config that decides what gets
+* transformed is centralized here.
+*
+* This module MUST stay pure, stateless data. It is loaded in more than one realm
+* at once — the build-time bundler plugin inlines it into the server chunk, while
+* `@sentry/server-runtime-injection`'s external `register` loads its own copy from
+* `node_modules` at runtime. Two identical, side-effect-free arrays are harmless;
+* any module-level mutable state here would silently diverge between those copies.
+*/
+const SENTRY_INSTRUMENTATIONS = /* @__PURE__ */ (() => [
+	...amqplibConfig,
+	...anthropicAiConfig,
+	...awsSdkConfig,
+	...clickhouseConfig,
+	...cronConfig,
+	...dataloaderConfig,
+	...expressConfig,
+	...firebaseConfig,
+	...genericPoolConfig,
+	...googleGenAiConfig,
+	...graphqlConfig,
+	...groqConfig,
+	...hapiConfig,
+	...honoConfig,
+	...ioredisConfig,
+	...kafkajsConfig,
+	...knexConfig,
+	...koaConfig,
+	...langchainConfig,
+	...langgraphConfig,
+	...lruMemoizerConfig,
+	...flueConfig,
+	...mastraConfig,
+	...mcpServerConfig,
+	...mistralConfig,
+	...mongodbConfig,
+	...mongooseConfig,
+	...mysql2Config,
+	...mysqlConfig,
+	...neonConfig,
+	...nestjsConfig,
+	...nitroConfig,
+	...nodeCronConfig,
+	...nodeScheduleConfig,
+	...openaiConfig,
+	...orpcConfig,
+	...pgConfig,
+	...piAiConfig,
+	...piDurableConfig,
+	...postgresJsConfig,
+	...prismaConfig,
+	...redisConfig,
+	...remixConfig,
+	...remixV3Config,
+	...tanstackAiConfig,
+	...tediousConfig,
+	...togetherAiConfig,
+	...typesafeConfig,
+	...vercelAiConfig
+])();
+/**
+* The subset of {@link SENTRY_INSTRUMENTATIONS} the RUNTIME loader
+* (`@sentry/server-runtime-injection`'s `register`, reached via `--import` or
+* `Sentry.init()`) can actually apply.
+*
+* Registration-only configs (native-channel libraries such as `ai` v7,
+* `ioredis`, `@redis/client`, `mysql2`, `mongoose`) carry the custom
+* `MODULE_REGISTRATION_TRANSFORM` operator. That operator is wired into the
+* BUNDLER plugins only (see `orchestrion/bundler/moduleInjectedTransform.ts`,
+* applied via `bundler/options.ts`'s `customTransforms`); the runtime loader's
+* `initialize()` receives no custom transforms. Attempting one of these at
+* runtime therefore throws `TypeError: transform is not a function`, which the
+* loader misreports as the always-on "`@sentry/server-runtime-injection` was
+* bundled ... loads uninstrumented" warning even though nothing is wrong.
+*
+* Excluding them at runtime is correct, not just a way to silence the warning:
+* these libraries publish their own tracing channels, and their integrations
+* subscribe through `setupOnce()` / `waitForTracingChannelBinding`,
+* independently of the module-injected snippet. That snippet only fires
+* `orchestrion.module-injected`, which drives the `setup()` /
+* `invokeOrchestrionInstrumentation` path; for a native-channel version that
+* path subscribes to the injected `orchestrion:*` channels the library never
+* publishes — a no-op. So running these at runtime would add no spans. The
+* snippet earns its keep only on the BUNDLER path — notably bundler-only SDKs
+* (e.g. `@sentry/cloudflare`) that discover a loaded module via that event to
+* instantiate its integration factory. `@sentry/node` registers its
+* integrations statically, so it does not need it.
+*/
+const SENTRY_RUNTIME_INSTRUMENTATIONS = /* @__PURE__ */ (() => SENTRY_INSTRUMENTATIONS.filter((config) => !config.transform))();
+
+// src/utils/module.ts
+/** normalizes Windows paths */
+function normalizeWindowsPath(path) {
+	return path.replace(/^[A-Z]:/, "").replace(/\\/g, "/");
+}
+/** Creates a function that gets the module name from a filename */
+function createGetModuleFromFilename(basePath = process.argv[1] ? dirname(process.argv[1]) : process.cwd(), isWindows = sep$3 === "\\") {
+	const normalizedBase = isWindows ? normalizeWindowsPath(basePath) : basePath;
+	return (filename) => {
+		if (!filename) return;
+		const normalizedFilename = isWindows ? normalizeWindowsPath(filename) : filename;
+		let { dir, base: file, ext } = posix.parse(normalizedFilename);
+		if (ext === ".js" || ext === ".mjs" || ext === ".cjs") file = file.slice(0, ext.length * -1);
+		const decodedFile = decodeURIComponent(file);
+		if (!dir) dir = ".";
+		const n = dir.lastIndexOf("/node_modules");
+		if (n > -1) return `${dir.slice(n + 14).replace(/\//g, ".")}:${decodedFile}`;
+		if (dir.startsWith(normalizedBase)) {
+			const moduleName = dir.slice(normalizedBase.length + 1).replace(/\//g, ".");
+			return moduleName ? `${moduleName}:${decodedFile}` : decodedFile;
+		}
+		return decodedFile;
+	};
+}
+
+// src/constants.ts
+const SENTRY_TRACE_STATE_DSC = "sentry.dsc";
+const SENTRY_TRACE_STATE_SAMPLED_NOT_RECORDING = "sentry.sampled_not_recording";
+const SENTRY_SCOPES_CONTEXT_KEY = /* @__PURE__ */ createContextKey("sentry_scopes");
+const SENTRY_FORK_ISOLATION_SCOPE_CONTEXT_KEY = /* @__PURE__ */ createContextKey("sentry_fork_isolation_scope");
+const SENTRY_FORK_SET_SCOPE_CONTEXT_KEY = /* @__PURE__ */ createContextKey("sentry_fork_set_scope");
+const SENTRY_FORK_SET_ISOLATION_SCOPE_CONTEXT_KEY = /* @__PURE__ */ createContextKey("sentry_fork_set_isolation_scope");
+// src/utils/contextData.ts
+const SCOPE_CONTEXT_FIELD = "context";
+/**
+* Try to get the current scopes from the given OTEL context.
+* This requires a Context Manager that was wrapped with getWrappedContextManager.
+*/
+function getScopesFromContext(context) {
+	return context.getValue(SENTRY_SCOPES_CONTEXT_KEY);
+}
+/**
+* Set the current scopes on an OTEL context.
+* This will return a forked context with the Propagation Context set.
+*/
+function setScopesOnContext(context, scopes) {
+	return context.setValue(SENTRY_SCOPES_CONTEXT_KEY, scopes);
+}
+/**
+* Set the context on the scope so we can later look it up.
+* We need this to get the context from the scope in the `trace` functions.
+*
+* We use WeakRef to avoid a circular reference between the scope and the context.
+* The context holds scopes (via SENTRY_SCOPES_CONTEXT_KEY), and if the scope held
+* a strong reference back to the context, neither could be garbage collected even
+* when the context is no longer reachable from application code (e.g., after a
+* request completes but pooled connections retain patched callbacks).
+*/
+function setContextOnScope(scope, context) {
+	scope.refs[SCOPE_CONTEXT_FIELD] = makeWeakRef(context);
+}
+/**
+* Get the context related to a scope.
+* Returns undefined if the context has been garbage collected (when WeakRef is used).
+*/
+function getContextFromScope(scope) {
+	return derefWeakRef(scope.refs[SCOPE_CONTEXT_FIELD]);
+}
+// src/utils/TraceState.ts
+/**
+* Minimal implementation of the W3C `tracestate` field as a `@opentelemetry/api`
+* `TraceState`. New entries are inserted at the front of the list, and updating
+* an existing key moves it to the front.
+*
+* See https://www.w3.org/TR/trace-context/#tracestate-field for the field spec.
+*/
+var TraceState = class TraceState {
+	constructor() {
+		this._internalState = /* @__PURE__ */ new Map();
+	}
+	/** @inheritDoc */
+	set(key, value) {
+		const next = this._clone();
+		if (next._internalState.has(key)) next._internalState.delete(key);
+		next._internalState.set(key, value);
+		return next;
+	}
+	/** @inheritDoc */
+	unset(key) {
+		const next = this._clone();
+		next._internalState.delete(key);
+		return next;
+	}
+	/** @inheritDoc */
+	get(key) {
+		return this._internalState.get(key);
+	}
+	/** @inheritDoc */
+	serialize() {
+		return Array.from(this._internalState.keys()).reverse().map((key) => `${key}=${this._internalState.get(key)}`).join(",");
+	}
+	_clone() {
+		const next = new TraceState();
+		next._internalState = new Map(this._internalState);
+		return next;
+	}
+};
+// src/utils/makeTraceState.ts
+/**
+* Generate a TraceState for the given data.
+*/
+function makeTraceState({ dsc, sampled }) {
+	const dscString = dsc ? dynamicSamplingContextToSentryBaggageHeader(dsc) : void 0;
+	const traceStateBase = new TraceState();
+	const traceStateWithDsc = dscString ? traceStateBase.set(SENTRY_TRACE_STATE_DSC, dscString) : traceStateBase;
+	return sampled === false ? traceStateWithDsc.set(SENTRY_TRACE_STATE_SAMPLED_NOT_RECORDING, "1") : traceStateWithDsc;
+}
+// src/propagator.ts
+const SENTRY_TRACE_HEADER = "sentry-trace";
+const SENTRY_BAGGAGE_HEADER = "baggage";
+const W3C_TRACEPARENT_HEADER = "traceparent";
+/**
+* A minimal OpenTelemetry `TextMapPropagator` that injects and extracts Sentry trace data.
+*
+* This propagator only supports injecting/extracting from current context, for simplicity sake.
+* It will bail and do nothing if using a different context.
+*/
+var SentryPropagator = class {
+	/** @inheritDoc */
+	inject(ctx, carrier, setter) {
+		if (ctx !== context$2.active()) {
+			consoleSandbox(() => {
+				console.warn("SentryPropagator: Injecting trace data of a different context than the active one is not supported. Skipping injection.");
+			});
+			return;
+		}
+		if (isTracingSuppressed$1()) return;
+		const { propagateTraceparent } = getClient()?.getOptions() ?? {};
+		const { "sentry-trace": sentryTrace, baggage, traceparent } = getTraceData({ propagateTraceparent });
+		if (sentryTrace) setter.set(carrier, SENTRY_TRACE_HEADER, sentryTrace);
+		if (baggage) setter.set(carrier, SENTRY_BAGGAGE_HEADER, baggage);
+		if (traceparent) setter.set(carrier, W3C_TRACEPARENT_HEADER, traceparent);
+	}
+	/** @inheritDoc */
+	extract(ctx, carrier, getter) {
+		const maybeSentryTraceHeader = getter.get(carrier, SENTRY_TRACE_HEADER);
+		const baggage = getter.get(carrier, SENTRY_BAGGAGE_HEADER);
+		return getContextWithRemoteActiveSpanAndScopes(ctx, {
+			sentryTrace: Array.isArray(maybeSentryTraceHeader) ? maybeSentryTraceHeader[0] : maybeSentryTraceHeader,
+			baggage
+		});
+	}
+	/** @inheritDoc */
+	fields() {
+		return [
+			SENTRY_TRACE_HEADER,
+			SENTRY_BAGGAGE_HEADER,
+			W3C_TRACEPARENT_HEADER
+		];
+	}
+};
+function getContextWithRemoteActiveSpan(ctx, { sentryTrace, baggage }) {
+	const { traceId, parentSpanId, sampled, dsc } = propagationContextFromHeaders(sentryTrace, baggage);
+	const client = getClient();
+	const incomingDsc = baggageHeaderToDynamicSamplingContext(baggage);
+	if (!parentSpanId || client && !shouldContinueTrace(client, incomingDsc?.org_id)) return ctx;
+	const spanContext = generateRemoteSpanContext({
+		traceId,
+		spanId: parentSpanId,
+		sampled,
+		dsc
+	});
+	return trace.setSpanContext(ctx, spanContext);
+}
+/**
+* Build a context that continues an incoming trace as a remote active span, with scopes ensured.
+* Returns the context so it can be used to implement an OpenTelemetry propagator's `extract`.
+*/
+function getContextWithRemoteActiveSpanAndScopes(ctx, options) {
+	const ctxWithRemoteSpan = getContextWithRemoteActiveSpan(ctx, options);
+	return ensureScopesOnContext(ctxWithRemoteSpan, trace.getSpanContext(ctxWithRemoteSpan) !== void 0);
+}
+function ensureScopesOnContext(ctx, isContinuingTrace) {
+	const scopes = getScopesFromContext(ctx);
+	const scope = scopes ? scopes.scope : getCurrentScope().clone();
+	if (!scopes && !isContinuingTrace) {
+		const propagationContext = scope.getPropagationContext();
+		scope.setPropagationContext({
+			...propagationContext,
+			traceId: generateTraceId(),
+			sampleRand: safeMathRandom()
+		});
+	}
+	return setScopesOnContext(ctx, {
+		scope,
+		isolationScope: scopes ? scopes.isolationScope : getIsolationScope()
+	});
+}
+function generateRemoteSpanContext({ spanId, traceId, sampled, dsc }) {
+	const traceState = makeTraceState({
+		dsc,
+		sampled
+	});
+	return {
+		traceId,
+		spanId,
+		isRemote: true,
+		traceFlags: sampled ? TraceFlags.SAMPLED : TraceFlags.NONE,
+		traceState
+	};
+}
+// src/utils/suppressTracing.ts
+const SUPPRESS_TRACING_KEY = /* @__PURE__ */ createContextKey("OpenTelemetry SDK Context Key SUPPRESS_TRACING");
+/** Whether tracing is suppressed in the given context. */
+function isTracingSuppressed(context) {
+	return context.getValue(SUPPRESS_TRACING_KEY) === true;
+}
+// src/utils/convertSpanLinkType.ts
+/**
+* Converts OpenTelemetry span links to Sentry span links.
+*
+* Since `@opentelemetry/api` 1.10.0, link attribute values are typed as `unknown`.
+* Sentry's `SpanLink` only accepts strings, numbers, booleans and arrays of these as attribute values,
+* so OTel links do not match its type.
+*/
+function convertSpanLinkType(links) {
+	return links;
+}
+// src/tracer.ts
+var SentryTracer = class {
+	/** @inheritdoc */
+	startSpan(name, options = {}, ctx) {
+		const parentContext = ctx || context$2.active();
+		const parentSpanCandidate = options.root ? void 0 : trace.getSpan(parentContext);
+		const parentSpan = parentSpanCandidate && isSpanContextValid(parentSpanCandidate.spanContext()) ? parentSpanCandidate : void 0;
+		if (isTracingSuppressed(parentContext)) return this._createNonRecordingSpan(parentSpan);
+		const span = this._startSentrySpan(name, options, parentSpan, ctx !== void 0);
+		markSpanAsTracerProviderSpan(span);
+		return span;
+	}
+	startActiveSpan(name, optionsOrFn, contextOrFn, fn) {
+		const options = typeof optionsOrFn === "function" ? {} : optionsOrFn;
+		const explicitCtx = typeof contextOrFn === "function" || contextOrFn === void 0 ? void 0 : contextOrFn;
+		const ctx = explicitCtx ?? context$2.active();
+		const callback = typeof optionsOrFn === "function" ? optionsOrFn : typeof contextOrFn === "function" ? contextOrFn : fn;
+		const span = this.startSpan(name, options, explicitCtx);
+		const capturedIsolationScope = getCapturedScopesOnSpan(span).isolationScope;
+		const withCapturedIsolationScope = (contextToFork) => capturedIsolationScope ? contextToFork.setValue(SENTRY_FORK_SET_ISOLATION_SCOPE_CONTEXT_KEY, capturedIsolationScope) : contextToFork;
+		if (spanIsIgnored(span) && this._hasParentSpan(options, explicitCtx)) return context$2.with(withCapturedIsolationScope(ctx), () => callback(span));
+		return context$2.with(withCapturedIsolationScope(trace.setSpan(ctx, span)), () => {
+			if (trace.getSpan(context$2.active()) !== span) return withScope((scope) => {
+				_setSpanForScope(scope, span);
+				return callback(span);
+			});
+			_setSpanForScope(getCurrentScope(), span);
+			return callback(span);
+		});
+	}
+	/**
+	* Whether a span started with these arguments gets a parent. Mirrors the parent lookup in `startSpan`
+	* plus core's fallback to the scope's active span, which is what parents the span on runtimes without an
+	* OTel context manager.
+	*/
+	_hasParentSpan(options, explicitCtx) {
+		if (options.root) return false;
+		const parentSpan = explicitCtx ? trace.getSpan(explicitCtx) : getActiveSpan$2();
+		return !!parentSpan && isSpanContextValid(parentSpan.spanContext());
+	}
+	_startSentrySpan(name, options, parentSpan, hasExplicitContext) {
+		const sentryOptions = {
+			name,
+			attributes: options.attributes || {},
+			links: convertSpanLinkType(options.links),
+			startTime: options.startTime != null ? otelTimeInputToSeconds(options.startTime) : void 0
+		};
+		if (options.kind) sentryOptions.attributes[Ab] = spanKindToName(options.kind);
+		if (options.root) return startNewTrace(() => startInactiveSpan({
+			...sentryOptions,
+			parentSpan: null
+		}));
+		if (parentSpan) return startInactiveSpan({
+			...sentryOptions,
+			parentSpan
+		});
+		return startInactiveSpan({
+			...sentryOptions,
+			parentSpan: hasExplicitContext ? null : void 0
+		});
+	}
+	_createNonRecordingSpan(parentSpan) {
+		const traceId = parentSpan?.spanContext().traceId ?? getCurrentScope().getPropagationContext().traceId;
+		const span = new SentryNonRecordingSpan({ traceId });
+		if (parentSpan) addChildSpanToSpan(parentSpan, span);
+		setCapturedScopesOnSpan(span, getCurrentScope(), getIsolationScope());
+		return span;
+	}
+};
+// src/tracerProvider.ts
+/**
+* A minimal OpenTelemetry TracerProvider which creates native Sentry spans.
+*/
+var SentryTracerProvider = class {
+	constructor() {
+		this._tracers = /* @__PURE__ */ new Map();
+	}
+	/** @inheritdoc */
+	getTracer(name, version, options) {
+		const key = JSON.stringify([
+			name,
+			version,
+			options
+		]);
+		const cachedTracer = this._tracers.get(key);
+		if (cachedTracer) return cachedTracer;
+		const tracer = new SentryTracer();
+		this._tracers.set(key, tracer);
+		return tracer;
+	}
+	/** Compatibility with SDK tracer providers. */
+	forceFlush() {
+		return Promise.resolve();
+	}
+	/** Compatibility with SDK tracer providers. */
+	shutdown() {
+		return Promise.resolve();
+	}
+};
+// src/trace.ts
+/**
+* Forks the current scope and sets the provided span as active span in the context of the provided callback. Can be
+* passed `null` to start an entirely new span tree.
+*
+* @param span Spans started in the context of the provided callback will be children of this span. If `null` is passed,
+* spans started within the callback will be root spans.
+* @param callback Execution context in which the provided span will be active. Is passed the newly forked scope.
+* @returns the value returned from the provided callback function.
+*/
+function withActiveSpan(span, callback) {
+	const newContextWithActiveSpan = span ? trace.setSpan(context$2.active(), span) : trace.deleteSpan(context$2.active());
+	return context$2.with(newContextWithActiveSpan, () => {
+		const scope = getCurrentScope();
+		_setSpanForScope(scope, span ?? void 0);
+		return callback(scope);
+	});
+}
+// src/utils/getActiveSpan.ts
+/**
+* Returns the currently active span, or the active span of the given scope's context.
+*
+* Spans with an invalid span context (e.g. a malformed incoming trace/span id put on the context by
+* a propagator) are ignored, matching the OTel SDK tracer, so consumers start a fresh trace instead
+* of continuing a broken one.
+*/
+function getActiveSpan(scope) {
+	const span = scope ? getSpanFromScope(scope) : trace.getActiveSpan();
+	return span && isSpanContextValid(span.spanContext()) ? span : void 0;
+}
+function getSpanFromScope(scope) {
+	const ctx = getContextFromScope(scope);
+	return ctx ? trace.getSpan(ctx) : void 0;
+}
+// src/utils/buildContextWithSentryScopes.ts
+/**
+* Merge Sentry scopes into an OpenTelemetry {@link Context} and apply trace-context adjustments
+* used by Sentry OpenTelemetry context manager(s).
+*
+* @param context - Context passed into `ContextManager.with`.
+* @param activeContext - Context that was active before entering `with` (e.g. `this.active()`), used
+*   to restore the parent span when the incoming span is marked ignored for children.
+* @returns A new context ready for `super.with` / `AsyncLocalStorage.run`.
+*/
+function buildContextWithSentryScopes(context) {
+	const currentScopes = getScopesFromContext(context);
+	const currentScope = currentScopes?.scope || getCurrentScope();
+	const currentIsolationScope = currentScopes?.isolationScope || getIsolationScope();
+	const shouldForkIsolationScope = context.getValue(SENTRY_FORK_ISOLATION_SCOPE_CONTEXT_KEY) === true;
+	const scope = context.getValue(SENTRY_FORK_SET_SCOPE_CONTEXT_KEY);
+	const isolationScope = context.getValue(SENTRY_FORK_SET_ISOLATION_SCOPE_CONTEXT_KEY);
+	const newCurrentScope = scope || currentScope.clone();
+	const ctx2 = setScopesOnContext(context, {
+		scope: newCurrentScope,
+		isolationScope: isolationScope || (shouldForkIsolationScope ? currentIsolationScope.clone() : currentIsolationScope)
+	}).deleteValue(SENTRY_FORK_ISOLATION_SCOPE_CONTEXT_KEY).deleteValue(SENTRY_FORK_SET_SCOPE_CONTEXT_KEY).deleteValue(SENTRY_FORK_SET_ISOLATION_SCOPE_CONTEXT_KEY);
+	if (!scope || !getContextFromScope(scope)) setContextOnScope(newCurrentScope, ctx2);
+	return ctx2;
+}
+// src/asyncLocalStorageContextManager.ts
+const ADD_LISTENER_METHODS = [
+	"addListener",
+	"on",
+	"once",
+	"prependListener",
+	"prependOnceListener"
+];
+/**
+* OpenTelemetry-compatible context manager using Node.js `AsyncLocalStorage`.
+*/
+var SentryAsyncLocalStorageContextManager = class {
+	constructor(asyncLocalStorage) {
+		this._kOtListeners = Symbol("OtListeners");
+		this._wrapped = false;
+		this._asyncLocalStorage = asyncLocalStorage;
+	}
+	active() {
+		return this._asyncLocalStorage.getStore() ?? ROOT_CONTEXT;
+	}
+	with(context, fn, thisArg, ...args) {
+		const ctx2 = buildContextWithSentryScopes(context);
+		const cb = thisArg == null ? fn : fn.bind(thisArg);
+		return this._asyncLocalStorage.run(ctx2, cb, ...args);
+	}
+	enable() {
+		return this;
+	}
+	disable() {
+		try {
+			this._asyncLocalStorage.disable();
+		} catch {}
+		return this;
+	}
+	bind(context, target) {
+		if (isEventEmitter(target)) return this._bindEventEmitter(context, target);
+		if (typeof target === "function") return this._bindFunction(context, target);
+		return target;
+	}
+	/**
+	* Gets underlying AsyncLocalStorage and symbol to allow lookup of scope.
+	* This is Sentry-specific.
+	*/
+	getAsyncLocalStorageLookup() {
+		return {
+			asyncLocalStorage: this._asyncLocalStorage,
+			contextSymbol: SENTRY_SCOPES_CONTEXT_KEY
+		};
+	}
+	_bindFunction(context, target) {
+		const managerWith = this.with.bind(this);
+		const contextWrapper = function(...args) {
+			return managerWith(context, () => target.apply(this, args));
+		};
+		Object.defineProperty(contextWrapper, "length", {
+			enumerable: false,
+			configurable: true,
+			writable: false,
+			value: target.length
+		});
+		return contextWrapper;
+	}
+	_bindEventEmitter(context, ee) {
+		if (this._getPatchMap(ee) !== void 0) return ee;
+		if (this._createPatchMap(ee) === void 0) return ee;
+		for (const methodName of ADD_LISTENER_METHODS) {
+			const original = getMethod(ee, methodName);
+			if (!original) continue;
+			trySetMethod(ee, methodName, this._patchAddListener(ee, original, context));
+		}
+		for (const methodName of ["removeListener", "off"]) {
+			const original = getMethod(ee, methodName);
+			if (!original) continue;
+			trySetMethod(ee, methodName, this._patchRemoveListener(ee, original));
+		}
+		const removeAllListeners = getMethod(ee, "removeAllListeners");
+		if (removeAllListeners) trySetMethod(ee, "removeAllListeners", this._patchRemoveAllListeners(ee, removeAllListeners));
+		return ee;
+	}
+	_patchRemoveListener(ee, original) {
+		const contextManager = this;
+		return function(event, listener) {
+			const events = contextManager._getPatchMap(ee)?.[event];
+			if (events === void 0) return original.call(this, event, listener);
+			const patchedListener = events.get(listener);
+			return original.call(this, event, patchedListener || listener);
+		};
+	}
+	_patchRemoveAllListeners(ee, original) {
+		const contextManager = this;
+		return function(event) {
+			const map = contextManager._getPatchMap(ee);
+			if (map !== void 0) {
+				if (arguments.length === 0) contextManager._createPatchMap(ee);
+				else if (event !== void 0 && map[event] !== void 0) delete map[event];
+			}
+			return original.apply(this, arguments);
+		};
+	}
+	_patchAddListener(ee, original, context) {
+		const contextManager = this;
+		return function(event, listener) {
+			if (contextManager._wrapped) return original.call(this, event, listener);
+			const map = contextManager._getPatchMap(ee) ?? contextManager._createPatchMap(ee);
+			if (map === void 0) return original.call(this, event, listener);
+			let listeners = map[event];
+			if (listeners === void 0) {
+				listeners = /* @__PURE__ */ new WeakMap();
+				map[event] = listeners;
+			}
+			const patchedListener = contextManager.bind(context, listener);
+			listeners.set(listener, patchedListener);
+			contextManager._wrapped = true;
+			try {
+				return original.call(this, event, patchedListener);
+			} finally {
+				contextManager._wrapped = false;
+			}
+		};
+	}
+	/**
+	* Attach a fresh patch map to the emitter. Returns `undefined` if the emitter does not accept the
+	* property (e.g. it is frozen or sealed), in which case the emitter must not be patched at all —
+	* without a patch map the remove-listener patches could not resolve their wrapped listeners.
+	*/
+	_createPatchMap(ee) {
+		const map = Object.create(null);
+		try {
+			ee[this._kOtListeners] = map;
+		} catch {
+			return;
+		}
+		return this._getPatchMap(ee) === map ? map : void 0;
+	}
+	_getPatchMap(ee) {
+		return ee[this._kOtListeners];
+	}
+};
+/**
+* Duck-typed `EventEmitter` check.
+*
+* We use this instead of `instanceof EventEmitter` so it also works in non-Node.js environments (e.g. vercel-edge)
+* and across realms. Both `on` and `emit` must be callable — checking only for the presence of an `on` property
+* would classify plain objects like `{ on: true }` as emitters and later try to call a non-function.
+*/
+function isEventEmitter(target) {
+	if (typeof target !== "object" || !target) return false;
+	const candidate = target;
+	return typeof candidate.on === "function" && typeof candidate.emit === "function";
+}
+/**
+* Read a method off an emitter, ignoring inherited or own properties that are not callable.
+*/
+function getMethod(ee, methodName) {
+	const value = ee[methodName];
+	return typeof value === "function" ? value : void 0;
+}
+/**
+* Assign a patched method back onto the emitter. Emitters may be frozen or expose getter-only methods,
+* in which case we leave the original method in place instead of throwing.
+*/
+function trySetMethod(ee, methodName, patched) {
+	try {
+		ee[methodName] = patched;
+	} catch {}
+}
+// src/asyncContextStrategy.ts
+/**
+* Sets the async context strategy to use follow the OTEL context under the hood.
+* We handle forking a hub inside of our custom OTEL Context Manager (./otelContextManager.ts)
+*/
+function setOpenTelemetryContextAsyncContextStrategy() {
+	const asyncLocalStorage = getAsyncContextStrategy(getMainCarrier()).getTracingChannelBinding?.()?.asyncLocalStorage ?? new AsyncLocalStorage();
+	function getScopes() {
+		const scopes = getScopesFromContext(context$2.active());
+		if (scopes) return scopes;
+		return {
+			scope: getDefaultCurrentScope(),
+			isolationScope: getDefaultIsolationScope()
+		};
+	}
+	function withScope(callback) {
+		const ctx = context$2.active();
+		return context$2.with(ctx, () => {
+			return callback(getCurrentScope());
+		});
+	}
+	function withSetScope(scope, callback) {
+		const ctx = getContextFromScope(scope) || context$2.active();
+		return context$2.with(ctx.setValue(SENTRY_FORK_SET_SCOPE_CONTEXT_KEY, scope), () => {
+			return callback(scope);
+		});
+	}
+	function withIsolationScope(callback) {
+		const ctx = context$2.active();
+		return context$2.with(ctx.setValue(SENTRY_FORK_ISOLATION_SCOPE_CONTEXT_KEY, true), () => {
+			const scope = getCurrentScope();
+			if (!isContinuingTrace(scope.getPropagationContext())) scope.setPropagationContext({
+				traceId: generateTraceId(),
+				sampleRand: safeMathRandom()
+			});
+			return callback(getIsolationScope());
+		});
+	}
+	function withSetIsolationScope(isolationScope, callback) {
+		const ctx = context$2.active();
+		return context$2.with(ctx.setValue(SENTRY_FORK_SET_ISOLATION_SCOPE_CONTEXT_KEY, isolationScope), () => {
+			return callback(getIsolationScope());
+		});
+	}
+	function getCurrentScope() {
+		return getScopes().scope;
+	}
+	function getIsolationScope() {
+		return getScopes().isolationScope;
+	}
+	function getTracingChannelBinding() {
+		return { asyncLocalStorage };
+	}
+	setAsyncContextStrategy({
+		withScope,
+		withSetScope,
+		withSetIsolationScope,
+		withIsolationScope,
+		getCurrentScope,
+		getIsolationScope,
+		getActiveSpan,
+		withActiveSpan,
+		getTracingChannelBinding
+	});
+	const ctxManager = new SentryAsyncLocalStorageContextManager(asyncLocalStorage);
+	context$2.setGlobalContextManager(ctxManager);
+	return ctxManager.getAsyncLocalStorageLookup();
+}
+// src/utils/getSamplingDecision.ts
+/**
+* OpenTelemetry only knows about SAMPLED or NONE decision,
+* but for us it is important to differentiate between unset and unsampled.
+*
+* Both of these are identified as `traceFlags === TracegFlags.NONE`,
+* but we additionally look at a special trace state to differentiate between them.
+*/
+function getSamplingDecision(spanContext) {
+	const { traceFlags, traceState } = spanContext;
+	const sampledNotRecording = traceState ? traceState.get(SENTRY_TRACE_STATE_SAMPLED_NOT_RECORDING) === "1" : false;
+	if (traceFlags === TraceFlags.SAMPLED) return true;
+	if (sampledNotRecording) return false;
+	const dscString = traceState ? traceState.get(SENTRY_TRACE_STATE_DSC) : void 0;
+	const dsc = dscString ? baggageHeaderToDynamicSamplingContext(dscString) : void 0;
+	if (dsc?.sampled === "true") return true;
+	if (dsc?.sampled === "false") return false;
+}
+// src/prepareSpanScope.ts
+/**
+* Registers the `prepareSpanScope` hook on the client.
+*
+* A remote parent is an incoming trace on the ambient OTel context, set by the propagator. It
+* cannot be used as a local parent span. The hook continues its trace through the propagation
+* context of a forked scope instead, so the span is created as a root span of the incoming trace,
+* like the OpenTelemetry SDK does for remote parents.
+*/
+function registerPrepareSpanScope(client) {
+	client.on("prepareSpanScope", (spanScope) => {
+		const { scope, parentSpan } = spanScope;
+		if (!parentSpan?.spanContext().isRemote) return;
+		const { spanId, traceId, traceState } = parentSpan.spanContext();
+		const dsc = getDynamicSamplingContextFromSpan(parentSpan);
+		const sampleRand = typeof dsc.sample_rand === "string" ? Number(dsc.sample_rand) : void 0;
+		const hasIncomingDsc = !!traceState?.get(SENTRY_TRACE_STATE_DSC);
+		const forkedScope = scope.clone();
+		forkedScope.setPropagationContext({
+			traceId,
+			parentSpanId: spanId,
+			sampled: getSamplingDecision(parentSpan.spanContext()),
+			dsc: hasIncomingDsc ? dsc : void 0,
+			sampleRand: typeof sampleRand === "number" && !Number.isNaN(sampleRand) ? sampleRand : safeMathRandom()
+		});
+		_setSpanForScope(forkedScope, void 0);
+		spanScope.scope = forkedScope;
+		spanScope.parentSpan = void 0;
+	});
+}
+
+// src/debug-build.ts
+/**
+* This serves as a build time flag that will be true by default, but false in non-debug builds or if users replace `__SENTRY_DEBUG__` in their generated code.
+*
+* ATTENTION: This constant must never cross package boundaries (i.e. be exported) to guarantee that it can be used for tree shaking.
+*/
+const DEBUG_BUILD = typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__;
+
+// src/integrations/spotlight.ts
+const INTEGRATION_NAME = "Spotlight";
+const _spotlightIntegration = ((options = {}) => {
+	const _options = { sidecarUrl: options.sidecarUrl || "http://localhost:8969/stream" };
+	return {
+		name: INTEGRATION_NAME,
+		setup(client) {
+			try {
+				if (process.env.NODE_ENV && process.env.NODE_ENV !== "development") debug$1.warn("[Spotlight] It seems you're not in dev mode. Do you really want to have Spotlight enabled?");
+			} catch {}
+			connectToSpotlight(client, _options);
+		}
+	};
+});
+/**
+* Use this integration to send errors and transactions to Spotlight.
+*
+* Learn more about spotlight at https://spotlightjs.com
+*/
+const spotlightIntegration = /* @__PURE__ */ defineIntegration(_spotlightIntegration);
+function connectToSpotlight(client, options) {
+	const spotlightUrl = parseSidecarUrl(options.sidecarUrl);
+	if (!spotlightUrl) return;
+	let failedRequests = 0;
+	client.on("beforeEnvelope", (envelope) => {
+		if (failedRequests > 3) {
+			debug$1.warn("[Spotlight] Disabled Sentry -> Spotlight integration due to too many failed requests");
+			return;
+		}
+		const serializedEnvelope = serializeEnvelope(envelope);
+		suppressTracing(() => {
+			const req = http$1.request({
+				method: "POST",
+				path: spotlightUrl.pathname,
+				hostname: spotlightUrl.hostname,
+				port: spotlightUrl.port,
+				headers: { "Content-Type": "application/x-sentry-envelope" }
+			}, (res) => {
+				if (res.statusCode && res.statusCode >= 200 && res.statusCode < 400) failedRequests = 0;
+				res.on("data", () => {});
+				res.on("end", () => {});
+				res.setEncoding("utf8");
+			});
+			req.on("error", () => {
+				failedRequests++;
+				debug$1.warn("[Spotlight] Failed to send envelope to Spotlight Sidecar");
+			});
+			req.write(serializedEnvelope);
+			req.end();
+		});
+	});
+}
+function parseSidecarUrl(url) {
+	try {
+		return new URL(`${url}`);
+	} catch {
+		debug$1.warn(`[Spotlight] Invalid sidecar URL: ${url}`);
+		return;
+	}
+}
+
+// src/proxy/base.ts
+/**
+* This code was originally forked from https://github.com/TooTallNate/proxy-agents/tree/b133295fd16f6475578b6b15bd9b4e33ecb0d0b7
+* With the following LICENSE:
+*
+* (The MIT License)
+*
+* Copyright (c) 2013 Nathan Rajlich <nathan@tootallnate.net>*
+*
+* Permission is hereby granted, free of charge, to any person obtaining
+* a copy of this software and associated documentation files (the
+* 'Software'), to deal in the Software without restriction, including
+* without limitation the rights to use, copy, modify, merge, publish,
+* distribute, sublicense, and/or sell copies of the Software, and to
+* permit persons to whom the Software is furnished to do so, subject to
+* the following conditions:*
+*
+* The above copyright notice and this permission notice shall be
+* included in all copies or substantial portions of the Software.*
+*
+* THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+const INTERNAL = Symbol("AgentBaseInternalState");
+var Agent = class extends Agent$1 {
+	constructor(opts) {
+		super(opts);
+		this[INTERNAL] = {};
+	}
+	/**
+	* Determine whether this is an `http` or `https` request.
+	*/
+	isSecureEndpoint(options) {
+		if (options) {
+			if (typeof options.secureEndpoint === "boolean") return options.secureEndpoint;
+			if (typeof options.protocol === "string") return options.protocol === "https:";
+		}
+		const { stack } = /* @__PURE__ */ new Error();
+		if (typeof stack !== "string") return false;
+		return stack.split("\n").some((l) => l.indexOf("(https.js:") !== -1 || l.indexOf("node:https:") !== -1);
+	}
+	createSocket(req, options, cb) {
+		const connectOpts = {
+			...options,
+			secureEndpoint: this.isSecureEndpoint(options)
+		};
+		Promise.resolve().then(() => this.connect(req, connectOpts)).then((socket) => {
+			if (socket instanceof Agent$1) return socket.addRequest(req, connectOpts);
+			this[INTERNAL].currentSocket = socket;
+			super.createSocket(req, options, cb);
+		}, cb);
+	}
+	createConnection() {
+		const socket = this[INTERNAL].currentSocket;
+		this[INTERNAL].currentSocket = void 0;
+		if (!socket) throw new Error("No socket was returned in the `connect()` function");
+		return socket;
+	}
+	get defaultPort() {
+		return this[INTERNAL].defaultPort ?? (this.protocol === "https:" ? 443 : 80);
+	}
+	set defaultPort(v) {
+		if (this[INTERNAL]) this[INTERNAL].defaultPort = v;
+	}
+	get protocol() {
+		return this[INTERNAL].protocol ?? (this.isSecureEndpoint() ? "https:" : "http:");
+	}
+	set protocol(v) {
+		if (this[INTERNAL]) this[INTERNAL].protocol = v;
+	}
+};
+
+// src/proxy/parse-proxy-response.ts
+function debugLog$1(...args) {
+	debug$1.log("[https-proxy-agent:parse-proxy-response]", ...args);
+}
+function parseProxyResponse$1(socket) {
+	return new Promise((resolve, reject) => {
+		let buffersLength = 0;
+		const buffers = [];
+		function read() {
+			const b = socket.read();
+			if (b) ondata(b);
+			else socket.once("readable", read);
+		}
+		function cleanup() {
+			socket.removeListener("end", onend);
+			socket.removeListener("error", onerror);
+			socket.removeListener("readable", read);
+		}
+		function onend() {
+			cleanup();
+			debugLog$1("onend");
+			reject(/* @__PURE__ */ new Error("Proxy connection ended before receiving CONNECT response"));
+		}
+		function onerror(err) {
+			cleanup();
+			debugLog$1("onerror %o", err);
+			reject(err);
+		}
+		function ondata(b) {
+			buffers.push(b);
+			buffersLength += b.length;
+			const buffered = Buffer.concat(buffers, buffersLength);
+			const endOfHeaders = buffered.indexOf("\r\n\r\n");
+			if (endOfHeaders === -1) {
+				debugLog$1("have not received end of HTTP headers yet...");
+				read();
+				return;
+			}
+			const headerParts = buffered.subarray(0, endOfHeaders).toString("ascii").split("\r\n");
+			const firstLine = headerParts.shift();
+			if (!firstLine) {
+				socket.destroy();
+				return reject(/* @__PURE__ */ new Error("No header received from proxy CONNECT response"));
+			}
+			const firstLineParts = firstLine.split(" ");
+			const statusCode = +(firstLineParts[1] || 0);
+			const statusText = firstLineParts.slice(2).join(" ");
+			const headers = {};
+			for (const header of headerParts) {
+				if (!header) continue;
+				const firstColon = header.indexOf(":");
+				if (firstColon === -1) {
+					socket.destroy();
+					return reject(/* @__PURE__ */ new Error(`Invalid header from proxy CONNECT response: "${header}"`));
+				}
+				const key = header.slice(0, firstColon).toLowerCase();
+				const value = header.slice(firstColon + 1).trimStart();
+				const current = headers[key];
+				if (typeof current === "string") headers[key] = [current, value];
+				else if (Array.isArray(current)) current.push(value);
+				else headers[key] = value;
+			}
+			debugLog$1("got proxy server response: %o %o", firstLine, headers);
+			cleanup();
+			resolve({
+				connect: {
+					statusCode,
+					statusText,
+					headers
+				},
+				buffered
+			});
+		}
+		socket.on("error", onerror);
+		socket.on("end", onend);
+		read();
+	});
+}
+
+// src/proxy/index.ts
+function debugLog(...args) {
+	debug$1.log("[https-proxy-agent]", ...args);
+}
+/**
+* The `HttpsProxyAgent` implements an HTTP Agent subclass that connects to
+* the specified "HTTP(s) proxy server" in order to proxy HTTPS requests.
+*
+* Outgoing HTTP requests are first tunneled through the proxy server using the
+* `CONNECT` HTTP request method to establish a connection to the proxy server,
+* and then the proxy server connects to the destination target and issues the
+* HTTP request from the proxy server.
+*
+* `https:` requests have their socket connection upgraded to TLS once
+* the connection to the proxy server has been established.
+*/
+var HttpsProxyAgent = class extends Agent {
+	constructor(proxy, opts) {
+		super(opts);
+		this.options = {};
+		this.proxy = typeof proxy === "string" ? new URL(proxy) : proxy;
+		this.proxyHeaders = opts?.headers ?? {};
+		debugLog("Creating new HttpsProxyAgent instance: %o", this.proxy.href);
+		const host = (this.proxy.hostname || this.proxy.host).replace(/^\[|\]$/g, "");
+		const port = this.proxy.port ? parseInt(this.proxy.port, 10) : this.proxy.protocol === "https:" ? 443 : 80;
+		this.connectOpts = {
+			ALPNProtocols: ["http/1.1"],
+			...opts ? omit(opts, "headers") : null,
+			host,
+			port
+		};
+	}
+	/**
+	* Called when the HTTP client library is creating a
+	* new HTTP request.
+	*/
+	async connect(req, opts) {
+		const { proxy } = this;
+		if (!opts.host) throw new TypeError("No \"host\" provided");
+		let socket;
+		if (proxy.protocol === "https:") {
+			debugLog("Creating `tls.Socket`: %o", this.connectOpts);
+			const servername = this.connectOpts.servername || this.connectOpts.host;
+			socket = tls.connect({
+				...this.connectOpts,
+				servername: servername && net.isIP(servername) ? void 0 : servername
+			});
+		} else {
+			debugLog("Creating `net.Socket`: %o", this.connectOpts);
+			socket = net.connect(this.connectOpts);
+		}
+		const headers = typeof this.proxyHeaders === "function" ? this.proxyHeaders() : { ...this.proxyHeaders };
+		const host = net.isIPv6(opts.host) ? `[${opts.host}]` : opts.host;
+		let payload = `CONNECT ${host}:${opts.port} HTTP/1.1\r\n`;
+		if (proxy.username || proxy.password) {
+			const auth = `${decodeURIComponent(proxy.username)}:${decodeURIComponent(proxy.password)}`;
+			headers["Proxy-Authorization"] = `Basic ${Buffer.from(auth).toString("base64")}`;
+		}
+		headers.Host = `${host}:${opts.port}`;
+		if (!headers["Proxy-Connection"]) headers["Proxy-Connection"] = this.keepAlive ? "Keep-Alive" : "close";
+		for (const name of Object.keys(headers)) payload += `${name}: ${headers[name]}\r\n`;
+		const proxyResponsePromise = parseProxyResponse$1(socket);
+		socket.write(`${payload}\r\n`);
+		const { connect, buffered } = await proxyResponsePromise;
+		req.emit("proxyConnect", connect);
+		this.emit("proxyConnect", connect, req);
+		if (connect.statusCode === 200) {
+			req.once("socket", resume);
+			if (opts.secureEndpoint) {
+				debugLog("Upgrading socket connection to TLS");
+				const servername = opts.servername || opts.host;
+				return tls.connect({
+					...omit(opts, "host", "path", "port"),
+					socket,
+					servername: net.isIP(servername) ? void 0 : servername
+				});
+			}
+			return socket;
+		}
+		socket.destroy();
+		const fakeSocket = new net.Socket({ writable: false });
+		fakeSocket.readable = true;
+		req.once("socket", (s) => {
+			debugLog("Replaying proxy buffer for failed request");
+			s.push(buffered);
+			s.push(null);
+		});
+		return fakeSocket;
+	}
+};
+function resume(socket) {
+	socket.resume();
+}
+function omit(obj, ...keys) {
+	const ret = {};
+	let key;
+	for (key in obj) if (!keys.includes(key)) ret[key] = obj[key];
+	return ret;
+}
+
+// src/transports/http.ts
+const GZIP_THRESHOLD = 32768;
+/**
+* Gets a stream from a Uint8Array or string
+* Readable.from is ideal but was added in node.js v12.3.0 and v10.17.0
+*/
+function streamFromBody(body) {
+	return new Readable({ read() {
+		this.push(body);
+		this.push(null);
+	} });
+}
+/**
+* Creates a Transport that uses native the native 'http' and 'https' modules to send events to Sentry.
+*/
+function makeNodeTransport(options) {
+	let urlSegments;
+	try {
+		urlSegments = new URL(options.url);
+	} catch {
+		consoleSandbox(() => {
+			console.warn("[@sentry/node]: Invalid dsn or tunnel option, will not send any events. The tunnel option must be a full URL when used.");
+		});
+		return createTransport(options, () => Promise.resolve({}));
+	}
+	const nativeHttpModule = urlSegments.protocol === "https:" ? https$1 : http$1;
+	const agent = getHttpAgent(urlSegments, {
+		proxy: options.proxy,
+		keepAlive: options.keepAlive
+	});
+	const requestExecutor = createRequestExecutor(options, options.httpModule ?? nativeHttpModule, agent);
+	return createTransport(options, requestExecutor);
+}
+/**
+* Returns the agent for requests to `url`: a proxy agent when a proxy applies, otherwise a plain keep-alive agent.
+*
+* Proxy prioritization: http => `options.proxy` | `process.env.http_proxy`
+* Proxy prioritization: https => `options.proxy` | `process.env.https_proxy` | `process.env.http_proxy`
+* Hosts listed in `process.env.no_proxy` are never proxied, and `options.proxy: false` disables proxying entirely.
+*/
+function getHttpAgent(url, options = {}) {
+	const isHttps = url.protocol === "https:";
+	const proxy = options.proxy === false ? void 0 : applyNoProxyOption(url, options.proxy || (isHttps ? process.env.https_proxy : void 0) || process.env.http_proxy);
+	if (proxy) return new HttpsProxyAgent(proxy);
+	return new (isHttps ? https$1 : http$1).Agent({
+		keepAlive: options.keepAlive ?? true,
+		maxSockets: 30,
+		timeout: 2e3
+	});
+}
+/**
+* Honors the `no_proxy` env variable with the highest priority to allow for hosts exclusion.
+*
+* @param transportUrl The URL the transport intends to send events to.
+* @param proxy The client configured proxy.
+* @returns A proxy the transport should use.
+*/
+function applyNoProxyOption(transportUrlSegments, proxy) {
+	const { no_proxy } = process.env;
+	if (no_proxy?.split(",").some((exemption) => transportUrlSegments.host.endsWith(exemption) || transportUrlSegments.hostname.endsWith(exemption))) return;
+	else return proxy;
+}
+/**
+* Creates a RequestExecutor to be used with `createTransport`.
+*/
+function createRequestExecutor(options, httpModule, agent) {
+	const { hostname, pathname, port, protocol, search } = new URL(options.url);
+	return function makeRequest(request) {
+		const sendRequest = (canRetry) => new Promise((resolve, reject) => {
+			suppressTracing(() => {
+				let body = streamFromBody(request.body);
+				const headers = { ...options.headers };
+				if (request.body.length > GZIP_THRESHOLD) {
+					headers["content-encoding"] = "gzip";
+					body = body.pipe(createGzip());
+				}
+				const hostnameIsIPv6 = hostname.startsWith("[");
+				const req = httpModule.request({
+					method: "POST",
+					agent,
+					headers,
+					hostname: hostnameIsIPv6 ? hostname.slice(1, -1) : hostname,
+					path: `${pathname}${search}`,
+					port,
+					protocol,
+					ca: options.caCerts
+				}, (res) => {
+					res.on("data", () => {});
+					res.on("end", () => {});
+					res.setEncoding("utf8");
+					const retryAfterHeader = res.headers["retry-after"] ?? null;
+					const rateLimitsHeader = res.headers["x-sentry-rate-limits"] ?? null;
+					resolve({
+						statusCode: res.statusCode,
+						headers: {
+							"retry-after": retryAfterHeader,
+							"x-sentry-rate-limits": Array.isArray(rateLimitsHeader) ? rateLimitsHeader[0] || null : rateLimitsHeader
+						}
+					});
+				});
+				req.on("error", (error) => {
+					if (canRetry && req.reusedSocket && error.code === "ECONNRESET") resolve(sendRequest(false));
+					else reject(error);
+				});
+				body.pipe(req);
+			});
+		});
+		return sendRequest(true);
+	};
+}
+
+// src/sdk/api.ts
+/**
+* Returns a release dynamically from environment variables.
+*/
+function getSentryRelease(fallback) {
+	if (process.env.SENTRY_RELEASE) return process.env.SENTRY_RELEASE;
+	if (GLOBAL_OBJ.SENTRY_RELEASE?.id) return GLOBAL_OBJ.SENTRY_RELEASE.id;
+	return getReleaseFromCommitEnv() || fallback;
+}
+/** Node.js stack parser */
+const defaultStackParser = /* @__PURE__ */ (() => createStackParser(/* @__PURE__ */ nodeStackLineParser(createGetModuleFromFilename())))();
+
+// src/utils/entry-point.ts
+/**
+* Parses the process arguments to determine the app path, import paths, and require paths.
+*/
+function parseProcessPaths(proc) {
+	const { execArgv, argv, cwd: getCwd } = proc;
+	const cwd = getCwd();
+	const appPath = resolve(cwd, argv[1] || "");
+	const joinedArgs = execArgv.join(" ");
+	return {
+		appPath,
+		importPaths: Array.from(joinedArgs.matchAll(/--import[ =](\S+)/g)).map((e) => resolve(cwd, e[1] || "")),
+		requirePaths: Array.from(joinedArgs.matchAll(/(?:--require|-r)[ =](\S+)/g)).map((e) => resolve(cwd, e[1] || ""))
+	};
+}
+/**
+* Gets the current entry point type.
+*
+* `app` means this function was most likely called via the app entry point.
+* `import` means this function was most likely called from an --import cli arg.
+* `require` means this function was most likely called from a --require cli arg.
+* `unknown` means we couldn't determine for sure.
+*/
+function getEntryPointType(proc = process) {
+	const filenames = defaultStackParser((/* @__PURE__ */ new Error()).stack || "").map((f) => f.filename).filter(Boolean);
+	const { appPath, importPaths, requirePaths } = parseProcessPaths(proc);
+	const output = [];
+	if (appPath && filenames.includes(appPath)) output.push("app");
+	if (importPaths.some((p) => filenames.includes(p))) output.push("import");
+	if (requirePaths.some((p) => filenames.includes(p))) output.push("require");
+	if (output.length === 1) return output[0];
+	return "unknown";
+}
+
+// src/utils/spotlight.ts
+/**
+* Parse the spotlight option with proper precedence:
+* - `false` or explicit string from options: use as-is
+* - `true`: enable spotlight, but prefer a custom URL from the env var if set
+* - `undefined`: defer entirely to the env var (bool or URL)
+*/
+function getSpotlightConfig(optionsSpotlight) {
+	if (optionsSpotlight === false) return false;
+	if (typeof optionsSpotlight === "string") return optionsSpotlight;
+	const envBool = envToBool(process.env.SENTRY_SPOTLIGHT, { strict: true });
+	const envUrl = envBool === null && process.env.SENTRY_SPOTLIGHT ? process.env.SENTRY_SPOTLIGHT : void 0;
+	return optionsSpotlight === true ? envUrl ?? true : envBool ?? envUrl;
+}
+
+// \0rolldown/runtime.js
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __esmMin = (fn, res, err) => () => {
+	if (err) throw err[0];
+	try {
+		return fn && (res = fn(fn = 0)), res;
+	} catch (e) {
+		throw err = [e], e;
+	}
+};
+var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
+	for (var name in all) __defProp(target, name, {
+		get: all[name],
+		enumerable: true
+	});
+	__defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
+};
+var __copyProps = (to, from, except, desc) => {
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
+	}
+	return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", {
+	value: mod,
+	enumerable: true
+}) : target, mod));
+var __toCommonJS = (mod) => __hasOwnProp.call(mod, "module.exports") ? mod["module.exports"] : __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// \0@oxc-project+runtime@0.160.0/helpers/esm/checkPrivateRedeclaration.js
+function _checkPrivateRedeclaration(e, t) {
+	if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object");
+}
+var init_checkPrivateRedeclaration = __esmMin((() => {}));
+init_checkPrivateRedeclaration();
+
+// \0@oxc-project+runtime@0.160.0/helpers/esm/classPrivateFieldInitSpec.js
+function _classPrivateFieldInitSpec(e, t, a) {
+	_checkPrivateRedeclaration(e, t), t.set(e, a);
+}
+var init_classPrivateFieldInitSpec = __esmMin((() => {}));
+init_classPrivateFieldInitSpec();
+
+// \0@oxc-project+runtime@0.160.0/helpers/esm/assertClassBrand.js
+function _assertClassBrand(e, t, n) {
+	if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
+	throw new TypeError("Private element is not present on this object");
+}
+var init_assertClassBrand = __esmMin((() => {}));
+init_assertClassBrand();
+
+// \0@oxc-project+runtime@0.160.0/helpers/esm/classPrivateFieldSet2.js
+function _classPrivateFieldSet2(s, a, r) {
+	return s.set(_assertClassBrand(s, a), r), r;
+}
+var init_classPrivateFieldSet2 = __esmMin((() => {}));
+init_classPrivateFieldSet2();
+
+// \0@oxc-project+runtime@0.160.0/helpers/esm/classPrivateFieldGet2.js
+function _classPrivateFieldGet2(s, a) {
+	return s.get(_assertClassBrand(s, a));
+}
+var init_classPrivateFieldGet2 = __esmMin((() => {}));
+init_classPrivateFieldGet2();
+
+// ../../node_modules/.pnpm/semifies@1.0.0/node_modules/semifies/index.js
+var require_semifies = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = satisfies;
+	function satisfies(v, t) {
+		const [version] = parse(v, "");
+		for (const checks of compile(t)) if (checkAll(checks, version)) return true;
+		return false;
+	}
+	function checkAll(checks, v) {
+		for (const [ok, t] of checks) if (!test(v, t, ok)) return false;
+		return true;
+	}
+	function match(t) {
+		if (t === "latest") t = ">=0";
+		return t.match(/^([^\d+]*)(\d.*)$/) || [
+			null,
+			"",
+			"*.*.*"
+		];
+	}
+	function compile(t) {
+		const result = [];
+		let checks = [];
+		const tokens = t.trim().split(/\s+/);
+		for (let i = 0; i < tokens.length; i++) {
+			const t = tokens[i];
+			if (t === "-") continue;
+			if (t === "||") {
+				result.push(checks);
+				checks = [];
+				continue;
+			}
+			if (/^[<>=~v^]+$/.test(t) && i + 1 < tokens.length) {
+				tokens[i + 1] = t + tokens[i + 1];
+				continue;
+			}
+			const res = match(t);
+			let cmp = res[1] || "=";
+			if (cmp.endsWith("v")) cmp = cmp.slice(0, -1);
+			let [v, c] = parse(res[2], cmp);
+			if (i + 2 < tokens.length && tokens[i + 1] === "-") {
+				const m = match(tokens[i + 2]);
+				tokens[i + 2] = "<=" + (m[2].indexOf("-") === -1 ? m[2] + ".*.*" : m[2]);
+				c = ">=";
+			}
+			if (c[0] === "~") {
+				const digs = res[2].split("-")[0].split(".").length;
+				checks.push([">=", v]);
+				checks.push(["<", digs === 1 ? inc(v, 0) : digs === 2 ? inc(v, 1) : inc(v, 1)]);
+			} else if (c[0] === "^") {
+				const digs = v[0] !== 0 ? 0 : v[1] !== 0 ? 1 : 2;
+				checks.push([">=", v]);
+				checks.push(["<", digs === 0 ? inc(v, 0) : digs === 1 ? inc(v, 1) : inc(v, 2)]);
+			} else checks.push([c.replace("~", "").replace("^", ""), v]);
+		}
+		if (checks.length) result.push(checks);
+		return result;
+	}
+	function inc(v, n) {
+		const cpy = v.slice(0);
+		if (v[n] === -1) return cpy;
+		cpy[n++]++;
+		for (; n < 3; n++) cpy[n] = 0;
+		return cpy;
+	}
+	function num(n) {
+		return n === "x" || n === "X" || n === "*" || n === "latest" ? -1 : Number(n);
+	}
+	function numOrString(s) {
+		return /^\d+$/.test(s) ? Number(s) : s;
+	}
+	function ok(c, a, b) {
+		return b === -1 ? c !== "<" : c === "=" ? a === b : c === ">" ? a > b : c === ">=" ? a >= b : c === "<" ? a < b : c === "<=" ? a <= b : false;
+	}
+	function parse(v, c) {
+		v = v.split("+")[0];
+		const [a, b] = v.split("-");
+		const nums = a.split(".").map(num).slice(0, 3);
+		const last = Math.max(nums.length - 1, 0);
+		if (c === ">") {
+			c = ">=";
+			nums.push(0, 0, 0);
+			nums[last]++;
+		} else if (c === "") nums.push(0, 0, 0);
+		else nums.push(-1, -1, -1);
+		if (!b) return [nums.slice(0, 3), c];
+		return [nums.slice(0, 3).concat(b.split(".").map(numOrString)), c];
+	}
+	function test(v, t, c) {
+		if (!ok("=", v[0], t[0])) return ok(c, v[0], t[0]);
+		if (!ok("=", v[1], t[1])) return ok(c, v[1], t[1]);
+		if (!ok("=", v[2], t[2])) return ok(c, v[2], t[2]);
+		if (v.length === 3 && t.length === 3) return ok(c, v[2], t[2]);
+		if (c[0] === "<" && (t.length === 3 || v.length === 3)) return false;
+		if (c[0] === ">") {
+			if (v.length === 3) return true;
+			if (t.length === 3) return false;
+		}
+		for (let i = 3; i < Math.max(v.length, t.length); i++) if (ok(c, v[i] || "", t[i] || "")) return true;
+		return false;
+	}
+}));
+require_semifies();
+
+// \0@oxc-project+runtime@0.160.0/helpers/esm/classPrivateMethodInitSpec.js
+function _classPrivateMethodInitSpec(e, a) {
+	_checkPrivateRedeclaration(e, a), a.add(e);
+}
+var init_classPrivateMethodInitSpec = __esmMin((() => {}));
+init_classPrivateMethodInitSpec();
+
+var c$3 = {};
+
+var c$2 = {};
+
+var c$1 = {};
+
+// ../../node_modules/.pnpm/@apm-js-collab+code-transformer@0.19.0/node_modules/@apm-js-collab/code-transformer/lib/transforms.js
+var require_transforms = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const esquery = (c$3.v ?? {});
+	const { parse } = (c$2.v ?? {});
+	/**
+	* Returns `true` if `node` is already a `tracingChannel` import/require statement,
+	* used to avoid duplicate injections.
+	*
+	* @param {import('estree').Node} node
+	* @returns {boolean}
+	*/
+	const tracingChannelPredicate = (node) => node.declarations?.[0]?.id?.properties?.[0]?.value?.name === "tr_ch_apm_tracingChannel";
+	const CHANNEL_REGEX = /[^\w]/g;
+	/**
+	* Formats the channel variable name by replacing any non-whitespace characters with `_`
+	*
+	* @param {string} channelName
+	*/
+	const formatChannelVariable = (channelName) => `tr_ch_apm$${channelName.replace(CHANNEL_REGEX, "_")}`;
+	module.exports = {
+		/**
+		* Injects a `tracingChannel` import/require into the program body if one is not
+		* already present.
+		*
+		* @param {{ dcModule: string, sourceType: 'module'|'script' }} state
+		* @param {import('estree').Program} node - The program root node.
+		*/
+		tracingChannelImport({ dcModule, moduleType }, node) {
+			if (node.body.some(tracingChannelPredicate)) return;
+			const options = { module: moduleType === "esm" };
+			const index = node.body.findIndex((child) => child.directive === "use strict");
+			const dc = moduleType === "esm" ? `import tr_ch_apm_dc from "${dcModule}"` : `const tr_ch_apm_dc = require("${dcModule}")`;
+			node.body.splice(index + 1, 0, parse(dc, options).body[0], parse("const { tracingChannel: tr_ch_apm_tracingChannel } = tr_ch_apm_dc", options).body[0], parse(`const tr_ch_apm_hasSubscribers = ch => ch.start.hasSubscribers
+      || ch.end.hasSubscribers
+      || ch.asyncStart.hasSubscribers
+      || ch.asyncEnd.hasSubscribers
+      || ch.error.hasSubscribers`, options).body[0]);
+		},
+		/**
+		* Injects a `tracingChannel(...)` variable declaration for the config's channel
+		* into the program body, also ensuring the import is present.
+		*
+		* @param {{ channelName: string, module: { name: string }, dcModule: string, sourceType: 'module'|'script', transforms: Record<string, Function> }} state
+		* @param {import('estree').Program} node - The program root node.
+		*/
+		tracingChannelDeclaration(state, node) {
+			const { channelName, module: { name } } = state;
+			const channelVariable = formatChannelVariable(channelName);
+			if (node.body.some((child) => child.declarations?.[0]?.id?.name === channelVariable)) return;
+			state.transforms.tracingChannelImport(state, node);
+			const index = node.body.findIndex(tracingChannelPredicate);
+			const code = `
+      const ${channelVariable} = tr_ch_apm_tracingChannel("orchestrion:${name}:${channelName}")
+    `;
+			node.body.splice(index + 1, 0, parse(code).body[0]);
+		},
+		traceCallback: traceAny,
+		tracePromise: traceAny,
+		traceSync: traceAny,
+		traceAuto: traceAny
+	};
+	/**
+	* Replaces a function's params with numbered placeholders (`__apm$arg0`,
+	* `__apm$arg1`, ...) plus a rest element (`...__apm$args`) to capture overflow.
+	* This preserves the function's `.length` while giving the preamble a uniform
+	* way to reconstruct all call-site arguments. `RestElement` and
+	* `AssignmentPattern` params are excluded from the count since they do not
+	* contribute to `.length`.
+	*
+	* @param {import('estree').Pattern[]} params - The original function params.
+	* @returns {import('estree').Pattern[]} The replacement params.
+	*/
+	function wrapParams(params) {
+		return [...(params || []).filter((param) => param.type !== "RestElement" && param.type !== "AssignmentPattern").map((_, i) => ({
+			type: "Identifier",
+			name: `__apm$arg${i}`
+		})), {
+			type: "RestElement",
+			argument: {
+				type: "Identifier",
+				name: "__apm$args"
+			}
+		}];
+	}
+	/**
+	* Generic trace entry point. Dispatches to {@link traceInstanceMethod} for class
+	* nodes or {@link traceFunction} for all other function nodes.
+	*
+	* @param {object} state - Merged instrumentation + runtime state.
+	* @param {import('estree').Node} node - Matched AST node.
+	* @param {import('estree').Node} _parent
+	* @param {import('estree').Node[]} ancestry - Full ancestor chain, root last.
+	*/
+	function traceAny(state, node, _parent, ancestry) {
+		const program = ancestry[ancestry.length - 1];
+		if (node.type === "ClassDeclaration" || node.type === "ClassExpression") traceInstanceMethod(state, node, program);
+		else traceFunction(state, node, program);
+	}
+	/**
+	* Returns `true` if `stmt` is a `return <channelVariable>.start.runStores(...)`
+	* statement, the shape every wrapper template
+	* (`wrapSync`/`wrapPromise`/`wrapCallback`/`wrapAuto`) ends with.
+	*
+	* @param {import('estree').Node} stmt
+	* @param {string} channelVariable
+	* @returns {boolean}
+	*/
+	function isChannelRunStoresReturn(stmt, channelVariable) {
+		if (stmt.type !== "ReturnStatement") return false;
+		const callee = stmt.argument?.type === "CallExpression" ? stmt.argument.callee : null;
+		return callee?.type === "MemberExpression" && callee.property?.name === "runStores" && callee.object?.type === "MemberExpression" && callee.object.property?.name === "start" && callee.object.object?.type === "Identifier" && callee.object.object.name === channelVariable;
+	}
+	/**
+	* Given the body statements of a wrapper function, returns the function that was
+	* moved into its `__apm$traced` closure as `const __apm$wrapped = <fn>` (i.e. the
+	* next layer down: either an inner wrapper or the original function). Returns
+	* `null` when there is no such closure, which marks the bottom of the stack (the
+	* original, un-wrapped body).
+	*
+	* @param {import('estree').Statement[]} body
+	* @returns {import('estree').Function|null}
+	*/
+	function nextWrappedFunction(body) {
+		const declInit = (stmts, name) => {
+			return (stmts?.find((stmt) => stmt.type === "VariableDeclaration" && stmt.declarations.some((d) => d.id?.name === name)))?.declarations.find((d) => d.id?.name === name)?.init ?? null;
+		};
+		const wrapped = declInit(declInit(body, "__apm$traced")?.body?.body, "__apm$wrapped");
+		const type = wrapped?.type;
+		return type === "FunctionExpression" || type === "ArrowFunctionExpression" || type === "FunctionDeclaration" ? wrapped : null;
+	}
+	/**
+	* Returns `true` if `node` is already wrapped for `channelVariable` at any layer
+	* of the wrapper stack this transform builds.
+	*
+	* The check is scoped to the specific channel (not just "is this instrumented at
+	* all") on purpose: re-wrapping the same function on the *same* channel
+	* double-publishes to one channel and is the double-instrumentation bug we skip,
+	* whereas wrapping it on a *different* channel is a second, independent APM whose
+	* instrumentation must not be silently dropped.
+	*
+	* It walks down the `__apm$wrapped` closure chain rather than only inspecting the
+	* outermost layer, so an already-wrapped channel is still detected after a
+	* different channel has been wrapped on top of it. The walk only follows this
+	* transform's own scaffolding, so unrelated nested functions in the original body
+	* are never mistaken for a wrapper.
+	*
+	* @param {import('estree').Node} node - A function-like node.
+	* @param {string} channelVariable - The channel variable name for this config.
+	* @returns {boolean}
+	*/
+	function isWrappedForChannel(node, channelVariable) {
+		const visited = /* @__PURE__ */ new Set();
+		let fn = node;
+		while (fn && !visited.has(fn)) {
+			visited.add(fn);
+			const body = fn.body?.body;
+			if (!Array.isArray(body)) return false;
+			if (body.some((stmt) => isChannelRunStoresReturn(stmt, channelVariable))) return true;
+			fn = nextWrappedFunction(body);
+		}
+		return false;
+	}
+	/**
+	* Returns `true` if `ctor` already declares `bindingName`, the per-channel
+	* `const <channelVar>$<method> = this["<method>"]` binding injected by
+	* {@link traceInstanceMethod}. Used to keep re-transforming already instrumented
+	* output idempotent for instance methods wrapped at runtime inside the
+	* constructor, without dropping a different channel's patch.
+	*
+	* @param {import('estree').MethodDefinition} ctor - The class constructor node.
+	* @param {string} bindingName - The channel-namespaced saved-original binding.
+	* @returns {boolean}
+	*/
+	function constructorPatchesMethod(ctor, bindingName) {
+		const body = ctor?.value?.body?.body;
+		if (!Array.isArray(body)) return false;
+		return body.some((stmt) => stmt.type === "VariableDeclaration" && stmt.declarations.some((decl) => decl.id?.name === bindingName));
+	}
+	/**
+	* Wraps a function node's body with diagnostics_channel tracing.
+	*
+	* Injects the channel declaration, wraps the original body in an inner function,
+	* and rewrites `super` references if needed.
+	*
+	* @param {object} state
+	* @param {import('estree').Function} node - The function node to instrument.
+	* @param {import('estree').Program} program
+	*/
+	function traceFunction(state, node, program) {
+		if (isWrappedForChannel(node, formatChannelVariable(state.channelName))) return;
+		state.transforms.tracingChannelDeclaration(state, program);
+		const { functionQuery: { methodName, privateMethodName, functionName, expressionName, propertyName } } = state;
+		const isConstructor = methodName === "constructor" || !methodName && !privateMethodName && !functionName && !expressionName && !propertyName;
+		const type = isConstructor ? "ArrowFunctionExpression" : node.type;
+		const params = node.params;
+		const selfBinding = `${formatChannelVariable(state.channelName)}$self`;
+		state.selfBinding = isConstructor && captureSelfAtSuper(node, selfBinding) ? selfBinding : null;
+		node.body = wrap(state, {
+			type,
+			params,
+			body: node.body,
+			async: node.async,
+			expression: false,
+			generator: node.generator
+		}, program);
+		node.params = wrapParams(params);
+		node.generator = false;
+		node.async = false;
+		if (type !== "ArrowFunctionExpression") wrapSuper(state, node);
+	}
+	/**
+	* Instruments an instance method that may not exist on the class at definition
+	* time by patching it inside the constructor.
+	*
+	* If the method is already defined on the class body it is skipped (it will be
+	* handled via {@link traceFunction} when the child node is visited). Otherwise a
+	* constructor is synthesised (or extended) to wrap `this[methodName]` at runtime.
+	*
+	* @param {object} state
+	* @param {import('estree').ClassDeclaration|import('estree').ClassExpression} node
+	* @param {import('estree').Program} program
+	*/
+	function traceInstanceMethod(state, node, program) {
+		const { functionQuery, operator, channelName } = state;
+		const { methodName } = functionQuery;
+		if (!methodName) return;
+		const classBody = node.body;
+		if (classBody.body.some(({ key }) => key?.name === methodName)) return;
+		let ctor = classBody.body.find(({ kind }) => kind === "constructor");
+		const savedBinding = `${formatChannelVariable(channelName)}$${methodName}`;
+		if (ctor && constructorPatchesMethod(ctor, savedBinding)) return;
+		state.transforms.tracingChannelDeclaration(state, program);
+		if (!ctor) {
+			ctor = parse(node.superClass ? "class A extends Object { constructor (...args) { super(...args) } }" : "class A { constructor () {} }").body[0].body.body[0];
+			classBody.body.unshift(ctor);
+		}
+		const ctorBody = parse(`
+    const ${savedBinding} = this["${methodName}"]
+    this["${methodName}"] = function () {}
+    if (typeof ${savedBinding} === 'function') {
+      Object.defineProperty(this["${methodName}"], 'length', {
+        value: ${savedBinding}.length,
+        configurable: true
+      })
+    }
+  `).body;
+		const fn = ctorBody[1].expression.right;
+		fn.params = [{
+			type: "RestElement",
+			argument: {
+				type: "Identifier",
+				name: "__apm$args"
+			}
+		}];
+		fn.async = operator === "tracePromise";
+		state.selfBinding = null;
+		fn.body = wrap(state, {
+			type: "Identifier",
+			name: savedBinding
+		}, program);
+		wrapSuper(state, fn);
+		ctor.value.body.body.push(...ctorBody);
+	}
+	/**
+	* Builds the replacement block statement for a function body.
+	*
+	* Selects the appropriate wrapper template (`wrapSync`, `wrapPromise`, etc.) and
+	* prepends the shared `__apm$ctx` / `__apm$traced` preamble before returning the
+	* resulting block statement body.
+	*
+	* @param {object} state
+	* @param {import('estree').Node} node - The original function (or identifier for instance methods).
+	* @param {import('estree').Program} program
+	* @returns {import('estree').BlockStatement['body']}
+	*/
+	function wrap(state, node, program) {
+		const { operator, moduleVersion, selfBinding } = state;
+		const { returnKind } = state.functionQuery;
+		const iterPatch = returnKind ? generateIterPatch(state, returnKind, program) : "";
+		let wrapper;
+		if (operator === "traceCallback") wrapper = wrapCallback(state, node, iterPatch);
+		if (operator === "tracePromise") wrapper = wrapPromise(state, node, iterPatch);
+		if (operator === "traceSync") wrapper = wrapSync(state, node, iterPatch);
+		if (operator === "traceAuto") wrapper = wrapAuto(state, node, iterPatch);
+		const args = (node.params || []).filter((param) => param.type !== "RestElement" && param.type !== "AssignmentPattern").map((_, i) => `__apm$arg${i}`).concat("...__apm$args").join(", ");
+		const block = wrapper.body[0].body;
+		const declareSelf = selfBinding ? `let ${selfBinding};` : "";
+		const common = parse(declareSelf + (node.type === "ArrowFunctionExpression" ? `
+    const __apm$arguments = [${args}];
+    const __apm$ctx = {
+      arguments: __apm$arguments,
+      moduleVersion: ${JSON.stringify(moduleVersion)}
+    };
+    const __apm$traced = () => {
+      const __apm$wrapped = () => {};
+      return __apm$wrapped(...__apm$arguments);
+    };
+  ` : `
+    const __apm$arguments = [${args}].slice(0, arguments.length);
+    const __apm$ctx = {
+      arguments: __apm$arguments,
+      self: this,
+      moduleVersion: ${JSON.stringify(moduleVersion)}
+    };
+    const __apm$traced = () => {
+      const __apm$wrapped = () => {};
+      return __apm$wrapped.apply(this, __apm$arguments);
+    };
+  `)).body;
+		block.body.unshift(...common);
+		esquery.query(block, "[id.name=__apm$wrapped]")[0].init = node;
+		return block;
+	}
+	/**
+	* The expression a wrapper's `finally` block uses to fill in `message.self`.
+	*
+	* Most functions read `this` directly. A derived constructor cannot, so
+	* {@link captureSelfAtSuper} records `this` in a variable and the wrapper
+	* reads that variable instead.
+	*
+	* @param {{ selfBinding?: string|null }} state
+	* @returns {string}
+	*/
+	const selfExpression = ({ selfBinding }) => selfBinding || "this";
+	/**
+	* Rewrites each `super(...)` call in a constructor body so that it also
+	* records `this` in `binding`.
+	*
+	* A derived constructor's `this` stays unbound until `super()` returns, and
+	* the wrapper moves the original body into a nested arrow, so `super()` now
+	* runs while the wrapper's own `runStores` callback is on the stack.
+	* JavaScriptCore (Bun) loads `this` once, when a closure is entered, so that
+	* callback keeps the unbound value and throws when the `finally` block reads
+	* it. Assigning at the call site puts the read immediately after `super()`,
+	* where every engine agrees `this` is bound.
+	*
+	* `super(...)` already evaluates to the newly bound `this`, so the sequence
+	* expression returns the same value the call did.
+	*
+	* Nested classes and nested non-arrow functions are skipped: a `super()` call
+	* inside one of those belongs to that function, not to this constructor.
+	*
+	* @param {import('estree').Function} node - The constructor being wrapped.
+	* @param {string} binding - Name of the variable to record `this` in.
+	* @returns {boolean} `true` if at least one call was rewritten.
+	*/
+	function captureSelfAtSuper(node, binding) {
+		let found = false;
+		const visit = (parent, key) => {
+			const child = parent[key];
+			if (child === null || typeof child !== "object") return;
+			if (Array.isArray(child)) {
+				for (let i = 0; i < child.length; i++) visit(child, i);
+				return;
+			}
+			if (typeof child.type !== "string") return;
+			if (child.type === "ClassBody" || child.type === "FunctionExpression" || child.type === "FunctionDeclaration") return;
+			if (child.type === "CallExpression" && child.callee.type === "Super") {
+				const sequence = parse(`(0, ${binding} = this)`).body[0].expression;
+				sequence.expressions[0] = child;
+				parent[key] = sequence;
+				found = true;
+				return;
+			}
+			for (const name of Object.keys(child)) visit(child, name);
+		};
+		visit(node, "body");
+		return found;
+	}
+	/**
+	* Rewrites `super.method(...)` calls inside a moved function body.
+	*
+	* Because the original body is copied into a nested arrow/function, `super` would
+	* no longer be in scope. Each unique `super.x` reference is replaced with
+	* `__apm$super['x']` and a preamble that captures the super-binding in the
+	* outermost method scope is prepended.
+	*
+	* @param {object} _state
+	* @param {import('estree').Function} node - The outer (wrapper) function node.
+	*/
+	function wrapSuper(_state, node) {
+		const members = /* @__PURE__ */ new Set();
+		esquery.traverse(node.body, esquery.parse("[object.type=Super]"), (node, parent) => {
+			const { name } = node.property;
+			let child;
+			if (parent.callee) {
+				const { expression } = parse(`__apm$super['${name}'].call(this)`).body[0];
+				parent.callee = child = expression.callee;
+				parent.arguments.unshift(...expression.arguments);
+			} else parent.expression = child = parse(`__apm$super['${name}']`).body[0];
+			child.computed = parent.callee.computed;
+			child.optional = parent.callee.optional;
+			members.add(name);
+		});
+		for (const name of members) {
+			const member = parse(`
+      class Wrapper {
+        wrapper () {
+          __apm$super['${name}'] = super['${name}']
+        }
+      }
+    `).body[0].body.body[0].value.body.body[0];
+			node.body.body.unshift(member);
+		}
+		if (members.size > 0) node.body.body.unshift(parse("const __apm$super = {}").body[0]);
+	}
+	/**
+	* Builds a composite wrapper AST that detects at runtime whether to use callback
+	* or promise tracing: if the argument at `callbackIndex` is a function, the
+	* callback path is taken; otherwise the promise path is used as the fallback.
+	*
+	* @param {object} state
+	* @param {import('estree').Node} node
+	* @param {import('estree').Program} program
+	* @returns {import('estree').Program} Parsed wrapper function program.
+	*/
+	function wrapAuto(state, node, iterPatch = "") {
+		const cbWrapperAST = wrapCallback(state, node, iterPatch);
+		const promiseWrapperAST = wrapPromise(state, node, iterPatch);
+		const [getCbArg, checkHasSubscribers, defineWrappedCb, checkCbIsFunction, spliceCbArg, runStores] = cbWrapperAST.body[0].body.body;
+		const fallbackToPromise = {
+			type: "IfStatement",
+			test: checkCbIsFunction.test,
+			consequent: {
+				type: "BlockStatement",
+				body: promiseWrapperAST.body[0].body.body
+			},
+			alternate: null
+		};
+		cbWrapperAST.body[0].body.body = [
+			getCbArg,
+			fallbackToPromise,
+			checkHasSubscribers,
+			defineWrappedCb,
+			spliceCbArg,
+			runStores
+		];
+		return cbWrapperAST;
+	}
+	/**
+	* Builds the wrapper AST for a callback-style function.
+	*
+	* Replaces the callback argument (at `callbackIndex`) with a wrapped version that
+	* publishes to the tracing channel on completion or error.
+	*
+	* @param {{ channelName: string, functionQuery: { callbackIndex?: number } }} state
+	* @param {import('estree').Node} node - The original function node (unused; replaced by preamble).
+	* @returns {import('estree').Program} Parsed wrapper function program.
+	*/
+	function wrapCallback(state, node, iterPatch = "") {
+		const { channelName, functionQuery: { callbackIndex = -1 } } = state;
+		const channelVariable = formatChannelVariable(channelName);
+		return parse(`
+    function wrapper () {
+      const __apm$cb = Array.prototype.at.call(__apm$arguments, ${callbackIndex});
+
+      if (!${channelVariable}.start.hasSubscribers) return __apm$traced();
+
+      function __apm$wrappedCb(err, res) {
+        if (err) {
+          __apm$ctx.error = err;
+          ${channelVariable}.error.publish(__apm$ctx);
+        } else {
+          __apm$ctx.result = res;
+          ${iterPatch}
+        }
+
+        ${channelVariable}.asyncStart.runStores(__apm$ctx, () => {
+          try {
+            if (__apm$cb) {
+              return __apm$cb.apply(this, arguments);
+            }
+          } finally {
+            ${channelVariable}.asyncEnd.publish(__apm$ctx);
+          }
+        });
+      }
+
+      if (typeof __apm$cb !== 'function') {
+        return __apm$traced();
+      }
+      Array.prototype.splice.call(__apm$arguments, ${callbackIndex}, 1, __apm$wrappedCb);
+
+      return ${channelVariable}.start.runStores(__apm$ctx, () => {
+        try {
+          return __apm$traced();
+        } catch (err) {
+          __apm$ctx.error = err;
+          ${channelVariable}.error.publish(__apm$ctx);
+          throw err;
+        } finally {
+         __apm$ctx.self ??= ${selfExpression(state)};
+          ${channelVariable}.end.publish(__apm$ctx);
+        }
+      });
+    }
+  `);
+	}
+	/**
+	* Builds the wrapper AST for a Promise-returning function.
+	*
+	* Uses `runStores` to propagate async context and publishes
+	* `asyncStart`/`asyncEnd`/`error` channel events on settlement.
+	*
+	* @param {{ channelName: string }} state
+	* @param {import('estree').Node} node
+	* @returns {import('estree').Program} Parsed wrapper function program.
+	*/
+	function wrapPromise(state, node, iterPatch = "") {
+		const { channelName } = state;
+		const channelVariable = formatChannelVariable(channelName);
+		return parse(`
+    function wrapper () {
+      if (!tr_ch_apm_hasSubscribers(${channelVariable})) return __apm$traced();
+
+      return ${channelVariable}.start.runStores(__apm$ctx, () => {
+        try {
+          let promise = __apm$traced();
+          if (typeof promise?.then !== 'function') {
+            __apm$ctx.result = promise;
+            ${iterPatch}
+            return __apm$ctx.result;
+          }
+          // Mirror Node.js core diagnostics_channel behaviour: for native Promise
+          // instances, chain normally (safe since there is no subclass API to
+          // preserve). For Promise subclasses and other thenables, side-chain the
+          // callbacks for event publishing and return the original so that any
+          // subclass-specific methods (e.g. APIPromise.withResponse()) remain
+          // accessible to the caller.
+          if (promise instanceof Promise && promise.constructor === Promise) {
+            return promise.then(
+              result => {
+                __apm$ctx.result = result;
+                ${iterPatch}
+                ${channelVariable}.asyncStart.publish(__apm$ctx);
+                ${channelVariable}.asyncEnd.publish(__apm$ctx);
+                return __apm$ctx.result;
+              },
+              err => {
+                __apm$ctx.error = err;
+                ${channelVariable}.error.publish(__apm$ctx);
+                ${channelVariable}.asyncStart.publish(__apm$ctx);
+                ${channelVariable}.asyncEnd.publish(__apm$ctx);
+                throw err;
+              }
+            );
+          }
+          promise.then(
+            result => {
+              __apm$ctx.result = result;
+              ${iterPatch}
+              ${channelVariable}.asyncStart.publish(__apm$ctx);
+              ${channelVariable}.asyncEnd.publish(__apm$ctx);
+            },
+            err => {
+              __apm$ctx.error = err;
+              ${channelVariable}.error.publish(__apm$ctx);
+              ${channelVariable}.asyncStart.publish(__apm$ctx);
+              ${channelVariable}.asyncEnd.publish(__apm$ctx);
+            }
+          );
+          return promise;
+        } catch (err) {
+          __apm$ctx.error = err;
+          ${channelVariable}.error.publish(__apm$ctx);
+          throw err;
+        } finally {
+          __apm$ctx.self ??= ${selfExpression(state)};
+          ${channelVariable}.end.publish(__apm$ctx);
+        }
+      });
+    }
+  `);
+	}
+	/**
+	* Builds the wrapper AST for a synchronous function.
+	*
+	* Uses `runStores` for context propagation and publishes `error` channel events
+	* on throw. The result is stored in `__apm$ctx.result` on success, and the
+	* wrapper returns whatever `__apm$ctx.result` holds after `end` publishes, so a
+	* subscriber's `end` handler can substitute the return value via `message.result`.
+	*
+	* @param {{ channelName: string }} state
+	* @param {import('estree').Node} node
+	* @returns {import('estree').Program} Parsed wrapper function program.
+	*/
+	function wrapSync(state, node, iterPatch = "") {
+		const { channelName } = state;
+		const channelVariable = formatChannelVariable(channelName);
+		return parse(`
+    function wrapper () {
+      if (!tr_ch_apm_hasSubscribers(${channelVariable})) return __apm$traced();
+
+      return ${channelVariable}.start.runStores(__apm$ctx, () => {
+        try {
+          __apm$ctx.result = __apm$traced();
+          ${iterPatch}
+        } catch (err) {
+          __apm$ctx.error = err;
+          ${channelVariable}.error.publish(__apm$ctx);
+          throw err;
+        } finally {
+         __apm$ctx.self ??= ${selfExpression(state)};
+          ${channelVariable}.end.publish(__apm$ctx);
+        }
+        return __apm$ctx.result;
+      });
+    }
+  `);
+	}
+	/**
+	* Injects a `:next` tracing channel declaration (for iterator method tracing) into
+	* the program body, inserting it immediately after the main channel declaration.
+	*
+	* @param {object} state
+	* @param {import('estree').Program} program
+	*/
+	function declareIteratorChannel(state, program) {
+		const { channelName, module: { name } } = state;
+		const iterChannelVariable = formatChannelVariable(channelName + ":next");
+		if (program.body.some((child) => child.declarations?.[0]?.id?.name === iterChannelVariable)) return;
+		const channelVariable = formatChannelVariable(channelName);
+		const index = program.body.findIndex((child) => child.declarations?.[0]?.id?.name === channelVariable);
+		const code = `const ${iterChannelVariable} = tr_ch_apm_tracingChannel("orchestrion:${name}:${channelName}:next")`;
+		program.body.splice(index + 1, 0, parse(code).body[0]);
+	}
+	/**
+	* Generates the iterator-patching code string for injection into an existing
+	* wrapper. Patches `next`, `throw`, and `return` on the iterator held in
+	* `__apm$ctx.result`, publishing to the `:next` tracing channel via
+	* `traceSync` or `tracePromise` depending on `returnKind`.
+	*
+	* @param {object} state
+	* @param {'Iterator'|'AsyncIterator'} returnKind
+	* @param {import('estree').Program} program
+	* @returns {string}
+	*/
+	function generateIterPatch(state, returnKind, program) {
+		const { channelName } = state;
+		const traceMethod = returnKind === "Iterator" ? "traceSync" : "tracePromise";
+		const iterChannelVariable = formatChannelVariable(channelName + ":next");
+		declareIteratorChannel(state, program);
+		return `
+    const __apm$iter = __apm$ctx.result;
+    if (__apm$iter != null && typeof __apm$iter.next === 'function') {
+      const __apm$patchIter = function (method) {
+        const __apm$orig = __apm$iter[method];
+        if (typeof __apm$orig !== 'function') return;
+        __apm$iter[method] = function () {
+          const __apm$iterArgs = Array.prototype.slice.call(arguments);
+          if (!tr_ch_apm_hasSubscribers(${iterChannelVariable})) return __apm$orig.apply(this, __apm$iterArgs);
+          __apm$ctx.method = method;
+          __apm$ctx.arguments = __apm$iterArgs;
+          return ${iterChannelVariable}.${traceMethod}(__apm$orig, __apm$ctx, this, ...__apm$iterArgs);
+        };
+      };
+      __apm$patchIter('next');
+      __apm$patchIter('throw');
+      __apm$patchIter('return');
+    }
+  `;
+	}
+}));
+require_transforms();
+
+var c = {};
+
+// ../../node_modules/.pnpm/@apm-js-collab+code-transformer@0.19.0/node_modules/@apm-js-collab/code-transformer/lib/transformer.js
+var require_transformer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	init_classPrivateMethodInitSpec();
+	init_classPrivateFieldInitSpec();
+	init_classPrivateFieldSet2();
+	init_classPrivateFieldGet2();
+	const esquery = (c$3.v ?? {});
+	const { parse } = (c$2.v ?? {});
+	const { generate } = (c$1.v ?? {});
+	const transforms = require_transforms();
+	let SourceMapConsumer;
+	let SourceMapGenerator;
+	var _moduleName = /* @__PURE__ */ new WeakMap();
+	var _version = /* @__PURE__ */ new WeakMap();
+	var _filePath = /* @__PURE__ */ new WeakMap();
+	var _configs = /* @__PURE__ */ new WeakMap();
+	var _dcModule = /* @__PURE__ */ new WeakMap();
+	var _customTransforms = /* @__PURE__ */ new WeakMap();
+	var _Transformer_brand = /* @__PURE__ */ new WeakSet();
+	/**
+	* Applies a set of instrumentation configs to JavaScript source code by parsing
+	* it into an AST, locating the target functions via esquery selectors, injecting
+	* diagnostics_channel tracing wrappers, and regenerating the source.
+	*/
+	var Transformer = class {
+		/**
+		* @param {string} moduleName - The npm package name being instrumented.
+		* @param {string} version - The installed semver version string.
+		* @param {string} filePath - The relative file path within the package.
+		* @param {object[]} configs - Instrumentation configuration objects for this file.
+		* @param {string} dcModule - The diagnostics_channel module specifier to inject.
+		* @param {Record<string, Function>} [customTransforms] - Optional custom operator overrides.
+		*/
+		constructor(moduleName, version, filePath, configs, dcModule, customTransforms = {}) {
+			_classPrivateMethodInitSpec(this, _Transformer_brand);
+			_classPrivateFieldInitSpec(this, _moduleName, null);
+			_classPrivateFieldInitSpec(this, _version, null);
+			_classPrivateFieldInitSpec(this, _filePath, null);
+			_classPrivateFieldInitSpec(this, _configs, []);
+			_classPrivateFieldInitSpec(this, _dcModule, null);
+			_classPrivateFieldInitSpec(this, _customTransforms, {});
+			_classPrivateFieldSet2(_moduleName, this, moduleName);
+			_classPrivateFieldSet2(_version, this, version);
+			_classPrivateFieldSet2(_filePath, this, filePath);
+			_classPrivateFieldSet2(_configs, this, configs);
+			_classPrivateFieldSet2(_dcModule, this, dcModule);
+			_classPrivateFieldSet2(_customTransforms, this, customTransforms);
+		}
+		/** No-op — freeing resources is not needed for the JavaScript implementation. */
+		free() {}
+		/**
+		* The npm package name being instrumented.
+		*
+		* @returns {string}
+		*/
+		get moduleName() {
+			return _classPrivateFieldGet2(_moduleName, this);
+		}
+		/**
+		* The relative file path within the npm package being instrumented.
+		*
+		* @returns {string}
+		*/
+		get filePath() {
+			return _classPrivateFieldGet2(_filePath, this);
+		}
+		/**
+		* Instruments `code` by injecting diagnostics_channel tracing around the
+		* target functions defined by this transformer's configs.
+		*
+		* @param {string|Buffer} code - Original JavaScript source, or a Buffer containing UTF-8 source.
+		* @param {'esm'|'cjs'|'unknown'} moduleType - Whether the source is an ES module or CommonJS.
+		* @param {string|object|null} [sourcemap] - Existing source map (raw string or object) to chain from.
+		* @param {object} [options]
+		* @param {string} [options.sourceFile] - Path of the file being transformed, used as the source
+		*   name in the generated source map. Defaults to `<moduleName>/<filePath>`.
+		* @returns {{ code: string, map?: string }}
+		*   The transformed source and an optional updated source map.
+		* @throws {Error} If no injection points are found for any config.
+		*/
+		transform(code, moduleType, sourcemap, options) {
+			const sourceFile = options?.sourceFile || `${_classPrivateFieldGet2(_moduleName, this)}/${_classPrivateFieldGet2(_filePath, this)}`;
+			if (Buffer.isBuffer(code)) code = code.toString();
+			if (!code) return { code };
+			let ast;
+			let aliases = {};
+			let injectionCount = 0;
+			const mergedTransforms = {
+				...transforms,
+				..._classPrivateFieldGet2(_customTransforms, this),
+				defaults: { ...transforms }
+			};
+			for (const config of _classPrivateFieldGet2(_configs, this)) {
+				const { astQuery, functionQuery = {} } = config;
+				if (!ast) {
+					const options = {
+						loc: true,
+						ranges: true,
+						raw: true,
+						module: moduleType === "esm"
+					};
+					try {
+						ast = parse(code, options);
+					} catch {
+						ast = parse(code, {
+							...options,
+							module: !options.module
+						});
+					}
+					if (moduleType === "esm") aliases = _assertClassBrand(_Transformer_brand, this, _collectExportAliases).call(this, ast);
+				}
+				const resolvedFunctionQuery = _assertClassBrand(_Transformer_brand, this, _resolveExportAlias).call(this, functionQuery, aliases);
+				const query = astQuery || _assertClassBrand(_Transformer_brand, this, _fromFunctionQuery).call(this, resolvedFunctionQuery);
+				const state = {
+					...config,
+					dcModule: _classPrivateFieldGet2(_dcModule, this),
+					moduleType,
+					moduleVersion: _classPrivateFieldGet2(_version, this),
+					functionQuery: resolvedFunctionQuery,
+					transforms: mergedTransforms
+				};
+				state.operator = _assertClassBrand(_Transformer_brand, this, _getOperator).call(this, state);
+				esquery.traverse(ast, esquery.parse(query), (...args) => {
+					injectionCount++;
+					_assertClassBrand(_Transformer_brand, this, _visit).call(this, state, ...args);
+				});
+			}
+			if (injectionCount === 0 && _classPrivateFieldGet2(_configs, this).length > 0) {
+				const names = _classPrivateFieldGet2(_configs, this).map(({ astQuery, functionQuery = {} }) => {
+					if (astQuery) return astQuery;
+					const resolvedQuery = _assertClassBrand(_Transformer_brand, this, _resolveExportAlias).call(this, functionQuery, aliases);
+					const queryName = (q) => q.methodName || q.privateMethodName || q.functionName || q.expressionName || "constructor";
+					const originalName = queryName(functionQuery);
+					const originalAlias = functionQuery.className || functionQuery.functionName || functionQuery.expressionName;
+					const resolvedAlias = resolvedQuery.className || resolvedQuery.functionName || resolvedQuery.expressionName;
+					if (originalAlias && originalAlias !== resolvedAlias) return `${originalAlias} (local name: ${resolvedAlias})`;
+					return originalName;
+				});
+				throw new Error(`Failed to find injection points for: ${JSON.stringify(names)}`);
+			}
+			if (ast) {
+				SourceMapConsumer ?? (SourceMapConsumer = (c.v ?? {}).SourceMapConsumer);
+				SourceMapGenerator ?? (SourceMapGenerator = (c.v ?? {}).SourceMapGenerator);
+				const generator = new SourceMapGenerator({ file: sourceFile });
+				generator.setSourceContent(sourceFile, code);
+				const generatedCode = generate(ast, { sourceMap: generator });
+				if (sourcemap) generator.applySourceMap(new SourceMapConsumer(sourcemap), sourceFile);
+				return {
+					code: generatedCode,
+					map: generator.toString()
+				};
+			}
+			return { code };
+		}
+	};
+	/**
+	* Visitor called for each AST node that matches a config's query.
+	* Handles index-based filtering and delegates to the appropriate transform.
+	*
+	* @param {object} state - Merged config + runtime state for this traversal.
+	* @param {...unknown} args - `(node, parent, ancestry)` from esquery traverse.
+	*/
+	function _visit(state, ...args) {
+		const transform = typeof state.transform === "function" ? state.transform : state.transforms[state.operator];
+		const { index = 0 } = state.functionQuery;
+		const [node] = args;
+		const type = node.init?.type || node.type;
+		if (type !== "ClassDeclaration" && type !== "ClassExpression") {
+			if (node.type === "VariableDeclarator") return;
+			state.functionIndex = ++state.functionIndex || 0;
+			if (index !== null && index !== state.functionIndex) return;
+		}
+		transform(state, ...args);
+	}
+	/**
+	* Resolves the operator name (transform function key) for a config.
+	*
+	* If the config has an explicit `transform` name it is used directly;
+	* otherwise the operator is derived from the `kind` field of `functionQuery`.
+	*
+	* @param {{ transform?: string, functionQuery: { kind?: string } }} state
+	* @returns {string} Operator name, e.g. `'tracePromise'`.
+	*/
+	function _getOperator({ transform, functionQuery: { kind } }) {
+		if (typeof transform === "string") return transform;
+		switch (kind) {
+			case "Async": return "tracePromise";
+			case "Auto": return "traceAuto";
+			case "Callback": return "traceCallback";
+			case "Sync": return "traceSync";
+			default: return "traceSync";
+		}
+	}
+	/**
+	* Collects a map of exported name → local name from `export { local as exported }`
+	* declarations so that instrumentation configs that reference export names can be
+	* resolved to local identifiers.
+	*
+	* @param {import('estree').Program} ast
+	* @returns {Record<string, string>} Map of exported name to local name.
+	*/
+	function _collectExportAliases(ast) {
+		const aliases = {};
+		for (const node of ast.body) if (node.type === "ExportNamedDeclaration" && !node.source) {
+			for (const spec of node.specifiers) if (spec.exported && spec.local) {
+				const exportedName = spec.exported.name ?? spec.exported.value;
+				const localName = spec.local.name ?? spec.local.value;
+				if (exportedName && localName) aliases[exportedName] = localName;
+			}
+		}
+		return aliases;
+	}
+	/**
+	* If `functionQuery.isExportAlias` is set, replaces the exported identifier in
+	* `functionQuery` with the corresponding local name from `aliases`.
+	*
+	* @param {object} functionQuery
+	* @param {Record<string, string>} aliases - Map produced by {@link #collectExportAliases}.
+	* @returns {object} Resolved function query (may be the original object if unchanged).
+	*/
+	function _resolveExportAlias(functionQuery, aliases) {
+		if (!functionQuery.isExportAlias) return functionQuery;
+		const { functionName, expressionName, className } = functionQuery;
+		if (functionName && aliases[functionName]) return {
+			...functionQuery,
+			functionName: aliases[functionName]
+		};
+		if (expressionName && aliases[expressionName]) return {
+			...functionQuery,
+			expressionName: aliases[expressionName]
+		};
+		if (className && aliases[className]) return {
+			...functionQuery,
+			className: aliases[className]
+		};
+		return functionQuery;
+	}
+	/**
+	* Builds a comma-separated esquery selector string from a `functionQuery` descriptor.
+	*
+	* Handles class methods, standalone functions, and expression assignments, producing
+	* multiple selector alternatives joined with `, `.
+	*
+	* @param {object} functionQuery
+	* @param {string} [functionQuery.className]
+	* @param {string} [functionQuery.methodName]
+	* @param {string} [functionQuery.privateMethodName]
+	* @param {string} [functionQuery.functionName]
+	* @param {string} [functionQuery.expressionName]
+	* @returns {string} esquery selector.
+	*/
+	function _fromFunctionQuery(functionQuery) {
+		const { functionName, expressionName, className, objectName, propertyName } = functionQuery;
+		const type = functionQuery.privateMethodName ? "PrivateIdentifier" : "Identifier";
+		const queries = [];
+		let method = functionQuery.methodName || functionQuery.privateMethodName;
+		if (className) {
+			method ?? (method = "constructor");
+			queries.push(`[id.name="${className}"]`, `[id.name="${className}"] > ClassExpression`, `[id.name="${className}"] > ClassBody > [key.name="${method}"][key.type=${type}] > [async]`, `[id.name="${className}"] > ClassExpression > ClassBody > [key.name="${method}"][key.type=${type}] > [async]`);
+		} else if (method) queries.push(`ClassBody > [key.name="${method}"][key.type=${type}] > [async]`, `Property[key.name="${method}"][key.type=${type}] > [async]`);
+		if (functionName) queries.push(`FunctionDeclaration[id.name="${functionName}"][async]`);
+		else if (expressionName) queries.push(`FunctionExpression[id.name="${expressionName}"][async]`, `ArrowFunctionExpression[id.name="${expressionName}"][async]`, `VariableDeclarator[id.name="${expressionName}"] > FunctionExpression[async]`, `VariableDeclarator[id.name="${expressionName}"] > ArrowFunctionExpression[async]`, `AssignmentExpression[left.property.name="${expressionName}"] > FunctionExpression[async]`, `AssignmentExpression[left.property.name="${expressionName}"] > ArrowFunctionExpression[async]`, `AssignmentExpression[left.name="${expressionName}"] > FunctionExpression[async]`, `AssignmentExpression[left.name="${expressionName}"] > ArrowFunctionExpression[async]`);
+		if (objectName || propertyName) {
+			if (!objectName || !propertyName) throw new Error(`functionQuery: 'objectName' and 'propertyName' must be used together (got objectName=${objectName}, propertyName=${propertyName})`);
+			const objectSelector = objectName === "this" ? "left.object.type=ThisExpression" : `left.object.name="${objectName}"`;
+			queries.push(`AssignmentExpression[${objectSelector}][left.property.name="${propertyName}"] > [async]`);
+		}
+		return queries.join(", ");
+	}
+	module.exports = { Transformer };
+}));
+require_transformer();
+
+// ../../node_modules/.pnpm/@apm-js-collab+code-transformer@0.19.0/node_modules/@apm-js-collab/code-transformer/lib/matcher.js
+var require_matcher = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	init_classPrivateFieldInitSpec();
+	init_classPrivateFieldSet2();
+	init_classPrivateFieldGet2();
+	const semifies = require_semifies();
+	const { Transformer } = require_transformer();
+	var _configs = /* @__PURE__ */ new WeakMap();
+	var _dcModule = /* @__PURE__ */ new WeakMap();
+	var _transformers = /* @__PURE__ */ new WeakMap();
+	var _customTransforms = /* @__PURE__ */ new WeakMap();
+	/**
+	* Matches instrumentation configs against a given module/file/version triple and
+	* returns a cached {@link Transformer} for matching configs.
+	*/
+	var InstrumentationMatcher = class {
+		/**
+		* @param {object[]} configs - Array of instrumentation configuration objects.
+		* @param {string} [dcModule] - The diagnostics_channel module specifier to inject.
+		*   Defaults to `'diagnostics_channel'`.
+		*/
+		constructor(configs, dcModule) {
+			_classPrivateFieldInitSpec(this, _configs, []);
+			_classPrivateFieldInitSpec(this, _dcModule, null);
+			_classPrivateFieldInitSpec(this, _transformers, {});
+			_classPrivateFieldInitSpec(this, _customTransforms, {});
+			_classPrivateFieldSet2(_configs, this, configs);
+			_classPrivateFieldSet2(_dcModule, this, dcModule || "diagnostics_channel");
+		}
+		/** Releases all cached transformers, freeing any associated resources. */
+		free() {
+			_classPrivateFieldSet2(_transformers, this, {});
+		}
+		/**
+		* Registers a custom transform function under the given operator name.
+		*
+		* Custom transforms override built-in ones of the same name everywhere they
+		* are dispatched: when an instrumentation config references the name via
+		* `transform`, when it is selected via `functionQuery.kind`, and when one
+		* transform invokes another internally (e.g. `tracingChannelDeclaration`
+		* calling `tracingChannelImport`).
+		*
+		* @param {string} name - Operator name (e.g. `'traceSync'`).
+		* @param {Function} fn - Transform function `(state, node, parent, ancestry) => void`.
+		*/
+		addTransform(name, fn) {
+			_classPrivateFieldGet2(_customTransforms, this)[name] = fn;
+		}
+		/**
+		* Returns a {@link Transformer} for the given module/file/version, or `undefined`
+		* if no registered config matches.
+		*
+		* Results are cached by a `moduleName/filePath@version` key.
+		*
+		* @param {string} moduleName - The npm package name (e.g. `'express'`).
+		* @param {string} version - The installed semver version string.
+		* @param {string} filePath - The relative file path within the package.
+		* @returns {import('./transformer').Transformer|undefined}
+		*/
+		getTransformer(moduleName, version, filePath) {
+			filePath = filePath.replace(/\\/g, "/");
+			const id = `${moduleName}/${filePath}@${version}`;
+			if (_classPrivateFieldGet2(_transformers, this)[id]) return _classPrivateFieldGet2(_transformers, this)[id];
+			const configs = _classPrivateFieldGet2(_configs, this).filter(({ module: mod }) => mod.name === moduleName && (typeof mod.filePath === "string" ? mod.filePath === filePath : mod.filePath.test(filePath)) && semifies(version, mod.versionRange));
+			if (configs.length === 0) return;
+			_classPrivateFieldGet2(_transformers, this)[id] = new Transformer(moduleName, version, filePath, configs, _classPrivateFieldGet2(_dcModule, this), _classPrivateFieldGet2(_customTransforms, this));
+			return _classPrivateFieldGet2(_transformers, this)[id];
+		}
+	};
+	module.exports = { InstrumentationMatcher };
+}));
+require_matcher();
+
+// ../../node_modules/.pnpm/@apm-js-collab+code-transformer@0.19.0/node_modules/@apm-js-collab/code-transformer/lib/index.js
+var require_lib = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { InstrumentationMatcher } = require_matcher();
+	/**
+	* Creates a new {@link InstrumentationMatcher} from the given instrumentation configs.
+	*
+	* @param {object[]} configs - Instrumentation configuration objects.
+	* @param {string} [dcModule] - The diagnostics_channel module specifier to use for imports.
+	*   Deprecated: pass `dcModule` via each config's `dcModule` field instead.
+	* @returns {InstrumentationMatcher}
+	*/
+	function create(configs, dcModule) {
+		return new InstrumentationMatcher(configs, dcModule);
+	}
+	module.exports = { create };
+}));
+require_lib();
+
+// ../../node_modules/.pnpm/@apm-js-collab+code-transformer@0.19.0/node_modules/@apm-js-collab/code-transformer/index.js
+var require_code_transformer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = require_lib();
+}));
+require_code_transformer();
+
+// ../../node_modules/.pnpm/module-details-from-path@1.0.4/node_modules/module-details-from-path/index.js
+var require_module_details_from_path = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var sep = path__default.sep;
+	module.exports = function(file) {
+		var segments = file.split(sep);
+		var index = segments.lastIndexOf("node_modules");
+		if (index === -1) return;
+		if (!segments[index + 1]) return;
+		var scoped = segments[index + 1][0] === "@";
+		var name = scoped ? segments[index + 1] + "/" + segments[index + 2] : segments[index + 1];
+		var offset = scoped ? 3 : 2;
+		var basedir = "";
+		var lastBaseDirSegmentIndex = index + offset - 1;
+		for (var i = 0; i <= lastBaseDirSegmentIndex; i++) if (i === lastBaseDirSegmentIndex) basedir += segments[i];
+		else basedir += segments[i] + sep;
+		var path = "";
+		var lastSegmentIndex = segments.length - 1;
+		for (var i2 = index + offset; i2 <= lastSegmentIndex; i2++) if (i2 === lastSegmentIndex) path += segments[i2];
+		else path += segments[i2] + sep;
+		return {
+			name,
+			basedir,
+			path
+		};
+	};
+}));
+require_module_details_from_path();
+
+// ../../node_modules/.pnpm/@apm-js-collab+tracing-hooks@0.14.0_supports-color@7.2.0/node_modules/@apm-js-collab/tracing-hooks/lib/get-package-version.js
+var require_get_package_version = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { readFileSync } = fs__default;
+	const { join } = path__default;
+	const packageVersions = /* @__PURE__ */ new Map();
+	/**
+	* Retrieves the version of a package from its package.json file.
+	* If the package.json file cannot be read, it defaults to the Node.js version.
+	* @param {string} baseDir - The base directory where the package.json file is located.
+	* @returns {string} The version of the package or the Node.js version if the package.json cannot be read.
+	*/
+	function getPackageVersion(baseDir) {
+		if (packageVersions.has(baseDir)) return packageVersions.get(baseDir);
+		try {
+			const packageJsonPath = join(baseDir, "package.json");
+			const jsonFile = readFileSync(packageJsonPath);
+			const { version } = JSON.parse(jsonFile);
+			packageVersions.set(baseDir, version);
+			return version;
+		} catch {
+			return process.version.slice(1);
+		}
+	}
+	module.exports = getPackageVersion;
+}));
+require_get_package_version();
+
+// ../../node_modules/.pnpm/@apm-js-collab+tracing-hooks@0.14.0_supports-color@7.2.0/node_modules/@apm-js-collab/tracing-hooks/lib/diagnostics.js
+var require_diagnostics = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	let diagnosticsHook;
+	function setDiagnosticsHook(hook) {
+		diagnosticsHook = hook;
+	}
+	function emitDiagnostics(diag) {
+		if (diagnosticsHook) diagnosticsHook(diag);
+	}
+	module.exports = {
+		setDiagnosticsHook,
+		emitDiagnostics
+	};
+}));
+require_diagnostics();
+
+// src/debug.ts
+var debug_exports = /* @__PURE__ */ __exportAll({ default: () => createDebug });
+function createDebug(namespace) {
+	return (...args) => {
+		if (debug$1.isEnabled()) debug$1.log(`[${namespace}]`, format(...args));
+	};
+}
+var init_debug = __esmMin((() => {}));
+init_debug();
+
+// \0debug-shim
+var require__debug_shim = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = (init_debug(), __toCommonJS(debug_exports)).default;
+}));
+require__debug_shim();
+
+// ../../node_modules/.pnpm/@apm-js-collab+tracing-hooks@0.14.0_supports-color@7.2.0/node_modules/@apm-js-collab/tracing-hooks/index.js
+var require_tracing_hooks = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { create } = require_code_transformer();
+	const Module = __sentryRequire_module__default;
+	const parse = require_module_details_from_path();
+	const { pathToFileURL } = require$$5$1;
+	const getPackageVersion = require_get_package_version();
+	const { emitDiagnostics } = require_diagnostics();
+	const debug = require__debug_shim()("@apm-js-collab/tracing-hooks:module-patch");
+	var ModulePatch = class {
+		constructor({ instrumentations = [] } = {}) {
+			this.packages = new Set(instrumentations.map((i) => i.module.name));
+			this.instrumentator = create(instrumentations);
+			this.compile = Module.prototype._compile;
+		}
+		/**
+		* Patches the Node.js module class method that is responsible for compiling code.
+		* If a module is found that has an instrumentator, it will transform the code before compiling it
+		* with tracing channel methods.
+		*/
+		patch() {
+			const self = this;
+			Module.prototype._compile = function wrappedCompile(...args) {
+				const [content, filename] = args;
+				const resolvedModule = parse(filename);
+				if (resolvedModule && self.packages.has(resolvedModule.name)) {
+					debug("found resolved module, checking if there is a transformer %s", filename);
+					const version = getPackageVersion(resolvedModule.basedir, resolvedModule.name);
+					const transformer = self.instrumentator.getTransformer(resolvedModule.name, version, resolvedModule.path);
+					if (transformer) {
+						debug("transforming file %s", filename);
+						try {
+							args[0] = transformer.transform(content, "cjs")?.code;
+							emitDiagnostics({
+								url: pathToFileURL(filename).href,
+								moduleName: transformer.moduleName
+							});
+							if ((() => {
+								try {
+									return process.env.TRACING_DUMP;
+								} catch {
+									return;
+								}
+							})()) dump(args[0], filename);
+						} catch (error) {
+							debug("Error transforming module %s: %o", filename, error);
+							emitDiagnostics({
+								url: pathToFileURL(filename).href,
+								moduleName: transformer.moduleName,
+								error
+							});
+						} finally {
+							transformer.free();
+						}
+					}
+				}
+				return self.compile.apply(this, args);
+			};
+		}
+		/**
+		* Restores the original Module.prototype._compile method
+		* **Note**: This is intended to be used in testing only.
+		*/
+		unpatch() {
+			Module.prototype._compile = this.compile;
+		}
+	};
+	function dump(code, filename) {
+		const os = os__default$1;
+		const path = path__default;
+		const fs = fs__default;
+		/* c8 ignore next */
+		const base = process.env.TRACING_DUMP_DIR ?? os.tmpdir();
+		const dirname = path.dirname(filename);
+		const basename = path.basename(filename);
+		const targetDir = path.join(base, dirname.slice(path.parse(dirname).root.length));
+		const targetFile = path.join(targetDir, basename);
+		debug("Dumping patched code to: %s", targetFile);
+		fs.mkdirSync(targetDir, { recursive: true });
+		fs.writeFileSync(targetFile, code);
+	}
+	module.exports = ModulePatch;
+}));
+require_tracing_hooks();
+
+// ../../node_modules/.pnpm/@apm-js-collab+tracing-hooks@0.14.0_supports-color@7.2.0/node_modules/@apm-js-collab/tracing-hooks/hook.mjs
+var import__debug_shim = /* @__PURE__ */ __toESM(require__debug_shim(), 1);
+var import_code_transformer = require_code_transformer();
+var import_module_details_from_path = /* @__PURE__ */ __toESM(require_module_details_from_path(), 1);
+var import_get_package_version = /* @__PURE__ */ __toESM(require_get_package_version(), 1);
+var import_diagnostics$1 = require_diagnostics();
+const debug = (0, import__debug_shim.default)("@apm-js-collab/tracing-hooks:esm-hook");
+let transformers = null;
+let packages = null;
+let instrumentator = null;
+let emit = import_diagnostics$1.emitDiagnostics;
+/**
+* Creates a MessagePort that forwards diagnostics posted by the `Module.register`
+* loader thread to the hook set via `setDiagnosticsHook` on this thread. Pass the
+* returned port to `Module.register` in both `data.diagnosticsPort` and
+* `transferList`.
+*/
+function createDiagnosticsPort() {
+	const { port1, port2 } = new MessageChannel();
+	port1.on("message", import_diagnostics$1.emitDiagnostics);
+	port1.unref();
+	return port2;
+}
+function initializeSync(data = {}) {
+	const instrumentations = data?.instrumentations || [];
+	instrumentator = (0, import_code_transformer.create)(instrumentations);
+	packages = new Set(instrumentations.map((i) => i.module.name));
+	transformers = /* @__PURE__ */ new Map();
+	emit = data?.diagnosticsPort ? createPortEmitter(data.diagnosticsPort) : import_diagnostics$1.emitDiagnostics;
+}
+function createPortEmitter(port) {
+	return (diag) => {
+		try {
+			const error = diag.error === void 0 || diag.error instanceof Error ? diag.error : new Error(String(diag.error));
+			port.postMessage({
+				...diag,
+				error
+			});
+		} catch (err) {
+			debug("failed to post diagnostics for %s: %o", diag.url, err);
+		}
+	};
+}
+function resolveFromURL(url) {
+	if (!url.url.startsWith("file:")) return url;
+	const resolvedModule = (0, import_module_details_from_path.default)(fileURLToPath(url.url));
+	if (resolvedModule && packages.has(resolvedModule.name)) {
+		const path = resolvedModule.basedir;
+		const version = (0, import_get_package_version.default)(path);
+		const transformer = instrumentator.getTransformer(resolvedModule.name, version, resolvedModule.path);
+		if (transformer) transformers.set(url.url, transformer);
+	}
+	return url;
+}
+function resolveSync(specifier, context, nextResolve) {
+	return resolveFromURL(nextResolve(specifier, context));
+}
+function loadSync(url, context, nextLoad) {
+	const result = nextLoad(url, context);
+	if (transformers.has(url) === false) return result;
+	if (result.format === "commonjs") {
+		const parsedUrl = new URL(result.responseURL ?? url);
+		result.source ?? (result.source = readFileSync$1(parsedUrl));
+	}
+	return loadResult(url, result);
+}
+function loadResult(url, result) {
+	const code = result.source;
+	if (code) {
+		const transformer = transformers.get(url);
+		if (isJSON(url, result.format)) {
+			debug("skipping json module %s", url);
+			transformer.free();
+			transformers.delete(url);
+			return result;
+		}
+		try {
+			const source = typeof code === "string" ? code : Buffer.from(code).toString("utf8");
+			const moduleType = result.format === "module" ? "esm" : result.format === "commonjs" ? "cjs" : unlabeledModuleType(url, source);
+			result.source = transformer.transform(source, moduleType)?.code;
+			result.shortCircuit = true;
+			emit({
+				url,
+				moduleName: transformer.moduleName
+			});
+		} catch (err) {
+			debug("Error transforming module %s: %o", url, err);
+			emit({
+				url,
+				moduleName: transformer.moduleName,
+				error: err
+			});
+		} finally {
+			transformer.free();
+		}
+	}
+	return result;
+}
+const jsonPath = /\.json([?#]|$)/;
+function isJSON(url, format) {
+	return format === "json" || jsonPath.test(url);
+}
+const esmSyntax = /(^|[\n;])\s*(import\s+|import\s*[{*'"]|export\b)/;
+function unlabeledModuleType(url, source) {
+	return declaredModuleType(url) ?? (esmSyntax.test(source) ? "esm" : "cjs");
+}
+function declaredModuleType(url) {
+	let file;
+	try {
+		file = fileURLToPath(url);
+	} catch {
+		return;
+	}
+	if (file.endsWith(".mjs") || file.endsWith(".mts")) return "esm";
+	if (file.endsWith(".cjs") || file.endsWith(".cts")) return "cjs";
+	const type = nearestPackageType(dirname$2(file));
+	return type === "module" ? "esm" : type === "commonjs" ? "cjs" : void 0;
+}
+const packageTypes = /* @__PURE__ */ new Map();
+function nearestPackageType(dir) {
+	if (packageTypes.has(dir)) return packageTypes.get(dir);
+	let type;
+	try {
+		type = JSON.parse(readFileSync$1(join(dir, "package.json"), "utf8")).type;
+	} catch {
+		const parent = dirname$2(dir);
+		if (parent !== dir) type = nearestPackageType(parent);
+	}
+	packageTypes.set(dir, type);
+	return type;
+}
+
+// src/register.ts
+var import_tracing_hooks = /* @__PURE__ */ __toESM(require_tracing_hooks());
+var import_diagnostics = require_diagnostics();
+const BUNDLING_DOCS_URL = "https://docs.sentry.io/platforms/javascript/guides/node/troubleshooting/";
+/** `Module.registerHooks` only became stable in Node 24.13 / 25.1. */
+function hasStableSyncModuleHooks(isDeno) {
+	if (isDeno) return true;
+	const { major = 0, minor = 0 } = parseSemver(process.versions.node ?? "0.0.0");
+	return major > 25 || major === 25 && minor >= 1 || major === 24 && minor >= 13;
+}
+/** `"type"` of the nearest `package.json`, keyed by the directory the lookup started in. */
+const packageTypeByDir = /* @__PURE__ */ new Map();
+function getPackageType(dir) {
+	if (packageTypeByDir.has(dir)) return packageTypeByDir.get(dir);
+	let type;
+	const packageJsonPath = join(dir, "package.json");
+	if (existsSync$1(packageJsonPath)) try {
+		type = JSON.parse(readFileSync$1(packageJsonPath, "utf8")).type;
+	} catch {
+		type = void 0;
+	}
+	else if (dirname$2(dir) !== dir) type = getPackageType(dirname$2(dir));
+	packageTypeByDir.set(dir, type);
+	return type;
+}
+/** The `format` Node would report for `url`, for the formats Deno leaves out. */
+function getMissingDenoFormat(url) {
+	if (url.endsWith(".json")) return "json";
+	if (url.endsWith(".mjs")) return "module";
+	if (url.startsWith("file:") && url.endsWith(".js") && getPackageType(dirname$2(fileURLToPath(url))) === "module") return "module";
+}
+/**
+* Deno's `nextLoad` reports no `format` for a `.json` file or an ES module, where Node reports
+* `'json'` or `'module'`. Without the format, Deno's CJS loader compiles JSON as JavaScript
+* (`SyntaxError: Unexpected token ':'`), and the transform treats an ES module as CommonJS and
+* injects a `require()` into it (`ReferenceError: require is not defined`). The format is restored
+* on the `nextLoad` result, so the transform sees it too. Only Deno needs this.
+*/
+function withDenoFormats(loadHook) {
+	return (url, context, nextLoad) => loadHook(url, context, (nextUrl, nextContext) => {
+		const result = nextLoad(nextUrl, nextContext);
+		if (result && result.format == null) {
+			const format = getMissingDenoFormat(nextUrl);
+			if (format) result.format = format;
+		}
+		return result;
+	});
+}
+/**
+* Emit an always-on warning. Unlike `debug.warn` (gated behind `debug: true`), this reaches every
+* user — otherwise a broken transform silently records no channel-based spans.
+*/
+function warn(message) {
+	consoleSandbox(() => {
+		console.warn(`[Sentry] ${message}`);
+	});
+}
+/** As {@link warn}, but appends the bundling/troubleshooting docs link for the build-fix cases. */
+function warnRuntimeUnavailable(message) {
+	warn(`${message} See ${BUNDLING_DOCS_URL}`);
+}
+let warnedTransformerUnavailable = false;
+const warnedModuleFailures = /* @__PURE__ */ new Set();
+/**
+* A module's transform threw. Two very different causes reach this callback, so distinguish them
+* instead of always blaming bundling — and always include the underlying error, so the message is
+* self-diagnosing rather than asserting a cause the reader can't check (`debug: true` still logs
+* the full error and stack).
+*
+* - The transform pipeline itself is gone → a bare `TypeError: <name> is not a function`. That is
+*   the fingerprint of a bundler inlining and tree-shaking `@sentry/server-runtime-injection`,
+*   which drops its vendored meriyah `parse` / astring `generate` (both module-level imports): it
+*   fails EVERY module the same way and is app-wide, with an actionable build fix. The identifier is
+*   NOT matched, because the same bundle renames it beyond recognition — esbuild deconflicts to
+*   `parse2`, rollup/vite to `parse$1`, and production minifiers to a short opaque `n` — so we match
+*   the *shape* (a bare `<ident> is not a function`) plus the fact that nothing was ever
+*   instrumented (a transformer that has already instrumented something is provably not stripped).
+* - Any other transform `TypeError` (e.g. `transform is not a function`, from a config whose
+*   operator is not registered at runtime — `transform` is a local dispatch, not a stripped import,
+*   so an unbundled install throws with its real, unmangled name) is not a bundling problem — even
+*   when it is the first module to load — so it gets a scoped message that points at reporting it,
+*   not changing the build. A member-expression failure (`x.y is not a function`) is likewise an
+*   ordinary per-module bug, not a stripped top-level binding, so the bare-identifier anchor
+*   excludes it.
+*/
+function warnTransformFailed(moduleName, error) {
+	const reason = error instanceof Error ? error.message : String(error);
+	const barePrimitiveMissing = /^[\w$]+ is not a function$/.test(reason);
+	const isolatedOperatorFailure = reason === "transform is not a function";
+	const nothingInstrumentedYet = (GLOBAL_OBJ.__SENTRY_ORCHESTRION__?.runtime?.length ?? 0) === 0;
+	if (!(barePrimitiveMissing && !isolatedOperatorFailure && nothingInstrumentedYet)) {
+		if (warnedModuleFailures.has(moduleName)) return;
+		warnedModuleFailures.add(moduleName);
+		warn(`Could not instrument \`${moduleName}\` (${reason}). Other instrumented dependencies are unaffected, so this is not a bundling problem. If \`${moduleName}\` should be traced, please report it.`);
+		return;
+	}
+	if (warnedTransformerUnavailable) return;
+	warnedTransformerUnavailable = true;
+	warnRuntimeUnavailable(`\`@sentry/server-runtime-injection\` was bundled into your application, so \`${moduleName}\` and any other instrumented dependency load uninstrumented (${reason}). Keep \`@sentry/server-runtime-injection\` external in your server bundle, or use the Sentry bundler plugin for build-time instrumentation.`);
+}
+/**
+* Records each module that a runtime hook transformed, and warns when a transform fails. Shared by
+* the Node and Deno hooks here and the Bun hook in `bun.ts`.
+*/
+function installDiagnosticsHook() {
+	(0, import_diagnostics.setDiagnosticsHook)(({ url, moduleName, error }) => {
+		if (error) {
+			if (error instanceof TypeError) warnTransformFailed(moduleName, error);
+			debug$1.warn(`[instrumentation] failed to inject diagnostics-channel into ${moduleName}:`, error);
+		} else {
+			var _GLOBAL_OBJ$__SENTRY_;
+			GLOBAL_OBJ.__SENTRY_ORCHESTRION__ = GLOBAL_OBJ.__SENTRY_ORCHESTRION__ || {};
+			GLOBAL_OBJ.__SENTRY_ORCHESTRION__.runtime = GLOBAL_OBJ.__SENTRY_ORCHESTRION__.runtime || [];
+			GLOBAL_OBJ.__SENTRY_ORCHESTRION__.runtime.push(moduleName);
+			((_GLOBAL_OBJ$__SENTRY_ = GLOBAL_OBJ.__SENTRY_ORCHESTRION__).runtimeFiles ?? (_GLOBAL_OBJ$__SENTRY_.runtimeFiles = {}))[moduleName] = url;
+			getClient()?.emit("orchestrion.module-injected", moduleName);
+		}
+	});
+}
+/**
+* Synchronously register the diagnostics-channel injection module hooks.
+*
+* This is the single source of truth for the registration logic. It is used by:
+* - `Sentry.init()` (the Node SDK calls it directly — that's why this module
+*   must be CJS-compatible / dual-built, so it can be `require()`d synchronously
+*   before the app's `import`s resolve), and
+* - `import-hook.mjs`, the side-effecting `--import` entry, which just calls it.
+*
+* Libraries imported *after* this call publish the `tracingChannel` events that
+* the channel-based integrations subscribe to.
+*/
+function registerDiagnosticsChannelInjection() {
+	const marker = GLOBAL_OBJ.__SENTRY_ORCHESTRION__ ?? (GLOBAL_OBJ.__SENTRY_ORCHESTRION__ = {});
+	if (marker.runtime || marker.runtimeUnavailable) return;
+	const globalAny = globalThis;
+	const stableSyncHooks = hasStableSyncModuleHooks(Boolean(globalAny.Deno));
+	const mod = __sentryRequire_module;
+	installDiagnosticsHook();
+	try {
+		if (typeof mod.registerHooks === "function" && stableSyncHooks) {
+			initializeSync({ instrumentations: SENTRY_RUNTIME_INSTRUMENTATIONS });
+			const filesLoadedByHook = /* @__PURE__ */ new Map();
+			const loadHook = globalAny.Deno ? withDenoFormats(loadSync) : loadSync;
+			mod.registerHooks({
+				resolve: resolveSync,
+				load: (url, context, nextLoad) => {
+					const result = loadHook(url, context, nextLoad);
+					const format = result?.format ?? context.format;
+					if ((format == null || format === "commonjs") && result?.shortCircuit === true && result?.source != null && url.startsWith("file:")) {
+						const sourceHash = createHash("sha256").update(result.source).digest("hex");
+						filesLoadedByHook.set(pathToFileURL(fileURLToPath(url)).href, sourceHash);
+					}
+					return result;
+				}
+			});
+			const prototype = mod.Module.prototype;
+			const originalCompile = prototype._compile;
+			new import_tracing_hooks.default({ instrumentations: SENTRY_RUNTIME_INSTRUMENTATIONS }).patch();
+			const patchedCompile = prototype._compile;
+			prototype._compile = function(content, filename, ...args) {
+				const url = pathToFileURL(filename).href;
+				const loadedSourceHash = filesLoadedByHook.get(url);
+				filesLoadedByHook.delete(url);
+				return (loadedSourceHash !== void 0 && loadedSourceHash === createHash("sha256").update(content).digest("hex") ? originalCompile : patchedCompile).call(this, content, filename, ...args);
+			};
+			debug$1.log("Registered diagnostics-channel injection via Module.registerHooks()");
+		} else if (typeof mod.register === "function" && !globalAny.Bun && !globalAny.Deno) {
+			const diagnosticsPort = createDiagnosticsPort();
+			let parentURL;
+			parentURL = import.meta.url;
+			let hookPath;
+			hookPath = join(dirname$2(fileURLToPath(import.meta.url)), "hook.js");
+			const hookFound = existsSync$1(hookPath);
+			if (!hookFound) debug$1.warn(`No orchestrion loader hook at ${hookPath}; falling back to the package specifier.`);
+			const hookSpecifier = hookFound ? pathToFileURL(hookPath).href : "@sentry/server-runtime-injection/hook";
+			mod.register(hookSpecifier, {
+				parentURL,
+				data: {
+					instrumentations: SENTRY_RUNTIME_INSTRUMENTATIONS,
+					diagnosticsPort
+				},
+				transferList: [diagnosticsPort]
+			});
+			new import_tracing_hooks.default({ instrumentations: SENTRY_RUNTIME_INSTRUMENTATIONS }).patch();
+			debug$1.log("Registered diagnostics-channel injection via Module.register()");
+		} else {
+			marker.runtimeUnavailable = true;
+			debug$1.warn("No available Node API to register diagnostics-channel injection hooks; skipping.");
+			return;
+		}
+	} catch (error) {
+		marker.runtimeUnavailable = true;
+		const reason = error instanceof Error ? error.message : String(error);
+		warnRuntimeUnavailable(error?.code === "ERR_MODULE_NOT_FOUND" ? `Channel-based integrations will not record spans: your deployment is missing a file from \`@sentry/server-runtime-injection\` (${reason}). Your build's file tracing left it out. Deploy the whole \`@sentry/server-runtime-injection\` package directory with your server.` : `Failed to register diagnostics-channel injection hooks (${reason}), so channel-based integrations will not record spans.`);
+		debug$1.warn("Diagnostics-channel injection registration error:", error);
+		return;
+	}
+	marker.runtime = marker.runtime || [];
+}
+
+// src/sdk/client.ts
+const DEFAULT_CLIENT_REPORT_FLUSH_INTERVAL_MS = 6e4;
+/** A client for using Sentry with Node & OpenTelemetry. */
+var NodeClient = class extends ServerRuntimeClient {
+	constructor(options) {
+		const serverName = options.includeServerName === false ? void 0 : options.serverName || global.process.env.SENTRY_NAME || os$1.hostname();
+		const clientOptions = {
+			...options,
+			platform: "node",
+			runtime: options.runtime || {
+				name: "node",
+				version: global.process.version
+			},
+			serverName
+		};
+		applySdkMetadata(clientOptions, "node");
+		debug$1.log(`Initializing Sentry: process: ${process.pid}, thread: ${isMainThread ? "main" : `worker-${threadId}`}.`);
+		super(clientOptions);
+		this._onExitFlushListener = () => {
+			this.emit("flush");
+		};
+		if (serverName) this.on("beforeCaptureLog", (log) => {
+			log.attributes = {
+				...log.attributes,
+				[zg]: serverName
+			};
+		});
+		process.on("beforeExit", this._onExitFlushListener);
+		_INTERNAL_setDeferSegmentSpanCapture(this);
+		registerPrepareSpanScope(this);
+		if ((typeof __SENTRY_CHANNEL_INJECTION__ === "undefined" || __SENTRY_CHANNEL_INJECTION__) && options.enableRuntimeChannelInjection !== false) registerDiagnosticsChannelInjection();
+	}
+	/** @inheritDoc */
+	init() {
+		if (this.getOptions().enableOpenTelemetrySetup) this.asyncLocalStorageLookup = setOpenTelemetryContextAsyncContextStrategy();
+		else this.asyncLocalStorageLookup = { asyncLocalStorage: setAsyncLocalStorageAsyncContextStrategy() };
+		super.init();
+	}
+	/** Get the OTEL tracer. */
+	get tracer() {
+		if (this._tracer) return this._tracer;
+		const name = "@sentry/node";
+		const version = SDK_VERSION$2;
+		const tracer = trace.getTracer(name, version);
+		this._tracer = tracer;
+		return tracer;
+	}
+	/** @inheritDoc */
+	async flush(timeout) {
+		await this.traceProvider?.forceFlush();
+		return super.flush(timeout);
+	}
+	/** @inheritDoc */
+	async close(timeout) {
+		if (this._clientReportInterval) clearInterval(this._clientReportInterval);
+		if (this._clientReportOnExitFlushListener) process.off("beforeExit", this._clientReportOnExitFlushListener);
+		if (this._onExitFlushListener) process.off("beforeExit", this._onExitFlushListener);
+		const allEventsSent = await super.close(timeout);
+		if (this.traceProvider) await this.traceProvider.shutdown();
+		return allEventsSent;
+	}
+	/**
+	* Will start tracking client reports for this client.
+	*
+	* NOTICE: This method will create an interval that is periodically called and attach a `process.on('beforeExit')`
+	* hook. To clean up these resources, call `.close()` when you no longer intend to use the client. Not doing so will
+	* result in a memory leak.
+	*/
+	startClientReportTracking() {
+		const clientOptions = this.getOptions();
+		if (clientOptions.sendClientReports) {
+			this._clientReportOnExitFlushListener = () => {
+				this._flushOutcomes();
+			};
+			this._clientReportInterval = setInterval(() => {
+				DEBUG_BUILD && debug$1.log("Flushing client reports based on interval.");
+				this._flushOutcomes();
+			}, clientOptions.clientReportFlushInterval ?? DEFAULT_CLIENT_REPORT_FLUSH_INTERVAL_MS).unref();
+			process.on("beforeExit", this._clientReportOnExitFlushListener);
+		}
+	}
+	/** @inheritDoc */
+	_setupIntegrations() {
+		_INTERNAL_clearAiProviderSkips();
+		super._setupIntegrations();
+	}
+};
+
+// src/otel/logger.ts
+/**
+* Setup the OTEL logger to use our own debug logger.
+*/
+function setupOpenTelemetryLogger() {
+	diag.disable();
+	diag.setLogger({
+		error: debug$1.error,
+		warn: debug$1.warn,
+		info: debug$1.log,
+		debug: debug$1.log,
+		verbose: debug$1.log
+	}, DiagLogLevel.DEBUG);
+}
+
+// src/sdk/initOtel.ts
+const OTEL_API_GLOBAL_KEY = Symbol.for("opentelemetry.js.api.1");
+/**
+* Registers the given tracer provider as the global tracer provider, recreating the OpenTelemetry
+* API registry when it pre-exists with a different `@opentelemetry/api` version.
+*
+* Some host runtimes (e.g. Neon Functions) pre-create the registry with their own API version.
+* `registerGlobal` requires an exact version match, so every registration through the SDK's copy
+* of `@opentelemetry/api` is rejected and tracing is silently disabled
+* (https://github.com/getsentry/sentry-javascript/issues/22338). This case is identified by a
+* failed registration with an empty `trace` slot: `registerGlobal` checks the slot before the
+* version, so an empty slot means the version gate rejected us and recreating the registry
+* clobbers no other tracer provider. If the slot is occupied (another provider registered first,
+* e.g. a second `Sentry.init()` call), the registry is left untouched and registration fails.
+*
+* Slots Sentry does not claim itself (e.g. `diag`, `metrics`) are carried over into the recreated
+* registry: reads resolve via a semver-compatibility check rather than the exact-match write gate,
+* so they keep working for the copy that registered them. `propagation` and `context` are not
+* carried over because Sentry registers its own right after this.
+*/
+function registerGlobalTracerProvider(provider) {
+	if (trace.setGlobalTracerProvider(provider)) return true;
+	const otelGlobal = globalThis;
+	const registry = otelGlobal[OTEL_API_GLOBAL_KEY];
+	if (registry && !registry.trace) {
+		DEBUG_BUILD && debug$1.warn("Replaced a pre-existing OpenTelemetry API registry that was created by a different @opentelemetry/api version and would have blocked tracing. If you want to manage OpenTelemetry yourself, set `enableOpenTelemetrySetup: false` in `Sentry.init()`.");
+		otelGlobal[OTEL_API_GLOBAL_KEY] = void 0;
+		if (!trace.setGlobalTracerProvider(provider)) return false;
+		const recreatedRegistry = otelGlobal[OTEL_API_GLOBAL_KEY];
+		if (recreatedRegistry) {
+			const { propagation: _propagation, context: _context, ...carriedOverSlots } = registry;
+			otelGlobal[OTEL_API_GLOBAL_KEY] = {
+				...carriedOverSlots,
+				...recreatedRegistry
+			};
+		}
+		return true;
+	}
+	return false;
+}
+/**
+* Initialize OpenTelemetry for Node.
+*/
+function initOpenTelemetry(client) {
+	if (client.getOptions().debug) setupOpenTelemetryLogger();
+	client.traceProvider = setupOtel();
+}
+/** Just exported for tests. */
+function setupOtel() {
+	const provider = new SentryTracerProvider();
+	if (!registerGlobalTracerProvider(provider)) {
+		DEBUG_BUILD && debug$1.warn("Could not register SentryTracerProvider because another OpenTelemetry tracer provider is already registered.");
+		return;
+	}
+	propagation.setGlobalPropagator(new SentryPropagator());
+	return provider;
+}
+
+// src/sdk/vercel.ts
+const HTTP_ON_SERVER_RESPONSE_FINISH = "http.server.response.finish";
+const REQUEST_END_TIMEOUT_MS = 2e3;
+let keepAliveClient;
+/**
+* Keeps Vercel Node.js functions alive until the SDK has sent the telemetry of each request.
+*
+* Vercel can suspend a function as soon as the response is sent, so buffered events, spans, logs and metrics
+* (and the timers that flush them) arrive late or never. When a response
+* finishes, we register one `waitUntil` that waits for the response to close and the request's root span to
+* end (2 seconds at most), and then flushes the client.
+*/
+function setupVercelKeepAlive(client) {
+	const isRegistered = !!keepAliveClient;
+	keepAliveClient = client;
+	if (isRegistered) return;
+	process.on("SIGTERM", async () => {
+		await keepAliveClient?.flush(200);
+	});
+	subscribe(HTTP_ON_SERVER_RESPONSE_FINISH, (message) => {
+		const { response } = message;
+		const requestContext = GLOBAL_OBJ[Symbol.for("@vercel/request-context")]?.get?.();
+		const client = keepAliveClient;
+		if (!client || !response || !requestContext?.waitUntil) return;
+		const activeSpan = getActiveSpan$2();
+		const rootSpan = activeSpan && getRootSpan(activeSpan);
+		requestContext.waitUntil(waitForRequestEnd(client, response, rootSpan, REQUEST_END_TIMEOUT_MS).then(() => client.flush(2e3)));
+	});
+}
+function waitForRequestEnd(client, response, rootSpan, timeout) {
+	return new Promise((resolve) => {
+		let responseClosed = false;
+		let rootSpanEnded = !rootSpan?.isRecording();
+		const done = () => {
+			clearTimeout(timer);
+			unsubscribe();
+			resolve();
+		};
+		const doneIfRequestEnded = () => {
+			if (responseClosed && rootSpanEnded) done();
+		};
+		const timer = safeUnref(setTimeout(done, timeout));
+		const unsubscribe = client.on("spanEnd", (span) => {
+			if (span === rootSpan) {
+				rootSpanEnded = true;
+				doneIfRequestEnded();
+			}
+		});
+		response.once("close", () => {
+			responseClosed = true;
+			doneIfRequestEnded();
+		});
+	});
+}
+
+/**
+* Initialize Sentry for Node, without any integrations added by default.
+*/
+function initWithoutDefaultIntegrations(options = {}) {
+	return _init(options, () => []);
+}
+/**
+* Internal initialization function.
+*/
+function _init(userOptions = {}, getDefaultIntegrationsImpl) {
+	if (!isMainThread$1 && !parentPort) return;
+	if (getEntryPointType() === "require") consoleSandbox(() => {
+		console.warn("[Sentry] Initializing the SDK via the Node `--require` flag is no longer supported, because Node re-runs `--require` preloads on its module loader thread. Use `--import` instead: `node --import ./instrument.js app.js`");
+	});
+	const options = captureOptionsSetByUser(userOptions);
+	applySdkMetadata(options, "node");
+	if (envToBool(options.debug ?? process.env.SENTRY_DEBUG)) {
+		if (DEBUG_BUILD) debug$1.enable();
+		else consoleSandbox(() => {
+			console.warn("[Sentry] Cannot initialize SDK with `debug` option using a non-debug bundle.");
+		});
+	}
+	const optionsWithResolvedTracing = {
+		...options,
+		tracesSampleRate: getTracesSampleRate(options.tracesSampleRate)
+	};
+	const defaultIntegrations = options.defaultIntegrations ?? getDefaultIntegrationsImpl(optionsWithResolvedTracing);
+	const clientOptions = getClientOptions({
+		...options,
+		defaultIntegrations
+	}, getDefaultIntegrationsImpl);
+	warnIfClientIsActive();
+	getCurrentScope().update(clientOptions.initialScope);
+	if (clientOptions.spotlight && !clientOptions.integrations.some(({ name }) => name === "Spotlight")) clientOptions.integrations.push(spotlightIntegration({ sidecarUrl: typeof clientOptions.spotlight === "string" ? clientOptions.spotlight : void 0 }));
+	const client = new NodeClient(clientOptions);
+	getCurrentScope().setClient(client);
+	client.init();
+	debug$1.log(`SDK initialized from ESM`);
+	client.startClientReportTracking();
+	updateScopeFromEnvVariables();
+	if (process.env.VERCEL) setupVercelKeepAlive(client);
+	if (clientOptions.enableOpenTelemetrySetup) initOpenTelemetry(client);
+	detectOrchestrionSetup();
+	return client;
+}
+function getClientOptions(options, getDefaultIntegrationsImpl) {
+	const release = getRelease(options.release);
+	const spotlight = getSpotlightConfig(options.spotlight);
+	const tracesSampleRate = getTracesSampleRate(options.tracesSampleRate);
+	const traceLifecycle = getTraceLifecycle(options.traceLifecycle);
+	const mergedOptions = {
+		...options,
+		dsn: options.dsn ?? process.env.SENTRY_DSN,
+		environment: options.environment ?? process.env.SENTRY_ENVIRONMENT,
+		sendClientReports: options.sendClientReports ?? true,
+		transport: options.transport ?? makeNodeTransport,
+		stackParser: stackParserFromStackParserOptions(options.stackParser || defaultStackParser),
+		release,
+		tracesSampleRate,
+		spotlight,
+		traceLifecycle,
+		enableOpenTelemetrySetup: options.enableOpenTelemetrySetup ?? false,
+		debug: envToBool(options.debug ?? process.env.SENTRY_DEBUG)
+	};
+	const integrations = options.integrations;
+	const defaultIntegrations = options.defaultIntegrations ?? getDefaultIntegrationsImpl(mergedOptions);
+	const resolvedIntegrations = getIntegrationsToSetup({
+		defaultIntegrations,
+		integrations
+	});
+	return {
+		...mergedOptions,
+		integrations: resolvedIntegrations
+	};
+}
+function getRelease(release) {
+	if (release !== void 0) return release;
+	const detectedRelease = getSentryRelease();
+	if (detectedRelease !== void 0) return detectedRelease;
+}
+function getTracesSampleRate(tracesSampleRate) {
+	if (tracesSampleRate !== void 0) return tracesSampleRate;
+	const sampleRateFromEnv = process.env.SENTRY_TRACES_SAMPLE_RATE;
+	if (!sampleRateFromEnv) return;
+	const parsed = parseFloat(sampleRateFromEnv);
+	return isFinite(parsed) ? parsed : void 0;
+}
+function getTraceLifecycle(traceLifecycle) {
+	if (traceLifecycle !== void 0) return traceLifecycle;
+	const lifecycleFromEnv = process.env.SENTRY_TRACE_LIFECYCLE;
+	if (lifecycleFromEnv === "stream" || lifecycleFromEnv === "static") return lifecycleFromEnv;
+	return "stream";
+}
+/**
+* Update scope and propagation context based on environmental variables.
+*
+* See https://github.com/getsentry/rfcs/blob/main/text/0071-continue-trace-over-process-boundaries.md
+* for more details.
+*/
+function updateScopeFromEnvVariables() {
+	if (envToBool(process.env.SENTRY_USE_ENVIRONMENT) !== false) {
+		const sentryTraceEnv = process.env.SENTRY_TRACE;
+		const baggageEnv = process.env.SENTRY_BAGGAGE;
+		const propagationContext = propagationContextFromHeaders(sentryTraceEnv, baggageEnv);
+		getCurrentScope().setPropagationContext(propagationContext);
+	}
+}
+
+// Placeholder until the coverage-action Sentry project exists.
+const DSN = "";
+/** Expected failures on fork PRs or missing permissions, not bugs. */
+const IGNORED_HTTP_STATUSES = new Set([401, 403, 404]);
+/**
+ * Send crash reports for this action to Sentry, unless the user opted out.
+ * Only the error, its stack, and a few run tags are sent: no request data,
+ * environment, or file contents.
+ */
+function initTelemetry(enabled) {
+    initWithoutDefaultIntegrations({
+        dsn: DSN,
+        enabled,
+        release: process.env.GITHUB_ACTION_REF || undefined,
+        environment: "production",
+        dataCollection: {
+            userInfo: false,
+            cookies: false,
+            httpHeaders: false,
+            httpBodies: [],
+            urlQueryParams: false,
+        },
+        serverName: "github-actions",
+        integrations: [
+            linkedErrorsIntegration(),
+            dedupeIntegration(),
+        ],
+        beforeSend: scrubEvent,
+    });
+    setTags({
+        event_name: process.env.GITHUB_EVENT_NAME,
+        runner_os: process.env.RUNNER_OS,
+        node: process.version,
+    });
+}
+/**
+ * Report an error that the action handled, tagged with the step it happened in.
+ */
+function captureError(error, step) {
+    const status = error?.status;
+    if (typeof status === "number" && IGNORED_HTTP_STATUSES.has(status)) {
+        return;
+    }
+    withScope((scope) => {
+        scope.setTag("step", step);
+        captureException(error);
+    });
+}
+/**
+ * Wait for queued reports to be sent. Telemetry must never fail the action.
+ */
+async function flushTelemetry() {
+    try {
+        await flush(2000);
+    }
+    catch {
+        // Nothing the user can do about it.
+    }
+}
+/**
+ * Replace the user's workspace path in messages and stack frames, so repo
+ * paths don't leave the runner.
+ */
+function scrubEvent(event) {
+    const workspace = process.env.GITHUB_WORKSPACE;
+    if (!workspace) {
+        return event;
+    }
+    const scrub = (text) => text?.split(workspace).join("<workspace>");
+    for (const exception of event.exception?.values ?? []) {
+        exception.value = scrub(exception.value);
+        for (const frame of exception.stacktrace?.frames ?? []) {
+            frame.filename = scrub(frame.filename);
+            frame.abs_path = scrub(frame.abs_path);
+        }
+    }
+    event.message = scrub(event.message);
+    return event;
 }
 
 class GitHubClient {
@@ -59774,7 +74272,7 @@ class GitHubClient {
             value: void 0
         });
         this.octokit = createOctokit(token);
-        this.context = context$2;
+        this.context = context$3;
     }
     /**
      * Check if the current context is a pull request
@@ -59851,6 +74349,7 @@ class GitHubClient {
             }
         }
         catch (error) {
+            captureError(error, "pr-comment");
             const message = error instanceof Error ? error.message : "Unknown error";
             warning(`Failed to post/update PR comment: ${message}`);
             // Don't throw - comment posting failure shouldn't fail the action
@@ -59872,6 +74371,7 @@ class GitHubClient {
             return data.default_branch;
         }
         catch (error) {
+            captureError(error, "default-branch");
             warning(`Failed to detect default branch, falling back to 'main': ${error instanceof Error ? error.message : String(error)}`);
             return "main";
         }
@@ -59971,6 +74471,7 @@ class GitHubClient {
                 }
             }
             catch (error) {
+                captureError(error, "pr-diff");
                 warning(`Failed to diff against merge commit, falling back to PR diff: ${error instanceof Error ? error.message : String(error)}`);
             }
         }
@@ -60028,6 +74529,7 @@ class StatusReporter {
             info(`✅ Reported status '${reportedContext}': ${state} - ${description}`);
         }
         catch (error) {
+            captureError(error, "commit-status");
             warning(`Failed to report status '${reportedContext}': ${error instanceof Error ? error.message : String(error)}`);
         }
     }
@@ -64856,8 +79358,8 @@ function getBackendIdsFromToken() {
             workflowRunBackendId: scopeParts[1],
             workflowJobRunBackendId: scopeParts[2]
         };
-        debug(`Workflow Run Backend ID: ${ids.workflowRunBackendId}`);
-        debug(`Workflow Job Run Backend ID: ${ids.workflowJobRunBackendId}`);
+        debug$2(`Workflow Run Backend ID: ${ids.workflowRunBackendId}`);
+        debug$2(`Workflow Job Run Backend ID: ${ids.workflowJobRunBackendId}`);
         return ids;
     }
     throw InvalidJwtError;
@@ -64891,7 +79393,7 @@ function maskSigUrl(url) {
         }
     }
     catch (error) {
-        debug(`Failed to parse URL: ${url} ${error instanceof Error ? error.message : String(error)}`);
+        debug$2(`Failed to parse URL: ${url} ${error instanceof Error ? error.message : String(error)}`);
     }
 }
 /**
@@ -64917,7 +79419,7 @@ function maskSigUrl(url) {
  */
 function maskSecretUrls(body) {
     if (typeof body !== 'object' || body === null) {
-        debug('body is not an object or is null');
+        debug$2('body is not an object or is null');
         return;
     }
     if ('signed_upload_url' in body &&
@@ -64963,7 +79465,7 @@ class ArtifactHttpClient {
     request(service, method, contentType, data) {
         return __awaiter$9(this, void 0, void 0, function* () {
             const url = new URL(`/twirp/${service}/${method}`, this.baseUrl).href;
-            debug(`[Request] ${method} ${url}`);
+            debug$2(`[Request] ${method} ${url}`);
             const headers = {
                 'Content-Type': contentType
             };
@@ -64987,11 +79489,11 @@ class ArtifactHttpClient {
                     const response = yield operation();
                     const statusCode = response.message.statusCode;
                     rawBody = yield response.readBody();
-                    debug(`[Response] - ${response.message.statusCode}`);
-                    debug(`Headers: ${JSON.stringify(response.message.headers, null, 2)}`);
+                    debug$2(`[Response] - ${response.message.statusCode}`);
+                    debug$2(`Headers: ${JSON.stringify(response.message.headers, null, 2)}`);
                     const body = JSON.parse(rawBody);
                     maskSecretUrls(body);
-                    debug(`Body: ${JSON.stringify(body, null, 2)}`);
+                    debug$2(`Body: ${JSON.stringify(body, null, 2)}`);
                     if (this.isSuccessStatusCode(statusCode)) {
                         return { response, body };
                     }
@@ -65006,7 +79508,7 @@ class ArtifactHttpClient {
                 }
                 catch (error) {
                     if (error instanceof SyntaxError) {
-                        debug(`Raw Body: ${rawBody}`);
+                        debug$2(`Raw Body: ${rawBody}`);
                     }
                     if (error instanceof UsageError) {
                         throw error;
@@ -65092,8 +79594,8 @@ function validateRootDirectory(rootDirectory) {
 function getUploadZipSpecification(filesToZip, rootDirectory) {
     const specification = [];
     // Normalize and resolve, this allows for either absolute or relative paths to be used
-    rootDirectory = normalize(rootDirectory);
-    rootDirectory = resolve(rootDirectory);
+    rootDirectory = normalize$1(rootDirectory);
+    rootDirectory = resolve$1(rootDirectory);
     /*
        Example
        
@@ -65127,8 +79629,8 @@ function getUploadZipSpecification(filesToZip, rootDirectory) {
         }
         if (!stats.isDirectory()) {
             // Normalize and resolve, this allows for either absolute or relative paths to be used
-            file = normalize(file);
-            file = resolve(file);
+            file = normalize$1(file);
+            file = resolve$1(file);
             if (!file.startsWith(rootDirectory)) {
                 throw new Error(`The rootDirectory: ${rootDirectory} is not a parent directory of the file: ${file}`);
             }
@@ -65196,7 +79698,7 @@ let AbortError$1 = class AbortError extends Error {
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 function log$1(message, ...args) {
-    process$2.stderr.write(`${require$$0$8.format(message, ...args)}${EOL$2}`);
+    process$2.stderr.write(`${util$c.format(message, ...args)}${EOL$2}`);
 }
 
 // Copyright (c) Microsoft Corporation.
@@ -66408,7 +80910,7 @@ class NodeHttpClient {
             ...request.requestOverrides,
         };
         return new Promise((resolve, reject) => {
-            const req = isInsecure ? http$1.request(options, resolve) : https$1.request(options, resolve);
+            const req = isInsecure ? http__default$1.request(options, resolve) : https__default$1.request(options, resolve);
             req.once("error", (err) => {
                 reject(new RestError$1(err.message, { code: err.code ?? RestError$1.REQUEST_SEND_ERROR, request }));
             });
@@ -66446,11 +80948,11 @@ class NodeHttpClient {
         if (isInsecure) {
             if (disableKeepAlive) {
                 // keepAlive:false is the default so we don't need a custom Agent
-                return http$1.globalAgent;
+                return http__default$1.globalAgent;
             }
             if (!this.cachedHttpAgent) {
                 // If there is no cached agent create a new one and cache it.
-                this.cachedHttpAgent = new http$1.Agent({ keepAlive: true });
+                this.cachedHttpAgent = new http__default$1.Agent({ keepAlive: true });
             }
             return this.cachedHttpAgent;
         }
@@ -66458,7 +80960,7 @@ class NodeHttpClient {
             if (disableKeepAlive && !request.tlsSettings) {
                 // When there are no tlsSettings and keepAlive is false
                 // we don't need a custom agent
-                return https$1.globalAgent;
+                return https__default$1.globalAgent;
             }
             // We use the tlsSettings to index cached clients
             const tlsSettings = request.tlsSettings ?? DEFAULT_TLS_SETTINGS;
@@ -66469,7 +80971,7 @@ class NodeHttpClient {
                 return agent;
             }
             logger$4.info("No cached TLS Agent exist, creating a new Agent");
-            agent = new https$1.Agent({
+            agent = new https__default$1.Agent({
                 // keepAlive is true if disableKeepAlive is false.
                 keepAlive: !disableKeepAlive,
                 // Since we are spreading, if no tslSettings were provided, nothing is added to the agent options.
@@ -68437,7 +82939,7 @@ function requireDist$3 () {
 		};
 		Object.defineProperty(exports, "__esModule", { value: true });
 		exports.Agent = void 0;
-		const net = __importStar(require$$0$a);
+		const net = __importStar(require$$0$7);
 		const http = __importStar(http__default);
 		const https_1 = https__default;
 		__exportStar(requireHelpers(), exports);
@@ -68733,12 +83235,12 @@ function requireDist$2 () {
 	};
 	Object.defineProperty(dist$3, "__esModule", { value: true });
 	dist$3.HttpsProxyAgent = void 0;
-	const net = __importStar(require$$0$a);
+	const net = __importStar(require$$0$7);
 	const tls = __importStar(require$$1$1);
 	const assert_1 = __importDefault(assert$1);
 	const debug_1 = __importDefault(requireSrc());
 	const agent_base_1 = requireDist$3();
-	const url_1 = require$$5$5;
+	const url_1 = require$$5$4;
 	const parse_proxy_response_1 = requireParseProxyResponse();
 	const debug = (0, debug_1.default)('https-proxy-agent');
 	const setServernameFromNonIpHost = (options) => {
@@ -68924,12 +83426,12 @@ function requireDist$1 () {
 	};
 	Object.defineProperty(dist$1, "__esModule", { value: true });
 	dist$1.HttpProxyAgent = void 0;
-	const net = __importStar(require$$0$a);
+	const net = __importStar(require$$0$7);
 	const tls = __importStar(require$$1$1);
 	const debug_1 = __importDefault(requireSrc());
 	const events_1 = require$$1;
 	const agent_base_1 = requireDist$3();
-	const url_1 = require$$5$5;
+	const url_1 = require$$5$4;
 	const debug = (0, debug_1.default)('http-proxy-agent');
 	/**
 	 * The `HttpProxyAgent` implements an HTTP Agent subclass that connects
@@ -69351,7 +83853,7 @@ function makeAsyncIterable(webStream) {
 function ensureNodeStream(stream) {
     if (stream instanceof ReadableStream) {
         makeAsyncIterable(stream);
-        return Readable.fromWeb(stream);
+        return Readable$1.fromWeb(stream);
     }
     else {
         return stream;
@@ -69359,7 +83861,7 @@ function ensureNodeStream(stream) {
 }
 function toStream(source) {
     if (source instanceof Uint8Array) {
-        return Readable.from(Buffer.from(source));
+        return Readable$1.from(Buffer.from(source));
     }
     else if (isBlob(source)) {
         return ensureNodeStream(source.stream());
@@ -69380,7 +83882,7 @@ function toStream(source) {
 async function concat$2(sources) {
     return function () {
         const streams = sources.map((x) => (typeof x === "function" ? x() : x)).map(toStream);
-        return Readable.from((async function* () {
+        return Readable$1.from((async function* () {
             for (const stream of streams) {
                 for await (const chunk of stream) {
                     yield chunk;
@@ -73628,7 +88130,7 @@ const logger$1 = createClientLogger("storage-blob");
 /**
  * This class generates a readable stream from the data in an array of buffers.
  */
-class BuffersStream extends Readable$1 {
+class BuffersStream extends Readable {
     buffers;
     byteLength;
     /**
@@ -76636,7 +91138,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (typeof source === "string") {
-        const s = new Readable$1();
+        const s = new Readable();
         s._read = () => { };
         s.push(source);
         s.push(null);
@@ -76648,7 +91150,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (source instanceof ArrayBuffer) {
-        const stream = Readable$1.from(Buffer.from(source));
+        const stream = Readable.from(Buffer.from(source));
         const encodingMessage = await new StructuredMessageEncodingStream(stream, contentLength, {});
         return {
             body: encodingMessage,
@@ -76656,7 +91158,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (source instanceof Buffer) {
-        const stream = Readable$1.from(source);
+        const stream = Readable.from(source);
         const encodingMessage = await new StructuredMessageEncodingStream(stream, contentLength, {});
         return {
             body: encodingMessage,
@@ -76664,7 +91166,7 @@ async function structuredMessageEncoding(source, contentLength) {
         };
     }
     if (ArrayBuffer.isView(source)) {
-        const stream = Readable$1.from(Buffer.from(source.buffer, source.byteOffset, source.byteLength));
+        const stream = Readable.from(Buffer.from(source.buffer, source.byteOffset, source.byteLength));
         const encodingMessage = await new StructuredMessageEncodingStream(stream, contentLength, {});
         return {
             body: encodingMessage,
@@ -76709,7 +91211,7 @@ async function BrowserStream(source, contentLength) {
         encodedContentLength: encodingStream.messageLength,
     };
 }
-class StructuredMessageEncodingStream extends Readable$1 {
+class StructuredMessageEncodingStream extends Readable {
     source;
     encodingMethods;
     constructor(source, contentLength, options) {
@@ -76960,7 +91462,7 @@ class StructuredMessageDecoding {
 function structuredMessageDecodingStream(source, options) {
     return new StructuredMessageDecodingStream(source, options);
 }
-class StructuredMessageDecodingStream extends Readable$1 {
+class StructuredMessageDecodingStream extends Readable {
     source;
     decodingMethods;
     constructor(source, options) {
@@ -95162,7 +109664,7 @@ class BlobLeaseClient {
  *
  * A Node.js ReadableStream will internally retry when internal ReadableStream unexpected ends.
  */
-class RetriableReadableStream extends Readable$1 {
+class RetriableReadableStream extends Readable {
     start;
     offset;
     end;
@@ -96304,7 +110806,7 @@ class AvroReadableFromStream extends AvroReadable {
  *
  * A Node.js BlobQuickQueryStream will internally parse avro data stream for blob query.
  */
-class BlobQuickQueryStream extends Readable$1 {
+class BlobQuickQueryStream extends Readable {
     source;
     avroReader;
     avroIter;
@@ -97676,7 +112178,7 @@ async function readStreamToLocalFile(rs, file) {
  *
  * Promisified version of fs.stat().
  */
-const fsStat = require$$0$8.promisify(fs__default.stat);
+const fsStat = util$c.promisify(fs__default.stat);
 const fsCreateReadStream = fs__default.createReadStream;
 
 // Copyright (c) Microsoft Corporation.
@@ -100555,7 +115057,7 @@ function uploadToBlobStorage(authenticatedUploadURL, uploadStream, contentType) 
         const bufferSize = getUploadChunkSize();
         const blobClient = new BlobClient(authenticatedUploadURL);
         const blockBlobClient = blobClient.getBlockBlobClient();
-        debug(`Uploading artifact to blob storage with maxConcurrency: ${maxConcurrency}, bufferSize: ${bufferSize}, contentType: ${contentType}`);
+        debug$2(`Uploading artifact to blob storage with maxConcurrency: ${maxConcurrency}, bufferSize: ${bufferSize}, contentType: ${contentType}`);
         const uploadCallback = (progress) => {
             info(`Uploaded bytes ${progress.loadedBytes}`);
             uploadByteCount = progress.loadedBytes;
@@ -102103,7 +116605,7 @@ function requireReaddirGlob () {
 	const fs = fs__default$1;
 	const { EventEmitter } = require$$1;
 	const { Minimatch } = requireMinimatch();
-	const { resolve } = path__default;
+	const { resolve } = path__default$1;
 
 	function readdir(dir, strict) {
 	  return new Promise((resolve, reject) => {
@@ -108409,7 +122911,7 @@ var hasRequiredPolyfills;
 function requirePolyfills () {
 	if (hasRequiredPolyfills) return polyfills;
 	hasRequiredPolyfills = 1;
-	var constants = require$$0$b;
+	var constants = require$$0$8;
 
 	var origCwd = process.cwd;
 	var cwd = null;
@@ -109507,7 +124009,7 @@ function requireSafeBuffer$1 () {
 	if (hasRequiredSafeBuffer$1) return safeBuffer$1.exports;
 	hasRequiredSafeBuffer$1 = 1;
 	(function (module, exports) {
-		var buffer = require$$0$c;
+		var buffer = require$$0$9;
 		var Buffer = buffer.Buffer;
 
 		// alternative to using Object.keys for old browsers
@@ -109681,7 +124183,7 @@ function requireUtil$3 () {
 	}
 	util$3.isPrimitive = isPrimitive;
 
-	util$3.isBuffer = require$$0$c.Buffer.isBuffer;
+	util$3.isBuffer = require$$0$9.Buffer.isBuffer;
 
 	function objectToString(o) {
 	  return Object.prototype.toString.call(o);
@@ -115520,7 +130022,7 @@ function requireUtil$2 () {
 	hasRequiredUtil$2 = 1;
 	(function (module) {
 
-		const bufferModule = require$$0$c;
+		const bufferModule = require$$0$9;
 		const { format, inspect } = requireInspect();
 		const {
 		  codes: { ERR_INVALID_ARG_TYPE }
@@ -117314,7 +131816,7 @@ function requireBuffer_list () {
 	hasRequiredBuffer_list = 1;
 
 	const { StringPrototypeSlice, SymbolIterator, TypedArrayPrototypeSet, Uint8Array } = requirePrimordials();
-	const { Buffer } = require$$0$c;
+	const { Buffer } = require$$0$9;
 	const { inspect } = requireUtil$2();
 	buffer_list = class BufferList {
 	  constructor() {
@@ -117531,7 +132033,7 @@ function requireSafeBuffer () {
 	hasRequiredSafeBuffer = 1;
 	(function (module, exports) {
 		/* eslint-disable node/no-deprecated-api */
-		var buffer = require$$0$c;
+		var buffer = require$$0$9;
 		var Buffer = buffer.Buffer;
 
 		// alternative to using Object.keys for old browsers
@@ -117893,7 +132395,7 @@ function requireFrom () {
 	/* replacement end */
 
 	const { PromisePrototypeThen, SymbolAsyncIterator, SymbolIterator } = requirePrimordials();
-	const { Buffer } = require$$0$c;
+	const { Buffer } = require$$0$9;
 	const { ERR_INVALID_ARG_TYPE, ERR_STREAM_NULL_VALUES } = requireErrors$1().codes;
 	function from(Readable, iterable, opts) {
 	  let iterator;
@@ -118016,7 +132518,7 @@ function requireReadable () {
 	Readable.ReadableState = ReadableState;
 	const { EventEmitter: EE } = require$$1;
 	const { Stream, prependListener } = requireLegacy();
-	const { Buffer } = require$$0$c;
+	const { Buffer } = require$$0$9;
 	const { addAbortSignal } = requireAddAbortSignal();
 	const eos = requireEndOfStream();
 	let debug = requireUtil$2().debuglog('stream', (fn) => {
@@ -119290,7 +133792,7 @@ function requireWritable () {
 	Writable.WritableState = WritableState;
 	const { EventEmitter: EE } = require$$1;
 	const Stream = requireLegacy().Stream;
-	const { Buffer } = require$$0$c;
+	const { Buffer } = require$$0$9;
 	const destroyImpl = requireDestroy();
 	const { addAbortSignal } = requireAddAbortSignal();
 	const { getHighWaterMark, getDefaultHighWaterMark } = requireState();
@@ -120074,7 +134576,7 @@ function requireDuplexify () {
 
 	/* replacement end */
 
-	;	const bufferModule = require$$0$c;
+	;	const bufferModule = require$$0$9;
 	const {
 	  isReadable,
 	  isWritable,
@@ -121924,7 +136426,7 @@ function requireStream () {
 
 	/* replacement start */
 
-	const { Buffer } = require$$0$c;
+	const { Buffer } = require$$0$9;
 
 	/* replacement end */
 
@@ -123756,7 +138258,7 @@ function requireIndex_min () {
 	hasRequiredIndex_min = 1;
 	(function (exports) {
 var M=(r,t)=>()=>{try{return t||r((t={exports:{}}).exports,t),t.exports}catch(e){throw t=0,e}};var ys=M(tt=>{"use strict";Object.defineProperty(tt,"__esModule",{value:!0});tt.range=tt.balanced=void 0;var Fi=(r,t,e)=>{let s=r instanceof RegExp?bs(r,e):r,i=t instanceof RegExp?bs(t,e):t,n=s!==null&&i!=null&&(0,tt.range)(s,i,e);return n&&{start:n[0],end:n[1],pre:e.slice(0,n[0]),body:e.slice(n[0]+s.length,n[1]),post:e.slice(n[1]+i.length)}};tt.balanced=Fi;var bs=(r,t)=>{let e=t.match(r);return e?e[0]:null},Ni=(r,t,e)=>{let s,i,n,o,h,a=e.indexOf(r),l=e.indexOf(t,a+1),c=a;if(a>=0&&l>0){if(r===t)return [a,l];for(s=[],n=e.length;c>=0&&!h;){if(c===a)s.push(c),a=e.indexOf(r,c+1);else if(s.length===1){let u=s.pop();u!==void 0&&(h=[u,l]);}else i=s.pop(),i!==void 0&&i<n&&(n=i,o=l),l=e.indexOf(t,c+1);c=a<l&&a>=0?a:l;}s.length&&o!==void 0&&(h=[n,o]);}return h};tt.range=Ni;});var xs=M(T=>{"use strict";Object.defineProperty(T,"__esModule",{value:!0});T.EXPANSION_MAX_REWRITES=T.EXPANSION_MAX_DEPTH=T.EXPANSION_MAX_LENGTH=T.EXPANSION_MAX=void 0;T.expand=Ki;var Ss=ys(),vs="\0SLASH"+Math.random()+"\0",_s="\0OPEN"+Math.random()+"\0",Me="\0CLOSE"+Math.random()+"\0",Es="\0COMMA"+Math.random()+"\0",Os="\0PERIOD"+Math.random()+"\0",ji=new RegExp(vs,"g"),Di=new RegExp(_s,"g"),Li=new RegExp(Me,"g"),Wi=new RegExp(Es,"g"),zi=new RegExp(Os,"g"),Bi=/\\\\/g,Gi=/\\{/g,Ii=/\\}/g,$i=/\\,/g,Ui=/\\\./g;T.EXPANSION_MAX=1e5;T.EXPANSION_MAX_LENGTH=4e6;T.EXPANSION_MAX_DEPTH=1e3;T.EXPANSION_MAX_REWRITES=1e3;function Ee(r){return isNaN(r)?r.charCodeAt(0):parseInt(r,10)}function qi(r){return r.replace(Bi,vs).replace(Gi,_s).replace(Ii,Me).replace($i,Es).replace(Ui,Os)}function Xi(r){return r.replace(ji,"\\").replace(Di,"{").replace(Li,"}").replace(Wi,",").replace(zi,".")}function Oe(r,t){for(let e=0;e<t.length;e++)r.push(t[e]);}function Hi(r){let t=[],e="";for(;;){let s=(0,Ss.balanced)("{","}",r);if(!s){let a=r.split(",");return a[0]=e+a[0],Oe(t,a),t}let{pre:i,body:n,post:o}=s,h=i.split(",");if(h[0]=e+h[0],h[h.length-1]+="{"+n+"}",!o.length)return Oe(t,h),t;e=h.pop(),Oe(t,h),r=o;}}function Ki(r,t={}){if(!r)return [];let{max:e=T.EXPANSION_MAX,maxLength:s=T.EXPANSION_MAX_LENGTH,maxDepth:i=T.EXPANSION_MAX_DEPTH,maxRewrites:n=T.EXPANSION_MAX_REWRITES}=t;return r.slice(0,2)==="{}"&&(r="\\{\\}"+r.slice(2)),xe(qi(r),e,s,i,0,n,!0).map(Xi)}function Vi(r){return "{"+r+"}"}function Ji(r){return /^-?0\d/.test(r)}function Yi(r,t){return r<=t}function Zi(r,t){return r>=t}function lt(r,t,e,s,i,n){let o=[],h=0;for(let a=0;a<r.length;a++)for(let l=0;l<e.length;l++){if(o.length>=s)return o;let c=r[a]+t+e[l];if(!(n&&!c)){if(h+c.length>i)return o;o.push(c),h+=c.length;}}return o}function Qi(r,t,e,s){let i=r.split(/\.\./),n=[];if(i[0]===void 0||i[1]===void 0)return n;let o=Ee(i[0]),h=Ee(i[1]),a=Math.max(i[0].length,i[1].length),l=i.length===3&&i[2]!==void 0?Math.max(Math.abs(Ee(i[2])),1):1,c=Yi;h<o&&(l*=-1,c=Zi);let f=i.some(Ji),d=0;for(let m=o;c(m,h)&&n.length<e;m+=l){let p;if(t)p=String.fromCharCode(m),p==="\\"&&(p="");else if(p=String(m),f){let b=a-p.length;if(b>0){let g=new Array(b+1).join("0");m<0?p="-"+g+p.slice(1):p=g+p;}}if(d+p.length>s)break;n.push(p),d+=p.length;}return n}function xe(r,t,e,s,i,n,o){if(i>s)return [r];let h=[""],a=0,l=!1,c=!0;for(;;){let u=(0,Ss.balanced)("{","}",r);if(!u)return lt(h,r,[""],t,e,l);let f=u.pre;if(/\$$/.test(f)){if(h=lt(h,f+"{"+u.body+"}",[""],t,e,l&&!u.post.length),c=!1,!u.post.length)break;r=u.post;continue}let d=/^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(u.body),m=/^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(u.body),p=d||m,b=u.body.indexOf(",")>=0;if(!p&&!b){if(a<n&&u.post.match(/,(?!,).*\}/)){a++,r=u.pre+"{"+u.body+Me+u.post,o=!0;continue}return lt(h,f+"{"+u.body+"}"+u.post,[""],t,e,l)}c&&(l=o&&!p,c=!1);let g;if(p)g=Qi(u.body,m,t,e);else {let y=Hi(u.body);if(y.length===1&&y[0]!==void 0&&(y=xe(y[0],t,e,s,i+1,n,!1).map(Vi),y.length===1)){if(h=lt(h,f+y[0],[""],t,e,l&&!u.post.length),!u.post.length)break;r=u.post;continue}let _=l&&!u.post.length&&!f;for(let S=0;_&&S<h.length;S++)h[S]&&(_=!1);g=[];let v=0;t:for(let S=0;S<y.length;S++){let K=xe(y[S],t,e,s,i+1,n,!1);for(let B=0;B<K.length;B++){let U=K[B];if(!(_&&!U)){if(g.length>=t||v+U.length>e)break t;g.push(U),v+=U.length;}}}}if(h=lt(h,f,g,t,e,l&&!u.post.length),!u.post.length)break;r=u.post;}return h}});var ks=M(jt=>{"use strict";Object.defineProperty(jt,"__esModule",{value:!0});jt.numericRange=void 0;var Ae=(r,t)=>r===t?{t:"lit",ch:String(r)}:{t:"class",re:new RegExp(`^[${r}-${t}]$`)},ke=(r,t)=>t.map(e=>[Ae(r,r),...e]),ct=(r,t)=>{if(!r)return [[]];let e=+r[0],s=+t[0],i=r.slice(1),n=t.slice(1);if(e===s)return ke(e,ct(i,n));let o="0".repeat(i.length),h="9".repeat(i.length),a=[];i!==o&&a.push(...ke(e++,ct(i,h)));let l=n===h?[]:ke(s--,ct(o,n));return e<=s&&a.push([Ae(e,s),...Array.from(i,()=>Ae(0,9))]),a.push(...l),a},Ms=(r,t,e)=>{if(e)return ct(String(r).padStart(e,"0"),String(t).padStart(e,"0"));let s=[];for(let i=String(r).length;i<=String(t).length;i++){let n=Math.max(r,i===1?0:10**(i-1)),o=Math.min(t,10**i-1);s.push(...ct(String(n),String(o)));}return s},tn=(r,t)=>{let e=Number(r),s=Number(t);if(!Number.isSafeInteger(e)||!Number.isSafeInteger(s))return;e>s&&([e,s]=[s,e]);let n=/^-?0\d/.test(r)||/^-?0\d/.test(t)?Math.max(r.length,t.length):0,o=[];if(e<0){let h=Ms(Math.max(-s,1),-e,n&&n-1);o.push(...h.map(a=>[{t:"lit",ch:"-"},...a]));}return s>=0&&o.push(...Ms(Math.max(e,0),s,n)),o};jt.numericRange=tn;});var As=M(Dt=>{"use strict";Object.defineProperty(Dt,"__esModule",{value:!0});Dt.parseClass=void 0;var en={"[:alnum:]":["\\p{L}\\p{Nl}\\p{Nd}"],"[:alpha:]":["\\p{L}\\p{Nl}"],"[:ascii:]":["\\x00-\\x7f"],"[:blank:]":["\\p{Zs}\\t"],"[:cntrl:]":["\\p{Cc}"],"[:digit:]":["\\p{Nd}"],"[:graph:]":["\\p{Z}\\p{C}",!0],"[:lower:]":["\\p{Ll}"],"[:print:]":["\\p{C}",!0],"[:punct:]":["\\p{P}\\p{S}"],"[:space:]":["\\p{Z}\\t\\r\\n\\v\\f"],"[:upper:]":["\\p{Lu}"],"[:word:]":["\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}"],"[:xdigit:]":["A-Fa-f0-9"]},ut=r=>r.replace(/[[\]\\-]/g,"\\$&"),Ce=/$./,sn=(r,t,e=!1,s)=>{let i=g=>{let y=s?g.normalize(s):g;return [...y].length===1?y:g},n=t;if(r.charAt(n)!=="[")throw new Error("not in a brace expression");let o=[],h=[],a=n+1,l=!1,c=!1,u=!1,f=n,d="";t:for(;a<r.length;){let g=String.fromCodePoint(r.codePointAt(a));if((g==="!"||g==="^")&&a===n+1){u=!0,a++;continue}if(g==="]"&&l&&!c){f=a+1;break}if(l=!0,g==="\\"&&!c){c=!0,a++;continue}if(g==="["&&!c){for(let[_,[v,S]]of Object.entries(en))if(r.startsWith(_,a)){if(d)return [Ce,r.length-n];a+=_.length,S?h.push(v):o.push(v);continue t}}c=!1;let y=i(g);if(d){y.codePointAt(0)>d.codePointAt(0)?o.push(ut(d)+"-"+ut(y)):y===d&&o.push(ut(y)),d="",a+=g.length;continue}if(r.startsWith("-]",a+g.length)){o.push(ut(y+"-")),a+=g.length+1;continue}if(r.startsWith("-",a+g.length)){d=y,a+=g.length+1;continue}o.push(ut(y)),a+=g.length;}if(f<a)return [Ce,0];if(!o.length&&!h.length)return [Ce,r.length-n];let m="["+(u?"^":"")+o.join("")+"]",p="["+(u?"":"^")+h.join("")+"]",b="^"+(o.length&&h.length?"("+m+"|"+p+")":o.length?m:p);return [new RegExp(b,e?"iu":"u"),f-n]};Dt.parseClass=sn;});var zs=M(zt=>{"use strict";Object.defineProperty(zt,"__esModule",{value:!0});zt.Matcher=void 0;var nn=ks(),rn=As(),Re={t:"match",id:0},on="!?+*@",et=r=>({t:"lit",ch:r}),hn=r=>r.replace(/[\\^$.*+?()[\]{}|/]/g,"\\$&"),Ts=r=>new RegExp(`^${hn(r)}$`,"iu"),Lt=new Map,Fs=r=>{let t=Lt.get(r);return t||(t=Ts(r),Lt.size>=1e3&&Lt.clear(),Lt.set(r,t)),t},Ne=(r,t)=>{if(t===r.ch)return !0;if(!r.re)return !1;let e=t.charCodeAt(0);if(e>=128)return r.re.test(t);let s=r.ascii??=new Uint8Array(128);return s[e]||=r.re.test(t)?1:2,s[e]===1},an=(r,t,e,s,i)=>{let n=[];for(let o=0;o<r.length;){let h=String.fromCodePoint(r.codePointAt(o));if(i){let a=h==="\\"&&r.startsWith(i,o+1)?1:0;if(a||h===i){let l=o+a+i.length,c=r.indexOf(i,l),u=/^(-?\d+)\.\.(-?\d+)$/.exec(r.slice(l,c)),f=c!==-1&&u&&(0,nn.numericRange)(u[1],u[2]);if(f){n.push({t:"ext",type:"@",alts:f}),o=c+i.length;continue}}}if(h==="\\"){let a=r.codePointAt(o+1),l=a===void 0?h:String.fromCodePoint(a);n.push(et(l)),o+=1+l.length;continue}if(h==="["){let[a,l]=(0,rn.parseClass)(r,o,t,s);if(l){n.push({t:"class",re:a}),o+=l;continue}}if(!e&&on.includes(h)&&r[o+1]==="("){n.push({t:"open",type:h}),o+=2;continue}n.push(!e&&h==="|"?{t:"bar"}:!e&&h===")"?{t:"close"}:h==="*"?{t:"star"}:h==="?"?{t:"any"}:et(h)),o+=h.length;}return n},ln=r=>{let t=new Map,e=[];return r.forEach((s,i)=>{s.t==="open"?e.push(i):s.t==="close"&&e.length&&t.set(e.pop(),i);}),t},Ns=(r,t,e,s,i)=>{let n=[],o=[n];for(let h=e;h<s;h++){let a=r[h],l=t.get(h);if(a.t==="open"&&l!==void 0){let c=Ns(r,t,h+1,l,!1);n.push({t:"ext",type:a.type,alts:c}),h=l;}else a.t==="bar"&&!i?o.push(n=[]):a.t==="open"?n.push(et(a.type),et("(")):a.t==="bar"?n.push(et("|")):a.t==="close"?n.push(et(")")):n.push(a);}return o},js=(r,t)=>{let e=[],s="",i=()=>{for(let n of s.normalize(t))e.push(et(n));s="";};for(let n of r){if(n.t==="lit"){s+=n.ch;continue}i(),e.push(n.t==="ext"?{...n,alts:n.alts.map(o=>js(o,t))}:n);}return i(),e},cn=(r,t)=>{let e=1,s=h=>({t:"split",id:e++,out:h}),i=(h,a)=>h.reduceRight((l,c)=>n(c,l),a),n=(h,a)=>{switch(h.t){case "lit":let f=t?Fs(h.ch):void 0;return {t:"lit",id:e++,ch:h.ch,re:f,next:a};case "any":case "star":return {t:h.t,id:e++,next:a};case "class":return {t:"class",id:e++,re:h.re,next:a}}let l=f=>h.alts.map(d=>i(d,f));switch(h.type){case "@":return s(l(a));case "?":return s([a,...l(a)]);case "!":return {t:"neg",id:e++,sub:s(l(Re)),next:a}}let c=s([]),u=s(l(c));return c.out.push(a,u),h.type==="*"?c:u};return [i(r,Re),e]},un=r=>{let t=[],e=new Set,s=n=>n.t==="match"?"match":String(n.id),i=(n,o)=>{if(n.t==="match"||e.has(n))return;e.add(n);let h=a=>t.push(`${o}${n.id}: ${a}`);switch(n.t){case "split":h(`split -> ${n.out.map(s).join(", ")}`);for(let a of n.out)i(a,o);return;case "neg":return h(`!(${s(n.sub)}) -> ${s(n.next)}`),i(n.sub,o+"  "),i(n.next,o);case "lit":h(`${JSON.stringify(n.ch)} -> ${s(n.next)}`);break;case "class":h(`${n.re} -> ${s(n.next)}`);break;default:h(`${n.t==="any"?"?":"*"} -> ${s(n.next)}`);}i(n.next,o);};return i(r,""),[`start -> ${s(r)}`,...t].join(`
-`)},Pe=class{gen;threads=[];match=!1;runs=[];ids=[];constructor(t){this.gen=t;}get dead(){return !this.threads.length&&!this.match&&!this.runs.length}},Ds=(r,t)=>r.ids.length!==t.ids.length||r.runs.length!==t.runs.length||r.ids.some((e,s)=>e!==t.ids[s])?!1:r.runs.every(e=>t.runs.some(s=>s.neg===e.neg&&Ds(s.state,e.state))),Cs=r=>({has:new Float64Array(r),seen:new Float64Array(r),gen:0}),ft=class{dots;dotStart;#t;constructor(t,e,s){this.dots=t,this.dotStart=e,this.#t=s;}state(){return new Pe(++this.#t.gen)}done(t){return t.ids=t.threads.map(e=>e.id).sort((e,s)=>e-s),t.match&&t.ids.unshift(Re.id),t}#n(t,e){let{seen:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,!0)}#e(t,e){let{has:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,t.threads.push(e),!0)}restricted(t,e){return e&&(this.dots||this.dotStart&&t===0)}add(t,e,s,i){switch(e.t){case "split":if(!this.#n(t,e))return;for(let o of e.out)this.add(t,o,s,i);return;case "neg":if(!this.#n(t,e))return;let n=this.state();return this.add(n,e.sub,s,!1),this.done(n),this.addRun(t,{t:"run",neg:e,state:n},s,i);case "star":if(this.restricted(s,i))return;this.#e(t,e)&&this.add(t,e.next,s,i);return;case "match":t.match=!0;return;default:this.#e(t,e);}}addRun(t,e,s,i){for(let n of t.runs)if(n.neg===e.neg&&Ds(n.state,e.state))return;t.runs.push(e),e.state.match||this.add(t,e.neg.next,s,i);}step(t,e,s,i){let n=this.state();for(let o of t.threads)switch(o.t){case "lit":Ne(o,e)&&this.add(n,o.next,s+1,i);break;case "any":this.restricted(s,i)||this.add(n,o.next,s+1,i);break;case "class":!this.restricted(s,i)&&o.re.test(e)&&this.add(n,o.next,s+1,i);break;case "star":this.restricted(s,i)||this.add(n,o,s+1,i);}if(!this.restricted(s,i))for(let o of t.runs){if(o.state.dead){this.addRun(n,o,s+1,i);continue}let h=this.step(o.state,e,s,!1);this.addRun(n,{t:"run",neg:o.neg,state:h},s+1,i);}return this.done(n)}},Ls=r=>{let t=r.ids.join();if(!r.runs.length)return t;let e=r.runs.map(s=>`${s.neg.id}(${Ls(s.state)})`);return `${t}|${e.sort().join("|")}`},fn=1<<18,Te=class{#t;#n=new Map;#e=0;#a;#r;#d;#l;constructor(t,e){this.#t=t,this.#d=new ft(!1,!1,e),this.#l=new ft(!1,!0,e);}#f(t){return {state:t,match:t.match,dead:t.dead,next:new Map}}#o(t){let e=Ls(t),s=this.#n.get(e);if(s)return s;this.#e>fn&&this.#g();let i=this.#f(t);return this.#n.set(e,i),this.#e+=e.length+1,i}#g(){this.#n.clear(),this.#e=0,this.#a=void 0,this.#r=void 0;}start(t){if(t){if(this.#r)return this.#r;let s=this.#l.state();return this.#l.add(s,this.#t,0,!0),this.#r=this.#f(this.#l.done(s))}if(this.#a)return this.#a;let e=this.#d.state();return this.#d.add(e,this.#t,0,!0),this.#a=this.#o(this.#d.done(e))}next(t,e){let s=e.charCodeAt(0),i=s<128?void 0:t.next.get(e);if(i)return i;let n=t===this.#r?this.#o(this.#l.step(t.state,e,0,!0)):this.#o(this.#d.step(t.state,e,1,!0));return s<128?(t.ascii||(t.ascii=new Array(128),this.#e+=128),t.ascii[s]=n):t.next.set(e,n),this.#e++,n}},dn=r=>{let t=[];for(let e=r;e.t!=="match";e=e.next){if(e.t==="split"||e.t==="neg")return;t.push(e);}return t},pn=(r,t,e,s)=>{let i=0,n=e,o=-1,h=0;for(;n<s;){let a=r[i];if(a?.t==="star"){o=i++,h=n;continue}let l=t[n];if(a&&(a.t==="any"||a.t==="lit"&&Ne(a,l)||a.t==="class"&&a.re.test(l))){i++,n++;continue}if(o===-1)return !1;i=o+1,n=++h;}for(;r[i]?.t==="star";)i++;return i===r.length},Ws=r=>{let t=0,e=0;for(let s of r){let[i,n]=gn(s);t+=i,e+=n;}return [t,e]},gn=r=>{if(r.t==="star")return [0,1/0];if(r.t!=="ext")return [1,1];if(r.type==="!")return [0,1/0];let t=r.alts.map(Ws),e=Math.min(...t.map(n=>n[0])),s=Math.max(...t.map(n=>n[1])),i=s===0?0:1/0;return r.type==="@"?[e,s]:r.type==="?"?[0,s]:r.type==="*"?[0,i]:[e,i]},Rs=(r,t,e)=>{for(let s=0;s<r.length;s++)if(!Ne(r[s],t[e+s]))return !1;return !0},mn=/[/\ud800-\udfff]/,wn=/[\ud800-\udfff]/,Wt=r=>wn.test(r)?[...r]:r,Ps=r=>{if(r.includes("/"))throw new Error("can only match a single path portion, got: "+r)},Fe=class{pattern;options;#t;#n;#e;#a;#r;#d=!1;#l;#f;#o=!1;#g=0;#c=1/0;#h=[];#s=[];#m;#v;#y=!1;#w;#b;constructor(t,e={}){if(t.includes("/"))throw new Error("can only match a single path portion, got pattern: "+t);this.pattern=t,this.options=e;let{nocase:s=!1,noext:i=!1,normalize:n}=e;this.#b=n===!0?"NFC":n||void 0;let o=/^[?*+@]\(\)$/.test(t),h=an(t,s,i||o,this.#b,e.rangeMark),[a]=Ns(h,ln(h),0,h.length,!0);this.#b&&(a=js(a,this.#b));let[l,c]=cn(a,s);if(this.#t=l,this.#n=c,a.every(u=>u.t==="lit"))this.#r=a.map(u=>u.ch).join(""),this.#d=s;else {let u=m=>m.t!=="lit"?void 0:s?{ch:m.ch,re:Fs(m.ch)}:{ch:m.ch};for(let m of a){let p=u(m);if(!p)break;this.#h.push(p);}for(let m=a.length-1;m>=0;m--){let p=u(a[m]);if(!p)break;this.#s.unshift(p);}this.#y=!!(this.#h.length||this.#s.length),s||(this.#m=this.#h.map(m=>m.ch).join(""),this.#v=this.#s.map(m=>m.ch).join("")),this.#f=dn(this.#t)?.slice(this.#h.length,-this.#s.length||void 0),this.#o=!!this.#f?.every(m=>m.t==="star"||m.t==="any");let[f,d]=Ws(a);this.#g=f,this.#c=d;}}test(t){return this.#b?(Ps(t),this.#p(t.normalize(this.#b))):mn.test(t)?(Ps(t),this.#p(t,[...t])):this.#p(t,t)}testUnchecked(t){return this.#p(this.#b?t.normalize(this.#b):t)}#p(t,e){if(this.#r!==void 0)return this.#d?(this.#l??=Ts(this.#r)).test(t):t===this.#r;let s=this.#g,i=this.#c;if(e===void 0){let c=t.length,u=c+1>>1;if(c<s||u>i)return !1;(u<s||c>i)&&(e=Wt(t));}if(e!==void 0&&(e.length<s||e.length>i))return !1;let n=this.#h.length;if(this.#y)if(this.#m!==void 0&&this.#v!==void 0){if(!t.startsWith(this.#m)||!t.endsWith(this.#v))return !1}else {e??=Wt(t);let c=e.length-this.#s.length;if(!Rs(this.#h,e,0)||!Rs(this.#s,e,c))return !1}let o=!this.options.dot&&t.startsWith(".");if(this.#f){if(t==="."||t===".."||o&&!n)return !1;if(this.#o)return !0;e??=Wt(t);let c=e.length-this.#s.length;return pn(this.#f,e,n,c)}if(e??=Wt(t),t==="."||t===".."){this.#e??=Cs(this.#n);let c=this.#a??=new ft(!0,!1,this.#e),u=c.state();c.add(u,this.#t,0,!0);let f=c.done(u);for(let d=0;d<e.length;d++)f=c.step(f,e[d],d,!0);return f.match}this.#e??=Cs(this.#n);let h=this.#w??=new Te(this.#t,this.#e),a=h.start(o),l=e===t;for(let c=0;c<e.length;c++){if(a.dead)return !1;let u=l?t.charCodeAt(c):e[c].charCodeAt(0);a=a.ascii?.[u]??h.next(a,e[c]);}return a.match}toString(){return un(this.#t)}};zt.Matcher=Fe;});var Bs=M(Bt=>{"use strict";Object.defineProperty(Bt,"__esModule",{value:!0});Bt.assertValidPattern=void 0;var bn=1024*64,yn=r=>{if(typeof r!="string")throw new TypeError("invalid pattern");if(r.length>bn)throw new TypeError("pattern is too long")};Bt.assertValidPattern=yn;});var je=M(Gt=>{"use strict";Object.defineProperty(Gt,"__esModule",{value:!0});Gt.escape=void 0;var Sn=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!1}={})=>{let s=e?t?r.replace(/[?*()[\]{}]/g,"[$&]"):r.replace(/[?*()[\]\\{}]/g,"\\$&"):t?r.replace(/[?*()[\]]/g,"[$&]"):r.replace(/[?*()[\]\\]/g,"\\$&"),i=s.charAt(0);return i==="#"?(t?"[#]":"\\#")+s.slice(1):i==="!"?(t?"@(!)":"\\!")+s.slice(1):s};Gt.escape=Sn;});var De=M(dt=>{"use strict";Object.defineProperty(dt,"__esModule",{value:!0});dt.unescape=void 0;var vn=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!0}={})=>t&&r.startsWith("@(!)")?"!"+(0,dt.unescape)(r.slice(4),{windowsPathsNoEscape:t,magicalBraces:e}):e?t?r.replace(/\[([^/\\])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\])\]/g,"$1$2").replace(/\\([^/])/g,"$1"):t?r.replace(/\[([^/\\{}])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\{}])\]/g,"$1$2").replace(/\\([^/{}])/g,"$1");dt.unescape=vn;});var J=M(w=>{"use strict";Object.defineProperty(w,"__esModule",{value:!0});w.unescape=w.escape=w.Minimatch=w.match=w.braceExpand=w.defaults=w.filter=w.GLOBSTAR=w.sep=w.minimatch=void 0;var _n=xs(),Gs=zs(),Ut=Bs(),En=je(),On=De(),Ks=1e5,Vs=200,qe="allowWindowsEscape",xn=(r,t,e)=>((0,Ut.assertValidPattern)(t),!e?.nocomment&&t.charAt(0)==="#"?!1:Ys(t,e).match(r));w.minimatch=xn;var pt=new Map,Is=new Map,Le=0,We=0,Mn=256,kn=32768,Js=4096,An=r=>{let t=r.pattern.length;for(let e of r.globSet)if(t+=e.length+1,t>Js)break;return t},Cn=r=>r===void 0?0:r?2:1,Rn=new Map(Object.keys({nobrace:0,nocomment:0,nonegate:0,noglobstar:0,noext:0,nonull:0,partial:0,dot:0,nocase:0,nocaseMagicOnly:0,magicalBraces:0,matchBase:0,flipNegate:0,preserveMultipleSlashes:0,windowsNoMagicRoot:0}).map((r,t)=>[r,24*3**t])),Pn=r=>{let t=0,e=!1;for(let s in r){let i=r[s];switch(s){case "windowsPathsNoEscape":i&&(e=!0);break;case qe:i===!1&&(e=!0);break;case "platform":{let n=i||qt;if(n===qt)break;if(n==="darwin")t+=3;else if(n==="win32")t+=6;else if(n==="linux")t+=9;else return JSON.stringify(r);break}case "optimizationLevel":if(i===void 0)break;t+=i>=2?1:i>=1?0:2;break;case "braceExpandMax":if(i!==void 0&&i!==Ks)return JSON.stringify(r);break;case "maxGlobstarRecursion":if(i!==void 0&&i!==Vs)return JSON.stringify(r);break;case "normalize":if(i!==void 0)return JSON.stringify(r);break;default:t+=(Rn.get(s)??0)*Cn(i);}}return e?t+12:t},Tn=r=>{let t=Object.create(null);for(let e in r)t[e]=r[e];return t},Fn={},Ys=(r,t)=>{t||=Fn;let e=Pn(t),s=pt.get(e)?.get(r);if(s)return s;s=Is.get(e)?.get(r)??new ot(r,Tn(t));let i=An(s);if(i>Js)return s;(Le>=Mn||We+i>kn)&&(Is=pt,pt=new Map,Le=0,We=0);let n=pt.get(e);return n||pt.set(e,n=new Map),n.set(r,s),Le++,We+=i,s},qt=typeof process=="object"&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:"posix",$s={win32:{sep:"\\"},posix:{sep:"/"}};w.sep=qt==="win32"?$s.win32.sep:$s.posix.sep;w.minimatch.sep=w.sep;w.GLOBSTAR=Symbol("globstar **");w.minimatch.GLOBSTAR=w.GLOBSTAR;var Nn=(r,t)=>{let e;return s=>(e??=Ys(r,t)).match(s)};w.filter=Nn;w.minimatch.filter=w.filter;var q=(r,t={})=>Object.assign({},r,t),jn=r=>{if(!r||typeof r!="object"||!Object.keys(r).length)return w.minimatch;let t=w.minimatch;return Object.assign((s,i,n={})=>t(s,i,q(r,n)),{Minimatch:class extends t.Minimatch{constructor(i,n={}){super(i,q(r,n));}static defaults(i){return t.defaults(q(r,i)).Minimatch}},unescape:(s,i={})=>t.unescape(s,q(r,i)),escape:(s,i={})=>t.escape(s,q(r,i)),filter:(s,i={})=>t.filter(s,q(r,i)),defaults:s=>t.defaults(q(r,s)),braceExpand:(s,i={})=>t.braceExpand(s,q(r,i)),match:(s,i,n={})=>t.match(s,i,q(r,n)),sep:t.sep,GLOBSTAR:w.GLOBSTAR})};w.defaults=jn;w.minimatch.defaults=w.defaults;var Dn=(r,t={})=>{if((0,Ut.assertValidPattern)(r),t.nobrace||!/\{(?:(?!\{).)*\}/.test(r))return [r];let e=r.replace(/\\\\/g,"\\\\\\\\");return (t.windowsPathsNoEscape||t[qe]===!1)&&(e=e.replace(/\[([{}])\]/g,"[\\$1]")),(0,_n.expand)(e,{max:t.braceExpandMax})};w.braceExpand=Dn;w.minimatch.braceExpand=w.braceExpand;var Ln=100,Wn=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,zn=(r,t)=>{let e=[];for(let s=0;s<r.length;s++){let i=r.charAt(s);if(i==="\\")s++;else if(i===t){if(e.some(n=>n!=="@"&&n!=="?"))return !0}else r.charAt(s+1)==="("&&"!?+*@".includes(i)?(e.push(i),s++):i===")"&&e.pop();}return !1},Bn=(r,t,e={})=>{let s=new ot(t,e);return r=r.filter(i=>s.match(i)),s.options.nonull&&!r.length&&r.push(t),r};w.match=Bn;w.minimatch.match=w.match;var Us=/[?*]|[+@!]\(.*?\)|\[|\]/,Zs=(r,t)=>{let e=t+1;(r.charAt(e)==="!"||r.charAt(e)==="^")&&e++;let s=!1;for(;e<r.length;e++){let i=r.charAt(e);if(i==="]"&&s)return e;s=!0,i==="\\"&&e++;}return -1},Gn=(r,t)=>{if(!t&&(r==="+()"||r==="@()"))return r;let e="";for(let s=0;s<r.length;s++){let i=r.charAt(s);if(i==="\\")e+=r.charAt(++s)||i;else {if(i==="*"||i==="?")return;if(i==="["){let n=Zs(r,s);if(n===-1){e+=i;continue}let o=r.slice(s+1,n);if(o.startsWith("\\")&&(o=o.slice(1)),[...o].length!==1||"!^".includes(r.charAt(s+1)))return;e+=o,s=n;}else {if(!t&&"+@!".includes(i)&&r.charAt(s+1)==="("&&r.includes(")",s+2))return;e+=i;}}}return e},Qs=256,ti=r=>{let t=0;for(let e=0;e<r.length-1;e++){let s=r.charAt(e);s==="\\"?e++:"+@!?*".includes(s)&&r.charAt(e+1)==="("&&(t++,e++);}return t},In=r=>{if(ti(r)>Qs)throw new TypeError("pattern has too many extglobs")},$n=r=>{if(/^[?*+@]\(\)$/.test(r)||r.includes("[:"))return !1;let t=0;for(let e=0;e<r.length;e++){let s=r.charAt(e);if(s==="\\"){if(++e===r.length)return !1}else if(s==="["){let i=Zs(r,e);i!==-1&&(e=i);}else if("+@!?*".includes(s)&&r.charAt(e+1)==="(")t++,e++;else if(s===")"){if(!t--)return !1}else if(s==="|"&&!t)return !1}return !t},ze,qs,V=(r,t)=>typeof r=="string"?t===r:t!==""&&r.testUnchecked(t),Xs=(r,t,e,s,i)=>V(r,t)?e:s!==void 0&&V(r,s)?i:-1,$e=r=>r==="."||r==="..",Be=r=>typeof r=="string"&&/^[a-z]:$/i.test(r),$t=r=>typeof r=="string"&&/^unc$/i.test(r),Ge=r=>{if(r[0]!==""||r[1]!=="")return -1;let t=r[2]!=="?"?2:$t(r[3])?4:-1,e=r[t],s=r[t+1];return t!==-1&&e!==void 0&&e!==""&&e!==w.GLOBSTAR&&s!==void 0&&s!==""&&s!==w.GLOBSTAR?t:-1},It=(r,t)=>!$e(r)&&(t||!r.startsWith(".")),gt=(r,t,e,s,i)=>{for(let n=t;n<e;){if(r.charCodeAt(n)===46){if(!s)return !0;let h=r.charCodeAt(n+1)===46?n+2:n+1;if(h>=e||Xt(r.charCodeAt(h),i))return !0}let o=Ue(r,n,i);if(o===-1)return !1;for(n=o+1;n<e&&Xt(r.charCodeAt(n),i);)n++;}return !1},Xt=(r,t)=>t==="/"?r===47:t==="\\"?r===92:r===47||r===92,Ue=(r,t,e)=>{if(e!=="both")return r.indexOf(e,t);let s=r.indexOf("/",t),i=r.indexOf("\\",t);return s===-1?i:i===-1?s:Math.min(s,i)},Hs=(r,t,e)=>e!=="both"?r.lastIndexOf(e,t):Math.max(r.lastIndexOf("/",t),r.lastIndexOf("\\",t)),Ie={},ot=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#t;#n;#e;#a;#r=[];#d=[];#l=[];#f=new Map;#o=!1;#g;#c=new WeakMap;constructor(t,e={}){(0,Ut.assertValidPattern)(t),e=e||{},this.options=e,this.maxGlobstarRecursion=e.maxGlobstarRecursion??Vs,this.pattern=t,this.platform=e.platform||qt,this.isWindows=this.platform==="win32",this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e[qe]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,"/")),this.preserveMultipleSlashes=!!e.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!e.nonegate,this.comment=!1,this.empty=!1,this.partial=!!e.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=e.windowsNoMagicRoot!==void 0?e.windowsNoMagicRoot:!!(this.isWindows&&this.nocase),this.globSet=[],this.globParts=[],this.set=[],this.#t=!this.preserveMultipleSlashes,this.#e=(e.optimizationLevel??1)>=2;let s=e.normalize;this.#a=s===!0?"NFC":s||void 0,this.make();let i=this.set.map(n=>this.#s(n));this.#l=this.set.map((n,o)=>this.#t&&n.length-1>i[o]),this.#r=this.set.map((n,o)=>{let h=this.#l[o]?n.length-1:n.length,a=n.slice(i[o]+1,h).filter(l=>typeof l=="string"&&!!l);return [...new Set(a)]}),this.#n=this.#r.some(n=>n.length),this.#d=this.set.map((n,o)=>{let[h,a,l]=n;if(this.#l[o]&&n.length===2&&h===w.GLOBSTAR&&a!==w.GLOBSTAR)return "tail";if(this.#l[o]&&e.matchBase&&n.length===1&&h!==w.GLOBSTAR&&h!=="")return "base";if(!(!this.#t||i[o]!==-1)){if(n.length===3&&h===w.GLOBSTAR&&l===w.GLOBSTAR&&a!==w.GLOBSTAR&&a!==""&&this.maxGlobstarRecursion>0)return "mid";if(n.length===2&&a===w.GLOBSTAR&&h!==w.GLOBSTAR&&h!=="")return "head"}});}#h(t){return this.#a?t.normalize(this.#a):t}#s(t){if(!this.isWindows)return -1;if(Be(t[0]))return 0;if(t[0]===""&&t[1]===""&&t[2]==="?"&&Be(t[3]))return 3;let s=Ge(t);return s===-1?-1:s+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return !0;for(let t of this.set)for(let e of t)if(typeof e!="string")return !0;return !1}make(){let t=this.pattern,e=this.options;if(!e.nocomment&&t.charAt(0)==="#"){this.comment=!0;return}if(!t){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#i())];let s=this.globSet.map(n=>this.#A(n));this.globParts=this.preprocess(s),this.#o=!0;let i=this.globParts.map((n,o,h)=>{if(this.isWindows&&this.windowsNoMagicRoot){let a=n[2]==="?"&&$t(n[3])?6:4,l=n[0]===""&&n[1]===""&&(n[2]==="?"||!Us.test(n[2]))&&n.slice(3,a).every(u=>!Us.test(u)),c=/^[a-z]:/i.test(n[0]);if(l)return [...n.slice(0,a).map(u=>this.#h(u)),...n.slice(a).map(u=>this.parse(u))];if(c)return [this.#h(n[0]),...n.slice(1).map(u=>this.parse(u))]}return n.map(a=>this.parse(a))});if(this.set=i.filter(n=>n.indexOf(!1)===-1),this.isWindows)for(let n=0;n<this.set.length;n++){let o=this.set[n];o[0]===""&&o[1]===""&&this.globParts[n][2]==="?"&&(Be(o[3])||$t(this.globParts[n][3]))&&($t(this.globParts[n][3])&&(o[3]="UNC"),o[2]="?");}e.noext||this.mergeRows(),this.#o=!1,this.set.forEach((n,o)=>{for(let h=0;h<n.length;h++)n[h]===Ie&&(n[h]=this.parse(this.globParts[o][h]));});}mergeRows(){let t=!0;for(;t;){if(t=!1,this.set.length<2)return;let e=this.#m(),s=Math.max(0,...this.set.map(i=>i.length));for(let i=0;i<s;i++){let n=new Map,o=this.set.length+1;this.set.forEach((a,l)=>{if(!(a[i]instanceof Gs.Matcher||a[i]===Ie)||!$n(this.globParts[l][i]))return;let{pre:c,suf:u}=e[l],f=c[i]*o+u[i+1],d=n.get(f);d?d.push(l):n.set(f,[l]);});let h=new Set;for(let a of n.values()){if(a.length<2)continue;let[l,...c]=a,f=`@(${a.map(d=>this.globParts[d][i]).join("|")})`;if(!(ti(f)>Qs)){this.globParts[l][i]=f,this.set[l][i]=this.parse(f);for(let d of c)h.add(d);}}if(h.size){if(t=!0,this.set=this.set.filter((a,l)=>!h.has(l)),this.globParts=this.globParts.filter((a,l)=>!h.has(l)),this.set.length<2)return;e=this.#m();}}}}#m(){let t=new Map,e=this.globParts.map(o=>o.map(h=>{let a=t.get(h);return a===void 0&&t.set(h,a=t.size),a})),s=t.size,i=Math.max(0,...e.map(o=>o.length)),n=e.map(o=>({pre:[0],suf:new Array(o.length+1).fill(0)}));for(let o=0;o<i;o++){let h=new Map;e.forEach((a,l)=>{if(o>=a.length)return;let{pre:c}=n[l],u=c[o]*s+a[o],f=h.get(u);f===void 0&&h.set(u,f=h.size+1),c.push(f);});}for(let o=i-1;o>=0;o--){let h=new Map;e.forEach((a,l)=>{if(o>=a.length)return;let{suf:c}=n[l],u=c[o+1]*s+a[o],f=h.get(u);f===void 0&&h.set(u,f=h.size+1),c[o]=f;});}return n}preprocess(t){if(this.options.noglobstar)for(let s of t)for(let i=0;i<s.length;i++)s[i]==="**"&&(s[i]="*");let{optimizationLevel:e=1}=this.options;return e>=2?(t=this.firstPhasePreProcess(t),t=this.secondPhasePreProcess(t)):e>=1?t=this.levelOneOptimize(t):t=this.adjascentGlobstarOptimize(t),t}adjascentGlobstarOptimize(t){return t.map(e=>{let s=-1;for(;(s=e.indexOf("**",s+1))!==-1;){let i=s;for(;e[i+1]==="**";)i++;i!==s&&e.splice(s,i-s);}return e})}levelOneOptimize(t){return t.map(e=>{let s=this.#s(e)+1;return e=e.reduce((i,n)=>{let o=i[i.length-1];return n==="**"&&o==="**"?i:n===".."&&i.length>s&&o&&o!==".."&&o!=="."&&o!=="**"?(i.pop(),i):(i.push(n),i)},[]),e.length===0?[""]:e})}#v(t){let e=!this.isWindows||!t.includes("\\")?"/":t.includes("/")?"both":"\\",s=this.#t?0:-1,i="",n=0,o,h=0,a=!!this.options.dot;t:for(let l=0;l<this.set.length;l++){let c=this.set[l],u=c[c.length-1],f=s!==-1&&this.#l[l]&&u!==w.GLOBSTAR;if(f&&s===0){let p=Hs(t,t.length,e);if(n=p+1,i=t.slice(n),i===""&&p>=0){let g=p;for(;g>0&&Xt(t.charCodeAt(g-1),e);)g--;h=g===0?0:Hs(t,g-1,e)+1,o=t.slice(h,g);}let b=this.#e&&($e(i)||i===""&&o!==void 0&&$e(o));s=b?-1:1,f=!b;}let d=-1;if(f&&typeof u=="string"&&(d=Xs(u,i,n,o,h),d===-1))continue;if(this.#n){for(let p of this.#r[l])if(!t.includes(p))continue t}if(f&&typeof u=="object"&&(d=Xs(u,i,n,o,h),d===-1))continue;let m=this.#d[l];if(m==="base"&&f)return "yes";if(m==="tail"&&f){if(this.#e&&gt(t,0,d,!0,e))return "maybe";if(!gt(t,0,d,a,e))return "yes";continue}if(m==="mid"||m==="head"){let p=this.#w(t,c,m==="head",a,e);if(p!=="no")return p;continue}return "maybe"}return "no"}#y(t,e,s){let i=!!this.options.dot,n=t.length;if(s==="head"){if(n<2||!V(e[0],t[0]))return !1;for(let h=1;h<n;h++)if(!It(t[h],i))return !1;return !0}let o=e[1];if(s==="tail"){let h=n-1;if(!V(o,t[h])&&(t[h]!==""||n===1||!V(o,t[--h])))return !1;for(let a=0;a<h;a++)if(!It(t[a],i))return !1;return !0}for(let h=0;h<n;h++){if(V(o,t[h])&&h+1<n){let a=h+1;for(;a<n&&It(t[a],i);)a++;if(a===n)return !0}if(!It(t[h],i))return !1}return !1}#w(t,e,s,i,n){if(this.#e&&gt(t,0,t.length,!0,n))return "maybe";let o=e[s?0:1],h=0;for(let a=Ue(t,h,n);a!==-1;a=Ue(t,h,n)){let l=a+1;for(;l<t.length&&Xt(t.charCodeAt(l),n);)l++;if((typeof o=="string"?a-h===o.length&&t.startsWith(o,h):a>h&&o.testUnchecked(t.slice(h,a)))&&!gt(t,l,t.length,i,n))return "yes";if(s||gt(t,h,l,i,n))return "no";h=l;}return "no"}#b(t){let e=ze;return e?.f===t&&e.isWindows===this.isWindows&&e.preserveMultipleSlashes===this.preserveMultipleSlashes&&e.normalize===this.#a?e:void 0}#p(t){let{isWindows:e,preserveMultipleSlashes:s}=this,i=this.#A(e?t.split("\\").join("/"):t),n=this.#a;return n&&(i=i.map(o=>o.normalize(n))),ze={f:t,isWindows:e,preserveMultipleSlashes:s,normalize:n,parts:i},ze}#O(t){let e=[...t],s=!1;do{if(s=!1,!this.preserveMultipleSlashes){for(let o=1;o<e.length-1;o++){let h=e[o];o===1&&h===""&&e[0]===""||(h==="."||h==="")&&(s=!0,e.splice(o,1),o--);}e[0]==="."&&e.length===2&&(e[1]==="."||e[1]==="")&&(s=!0,e.pop());}let i=this.#s(e)+1,n=i;for(;(n=e.indexOf("..",n+1))!==-1;){let o=e[n-1];o&&o!=="."&&o!==".."&&o!=="**"&&(s=!0,e.splice(n-1,2),n=Math.max(n-2,i));}}while(s);return e.length===0?[""]:e}firstPhasePreProcess(t){let{braceExpandMax:e=Ks}=this.options,s=0,i=1e6,n=!1;do{n=!1;for(let o of t){let h=-1;for(;(h=o.indexOf("**",h+1))!==-1;){let c=h;for(;o[c+1]==="**";)c++;c>h&&o.splice(h+1,c-h);let u=o[h+1],f=o[h+2],d=o[h+3];if(u!==".."||!f||f==="."||f===".."||!d||d==="."||d==="..")continue;let m=o.length-1;if(t.length>=e||s+m>i)throw new RangeError("optimizationLevel 2: too many patterns from '**/..'");n=!0,o.splice(h,1);let p=o.slice(0);p[h]="**",s+=m,t.push(p),h--;}if(!this.preserveMultipleSlashes){for(let c=1;c<o.length-1;c++){let u=o[c];c===1&&u===""&&o[0]===""||(u==="."||u==="")&&(n=!0,o.splice(c,1),c--);}o[0]==="."&&o.length===2&&(o[1]==="."||o[1]==="")&&(n=!0,o.pop());}let a=this.#s(o)+1,l=a;for(;(l=o.indexOf("..",l+1))!==-1;){let c=o[l-1];if(c&&c!=="."&&c!==".."&&c!=="**"){n=!0;let f=l===1&&o[l+1]==="**"?["."]:[];o.splice(l-1,2,...f),o.length===0&&o.push(""),l=Math.max(l-2,a);}}}}while(n);return t}secondPhasePreProcess(t){let e=new Set,s=t.filter(o=>{let h=o.join("/");return e.has(h)?!1:(e.add(h),!0)}),i=new Map;for(let o of s){let h=[];for(let a=0;a<o.length;a++)o[a]==="*"&&h.push(a);h.length&&i.set(h.join(","),h);}if(!i.size||s.length*i.size>1e5)return s;let{dot:n}=this.options;return s.filter(o=>{for(let h of i.values()){if(h[h.length-1]>=o.length)continue;let a=[...o],l=!0,c=!1;for(let u of h){let f=o[u];if(f!=="*"){if(!f||f==="**"||!n&&f.startsWith(".")){l=!1;break}a[u]="*",c=!0;}}if(l&&c&&e.has(a.join("/")))return !1}return !0})}parseNegate(){if(this.nonegate)return;let t=this.pattern,e=!1,s=0;for(let i=0;i<t.length&&t.charAt(i)==="!";i++)e=!e,s++;s&&(this.pattern=t.slice(s)),this.negate=e;}#x(t,e,s,i){let n=0,o=0,h=this.isWindows?Ge(e):-1,a=h===-1?-1:Ge(s);if(a!==-1){let l=s[a],c=s[a+1];typeof l!="string"||typeof c!="string"?(n=h,o=a):e[h].toLowerCase()===l.toLowerCase()&&e[h+1].toLowerCase()===c.toLowerCase()&&(n=h+2,o=a+2);}else if(this.isWindows){let l=typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0]),c=!l&&t[0]===""&&t[1]===""&&t[2]==="?"&&/^[a-z]:$/i.test(t[3]),u=typeof s[0]=="string"&&/^[a-z]:$/i.test(s[0]),f=!u&&s[0]===""&&s[1]===""&&s[2]==="?"&&typeof s[3]=="string"&&/^[a-z]:$/i.test(s[3]),d=c?3:l?0:void 0,m=f?3:u?0:void 0;if(typeof d=="number"&&typeof m=="number"){let[p,b]=[t[d],s[m]];p.toLowerCase()===b.toLowerCase()&&(o=m+1,n=d+1);}}return t=e,s.includes(w.GLOBSTAR)?this.#S(t,s,i,n,o):this.#M(t,s,i,n,o)}#S(t,e,s,i,n){let{head:o,body:h,tail:a,segments:l}=this.#_(e,s,n);if(o.length){let u=i+o.length;if(!this.#M(t,o,s,i,0,u))return !1;i+=o.length,n+=o.length;}let c=0;if(a.length){if(a.length+i>t.length)return !1;let u=t.length-a.length;if(this.#M(t,a,s,u,0))c=a.length;else {if(t[t.length-1]!==""||i+a.length===t.length||(u--,!this.#M(t,a,s,u,0)))return !1;c=a.length+1;}}if(!h.length){let u=!!c;for(let f=i;f<t.length-c;f++){let d=String(t[f]);if(u=!0,d==="."||d===".."||!this.options.dot&&d.startsWith("."))return !1}return s||u}return !!this.#E(t,l,t.length-c,i,0,s,0,!!c,new Set)}#_(t,e,s){let i=this.#c.get(t);i||(i=[],this.#c.set(t,i));let n=s*2+(e?1:0),o=i[n];if(o)return o;let h=t.indexOf(w.GLOBSTAR,s),a=t.lastIndexOf(w.GLOBSTAR),l=t.slice(s,h),c=t.slice(h+1,e?void 0:a),u=e?[]:t.slice(a+1),f=[[[],0]],d=f[0],m=0,p=[0];for(let g of c)g===w.GLOBSTAR?(p.push(m),d=[[],0],f.push(d)):(d[0].push(g),m++);f.forEach((g,y)=>{g[1]=m-p[y];});let b={head:l,body:c,tail:u,segments:f};return i[n]=b,b}#E(t,e,s,i,n,o,h,a,l){let c=e[n];if(!c){if(o)return i>=s||i===s-1&&t[i]==="";for(let m=i;m<s;m++){a=!0;let p=t[m];if(p==="."||p===".."||!this.options.dot&&p.startsWith("."))return !1}return a}let[u,f]=c,d=o?s:s-f;for(;i<=d;){let m=n*(t.length+1)+i;if(l.has(m))return !1;if(l.add(m),this.#M(t,u,o,i,0,i+u.length)&&h<this.maxGlobstarRecursion){let g=this.#E(t,e,s,i+u.length,n+1,o,h+1,a,l);if(g!==!1)return g}if(i===d)break;let b=t[i];if(b==="."||b===".."||!this.options.dot&&b.startsWith("."))return !1;i++;}return o||null}#M(t,e,s,i,n,o=t.length){let h,a,l,c;for(h=i,a=n,c=Math.min(o,t.length),l=e.length;h<c&&a<l;h++,a++){let u=e[a],f=t[h];if(u===!1||u===w.GLOBSTAR||!V(u,f))return !1}if(h===c&&a===l)return !0;if(h===c)return s;if(a===l)return h===c-1&&t[h]==="";throw new Error("wtf?")}braceExpand(){return (0,w.braceExpand)(this.pattern,this.options)}#i(){let{pattern:t}=this;if(this.options.nobrace)return this.braceExpand();let e=57344;for(;t.includes(String.fromCharCode(e));)if(++e>63743)return this.braceExpand();let s=String.fromCharCode(e),i=!1,n=t.replace(Wn,(h,a,l)=>{let c=Number(a),u=Number(l);return !Number.isSafeInteger(c)||!Number.isSafeInteger(u)||Math.abs(c-u)+1<Ln?h:(i=!0,`${s}${a}..${l}${s}`)});if(!i)return this.braceExpand();let o=(0,w.braceExpand)(n,this.options);for(let h of o)for(let a of h.split("/")){let l=a.indexOf("[");if(l!==-1&&l<a.lastIndexOf(s))return this.braceExpand();if(!this.options.noext&&zn(a,s))return this.braceExpand()}return this.#g=s,o}parse(t){(0,Ut.assertValidPattern)(t);let e=this.options;if(t==="**")return w.GLOBSTAR;if(t==="")return "";let{nocase:s,nocaseMagicOnly:i,noext:n=!1,dot:o,normalize:h}=e,a=this.#g,l=a&&t.includes(a)?void 0:Gn(t,n);if(l!==void 0&&!(s&&!i&&t.toUpperCase()!==t.toLowerCase()))return this.#h(l);if(this.#o)return Ie;let c=this.#f.get(t);return c||(n||In(t),c=new Gs.Matcher(t,{nocase:s,noext:n,dot:o,normalize:h,...a&&{rangeMark:a}}),this.#f.set(t,c)),c}#A(t){return this.preserveMultipleSlashes?t.split("/"):this.isWindows&&/^\/\/[^/]+/.test(t)?["",...t.split(/\/+/)]:t.split(/\/+/)}match(t,e=this.partial){if(this.comment)return !1;if(this.empty)return t==="";if(t==="/"&&e)return !0;let s=this.options,i=this.#b(t);if(!i){if(!e&&!this.#a&&(this.#t||this.#n)&&qs!==t){qs=t;let l=this.#v(t);if(l==="no")return s.flipNegate?!1:this.negate;if(l==="yes")return s.flipNegate?!0:!this.negate}i=this.#p(t);}let n=i.parts,o=this.#e?i.resolved??=this.#O(n):n,h=this.set,a=n[n.length-1];if(!a)for(let l=n.length-2;!a&&l>=0;l--)a=n[l];for(let l=0;l<h.length;l++){let c=h[l],u=e?void 0:this.#d[l];if(u==="base"?V(c[0],a):u?this.#y(o,c,u):s.matchBase&&c.length===1?this.#x([a],[a],c,e):this.#x(n,o,c,e))return s.flipNegate?!0:!this.negate}return s.flipNegate?!1:this.negate}static defaults(t){return w.minimatch.defaults(t).Minimatch}};w.Minimatch=ot;var Un=je();Object.defineProperty(w,"escape",{enumerable:!0,get:function(){return Un.escape}});var qn=De();Object.defineProperty(w,"unescape",{enumerable:!0,get:function(){return qn.unescape}});w.minimatch.Minimatch=ot;w.minimatch.escape=En.escape;w.minimatch.unescape=On.unescape;});var oi=M(Kt=>{"use strict";var si=(r,t)=>()=>(t||r((t={exports:{}}).exports,t),t.exports),Xn=si(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.tracing=r.metrics=void 0;var t=require$$0$9;r.metrics=(0,t.channel)("lru-cache:metrics"),r.tracing=(0,t.tracingChannel)("lru-cache");}),Hn=si(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.defaultPerf=void 0,r.defaultPerf=typeof performance=="object"&&performance&&typeof performance.now=="function"?performance:Date;});Object.defineProperty(Kt,"__esModule",{value:!0});Kt.LRUCache=void 0;var O=Xn(),Kn=Hn(),Xe=()=>O.metrics.hasSubscribers||O.tracing.hasSubscribers,ii=new Set,ei=typeof process=="object"&&process?process:{},Vn=(r,t,e,s)=>{typeof ei.emitWarning=="function"?ei.emitWarning(r,t,e,s):console.error(`[${e}] ${t}: ${r}`);},Jn=r=>!ii.has(r),Y=r=>!!r&&r===Math.floor(r)&&r>0&&isFinite(r),ni=r=>Y(r)?r<=Math.pow(2,8)?Uint8Array:r<=Math.pow(2,16)?Uint16Array:r<=Math.pow(2,32)?Uint32Array:r<=Number.MAX_SAFE_INTEGER?Ht:null:null,Ht=class extends Array{constructor(r){super(r),this.fill(0);}},Yn=class mt{heap;length;static#t=!1;static create(t){let e=ni(t);if(!e)return [];mt.#t=!0;let s=new mt(t,e);return mt.#t=!1,s}constructor(t,e){if(!mt.#t)throw new TypeError("instantiate Stack using Stack.create(n)");this.heap=new e(t),this.length=0;}push(t){this.heap[this.length++]=t;}pop(){return this.heap[--this.length]}},Zn=class ri{#t;#n;#e;#a;#r;#d;#l;#f;get perf(){return this.#f}ttl;ttlResolution;ttlAutopurge;updateAgeOnGet;updateAgeOnHas;allowStale;noDisposeOnSet;noUpdateTTL;maxEntrySize;sizeCalculation;noDeleteOnFetchRejection;noDeleteOnStaleGet;allowStaleOnFetchAbort;allowStaleOnFetchRejection;ignoreFetchAbort;backgroundFetchSize;#o;#g;#c;#h;#s;#m;#v;#y;#w;#b;#p;#O;#x;#S;#_;#E;#M;#i;#A;static unsafeExposeInternals(t){return {starts:t.#x,ttls:t.#S,autopurgeTimers:t.#_,sizes:t.#O,keyMap:t.#c,keyList:t.#h,valList:t.#s,next:t.#m,prev:t.#v,get head(){return t.#y},get tail(){return t.#w},free:t.#b,isBackgroundFetch:e=>t.#u(e),backgroundFetch:(e,s,i,n)=>t.#L(e,s,i,n),moveToTail:e=>t.#K(e),indexes:e=>t.#R(e),rindexes:e=>t.#P(e),isStale:e=>t.#k(e)}}get max(){return this.#t}get maxSize(){return this.#n}get calculatedSize(){return this.#g}get size(){return this.#o}get fetchMethod(){return this.#d}get memoMethod(){return this.#l}get dispose(){return this.#e}get onInsert(){return this.#a}get disposeAfter(){return this.#r}constructor(t){let{max:e=0,ttl:s,ttlResolution:i=1,ttlAutopurge:n,updateAgeOnGet:o,updateAgeOnHas:h,allowStale:a,dispose:l,onInsert:c,disposeAfter:u,noDisposeOnSet:f,noUpdateTTL:d,maxSize:m=0,maxEntrySize:p=0,sizeCalculation:b,fetchMethod:g,memoMethod:y,noDeleteOnFetchRejection:_,noDeleteOnStaleGet:v,allowStaleOnFetchRejection:S,allowStaleOnFetchAbort:K,ignoreFetchAbort:B,backgroundFetchSize:U=1,perf:rt}=t;if(this.backgroundFetchSize=U,rt!==void 0&&typeof rt?.now!="function")throw new TypeError("perf option must have a now() method if specified");if(this.#f=rt??Kn.defaultPerf,e!==0&&!Y(e))throw new TypeError("max option must be a nonnegative integer");let ve=e?ni(e):Array;if(!ve)throw new Error("invalid max value: "+e);if(this.#t=e,this.#n=m,this.maxEntrySize=p||this.#n,this.sizeCalculation=b,this.sizeCalculation){if(!this.#n&&!this.maxEntrySize)throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");if(typeof this.sizeCalculation!="function")throw new TypeError("sizeCalculation set to non-function")}if(y!==void 0&&typeof y!="function")throw new TypeError("memoMethod must be a function if defined");if(this.#l=y,g!==void 0&&typeof g!="function")throw new TypeError("fetchMethod must be a function if specified");if(this.#d=g,this.#M=!!g,this.#c=new Map,this.#h=Array.from({length:e}).fill(void 0),this.#s=Array.from({length:e}).fill(void 0),this.#m=new ve(e),this.#v=new ve(e),this.#y=0,this.#w=0,this.#b=Yn.create(e),this.#o=0,this.#g=0,typeof l=="function"&&(this.#e=l),typeof c=="function"&&(this.#a=c),typeof u=="function"?(this.#r=u,this.#p=[]):(this.#r=void 0,this.#p=void 0),this.#E=!!this.#e,this.#A=!!this.#a,this.#i=!!this.#r,this.noDisposeOnSet=!!f,this.noUpdateTTL=!!d,this.noDeleteOnFetchRejection=!!_,this.allowStaleOnFetchRejection=!!S,this.allowStaleOnFetchAbort=!!K,this.ignoreFetchAbort=!!B,this.maxEntrySize!==0){if(this.#n!==0&&!Y(this.#n))throw new TypeError("maxSize must be a positive integer if specified");if(!Y(this.maxEntrySize))throw new TypeError("maxEntrySize must be a positive integer if specified");this.#U();}if(this.allowStale=!!a,this.noDeleteOnStaleGet=!!v,this.updateAgeOnGet=!!o,this.updateAgeOnHas=!!h,this.ttlResolution=Y(i)||i===0?i:1,this.ttlAutopurge=!!n,this.ttl=s||0,this.ttl){if(!Y(this.ttl))throw new TypeError("ttl must be a positive integer if specified");this.#T();}if(this.#t===0&&this.ttl===0&&this.#n===0)throw new TypeError("At least one of max, maxSize, or ttl is required");if(!this.ttlAutopurge&&!this.#t&&!this.#n){let _e="LRU_CACHE_UNBOUNDED";Jn(_e)&&(ii.add(_e),Vn("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.","UnboundedCacheWarning",_e,ri));}}getRemainingTTL(t){return this.#c.has(t)?1/0:0}#T(){let t=new Ht(this.#t),e=new Ht(this.#t);this.#S=t,this.#x=e;let s=this.ttlAutopurge?Array.from({length:this.#t}):void 0;this.#_=s,this.#z=(a,l,c=this.#f.now())=>{e[a]=l!==0?c:0,t[a]=l,i(a,l);},this.#C=a=>{e[a]=t[a]!==0?this.#f.now():0,i(a,t[a]);};let i=this.ttlAutopurge?(a,l)=>{if(s?.[a]&&(clearTimeout(s[a]),s[a]=void 0),l&&l!==0&&s){let c=setTimeout(()=>{this.#k(a)?(this.#W(this.#h[a],"expire"),s[a]=void 0):i(a,h(a));},l+1);c.unref&&c.unref(),s[a]=c;}}:()=>{};this.#F=(a,l)=>{if(t[l]){let c=t[l],u=e[l];if(!c||!u)return;a.ttl=c,a.start=u,a.now=n||o();let f=a.now-u;a.remainingTTL=c-f;}};let n=0,o=()=>{let a=this.#f.now();if(this.ttlResolution>0){n=a;let l=setTimeout(()=>n=0,this.ttlResolution);l.unref&&l.unref();}return a};this.getRemainingTTL=a=>{let l=this.#c.get(a);return l===void 0?0:h(l)};let h=a=>{let l=t[a],c=e[a];if(!l||!c)return 1/0;let u=(n||o())-c;return l-u};this.#k=a=>{let l=e[a],c=t[a];return !!c&&!!l&&(n||o())-l>c};}#C=()=>{};#F=()=>{};#z=()=>{};#k=()=>!1;#U(){let t=new Ht(this.#t);this.#g=0,this.#O=t,this.#j=e=>{this.#g-=t[e],t[e]=0;},this.#B=(e,s,i,n)=>{if(!Y(i)){if(this.#u(s))return this.backgroundFetchSize;if(n){if(typeof n!="function")throw new TypeError("sizeCalculation must be a function");if(i=n(s,e),!Y(i))throw new TypeError("sizeCalculation return invalid (expect positive integer)")}else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.")}return i},this.#N=(e,s,i)=>{if(t[e]=s,this.#n){let n=this.#n-t[e];for(;this.#g>n;)this.#$(!0);}this.#g+=t[e],i&&(i.entrySize=s,i.totalCalculatedSize=this.#g);};}#j=t=>{};#N=(t,e,s)=>{};#B=(t,e,s,i)=>{if(s||i)throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");return 0};*#R({allowStale:t=this.allowStale}={}){if(this.#o)for(let e=this.#w;this.#G(e)&&((t||!this.#k(e))&&(yield e),e!==this.#y);)e=this.#v[e];}*#P({allowStale:t=this.allowStale}={}){if(this.#o)for(let e=this.#y;this.#G(e)&&((t||!this.#k(e))&&(yield e),e!==this.#w);)e=this.#m[e];}#G(t){return t!==void 0&&this.#c.get(this.#h[t])===t}*entries(){for(let t of this.#R())this.#s[t]!==void 0&&this.#h[t]!==void 0&&!this.#u(this.#s[t])&&(yield [this.#h[t],this.#s[t]]);}*rentries(){for(let t of this.#P())this.#s[t]!==void 0&&this.#h[t]!==void 0&&!this.#u(this.#s[t])&&(yield [this.#h[t],this.#s[t]]);}*keys(){for(let t of this.#R()){let e=this.#h[t];e!==void 0&&!this.#u(this.#s[t])&&(yield e);}}*rkeys(){for(let t of this.#P()){let e=this.#h[t];e!==void 0&&!this.#u(this.#s[t])&&(yield e);}}*values(){for(let t of this.#R())this.#s[t]!==void 0&&!this.#u(this.#s[t])&&(yield this.#s[t]);}*rvalues(){for(let t of this.#P())this.#s[t]!==void 0&&!this.#u(this.#s[t])&&(yield this.#s[t]);}[Symbol.iterator](){return this.entries()}[Symbol.toStringTag]="LRUCache";find(t,e={}){for(let s of this.#R()){let i=this.#s[s],n=this.#u(i)?i.__staleWhileFetching:i;if(n!==void 0&&t(n,this.#h[s],this))return this.#H(this.#h[s],e)}}forEach(t,e=this){for(let s of this.#R()){let i=this.#s[s],n=this.#u(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#h[s],this);}}rforEach(t,e=this){for(let s of this.#P()){let i=this.#s[s],n=this.#u(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#h[s],this);}}purgeStale(){let t=!1;for(let e of this.#P({allowStale:!0}))this.#k(e)&&(this.#W(this.#h[e],"expire"),t=!0);return t}info(t){let e=this.#c.get(t);if(e===void 0)return;let s=this.#s[e],i=this.#u(s)?s.__staleWhileFetching:s;if(i===void 0)return;let n={value:i};if(this.#S&&this.#x){let o=this.#S[e],h=this.#x[e];if(o&&h){let a=o-(this.#f.now()-h);n.ttl=a,n.start=Date.now();}}return this.#O&&(n.size=this.#O[e]),n}dump(){let t=[];for(let e of this.#R({allowStale:!0})){let s=this.#h[e],i=this.#s[e],n=this.#u(i)?i.__staleWhileFetching:i;if(n===void 0||s===void 0)continue;let o={value:n};if(this.#S&&this.#x){o.ttl=this.#S[e];let h=this.#f.now()-this.#x[e];o.start=Math.floor(Date.now()-h);}this.#O&&(o.size=this.#O[e]),t.unshift([s,o]);}return t}load(t){this.clear();for(let[e,s]of t){if(s.start){let i=Date.now()-s.start;s.start=this.#f.now()-i;}this.#D(e,s.value,s);}}set(t,e,s={}){let{status:i=O.metrics.hasSubscribers?{}:void 0}=s;s.status=i,i&&(i.op="set",i.key=t,e!==void 0&&(i.value=e),i.cache=this);let n=this.#D(t,e,s);return i&&O.metrics.hasSubscribers&&O.metrics.publish(i),n}#D(t,e,s,i){let{ttl:n=this.ttl,start:o,noDisposeOnSet:h=this.noDisposeOnSet,sizeCalculation:a=this.sizeCalculation,status:l}=s,c=this.#u(e);if(e===void 0)return l&&(l.set="deleted"),this.delete(t),this;let{noUpdateTTL:u=this.noUpdateTTL}=s;l&&!c&&(l.value=e);let f=this.#B(t,e,s.size||0,a,l);if(this.maxEntrySize&&f>this.maxEntrySize)return this.#W(t,"set"),l&&(l.set="miss",l.maxEntrySizeExceeded=!0),this;let d=this.#o===0?void 0:this.#c.get(t);if(d===void 0)d=this.#o===0?this.#w:this.#b.length!==0?this.#b.pop():this.#o===this.#t?this.#$(!1):this.#o,this.#h[d]=t,this.#s[d]=e,this.#c.set(t,d),this.#m[this.#w]=d,this.#v[d]=this.#w,this.#w=d,this.#o++,this.#N(d,f,l),l&&(l.set="add"),u=!1,this.#A&&!c&&this.#a?.(e,t,"add");else {this.#K(d);let m=this.#s[d];if(e!==m){if(!h)if(this.#u(m)){m!==i&&m.__abortController.abort(new Error("replaced"));let{__staleWhileFetching:p}=m;p!==void 0&&p!==e&&(this.#E&&this.#e?.(p,t,"set"),this.#i&&this.#p?.push([p,t,"set"]));}else this.#E&&this.#e?.(m,t,"set"),this.#i&&this.#p?.push([m,t,"set"]);if(this.#j(d),this.#N(d,f,l),this.#s[d]=e,!c){let p=m&&this.#u(m)?m.__staleWhileFetching:m,b=p===void 0?"add":e!==p?"replace":"update";l&&(l.set=b,p!==void 0&&(l.oldValue=p)),this.#A&&this.onInsert?.(e,t,b);}}else c||(l&&(l.set="update"),this.#A&&this.onInsert?.(e,t,"update"));}if(n!==0&&!this.#S&&this.#T(),this.#S&&(u||this.#z(d,n,o),l&&this.#F(l,d)),!h&&this.#i&&this.#p){let m=this.#p,p;for(;p=m?.shift();)this.#r?.(...p);}return this}pop(){try{for(;this.#o;){let t=this.#s[this.#y];if(this.#$(!0),this.#u(t)){if(t.__staleWhileFetching)return t.__staleWhileFetching}else if(t!==void 0)return t}}finally{if(this.#i&&this.#p){let t=this.#p,e;for(;e=t?.shift();)this.#r?.(...e);}}}#$(t){let e=this.#y,s=this.#h[e],i=this.#s[e],n=this.#u(i);n&&i.__abortController.abort(new Error("evicted"));let o=n?i.__staleWhileFetching:i;return (this.#E||this.#i)&&o!==void 0&&(this.#E&&this.#e?.(o,s,"evict"),this.#i&&this.#p?.push([o,s,"evict"])),this.#j(e),this.#_?.[e]&&(clearTimeout(this.#_[e]),this.#_[e]=void 0),t&&(this.#h[e]=void 0,this.#s[e]=void 0,this.#b.push(e)),this.#o===1?(this.#y=this.#w=0,this.#b.length=0):this.#y=this.#m[e],this.#c.delete(s),this.#o--,e}has(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="has",s.key=t,s.cache=this);let i=this.#V(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#V(t,e={}){let{updateAgeOnHas:s=this.updateAgeOnHas,status:i}=e,n=this.#c.get(t);if(n!==void 0){let o=this.#s[n];if(this.#u(o)&&o.__staleWhileFetching===void 0)return !1;if(this.#k(n))i&&(i.has="stale",this.#F(i,n));else return s&&this.#C(n),i&&(i.has="hit",this.#F(i,n)),!0}else i&&(i.has="miss");return !1}peek(t,e={}){let{status:s=Xe()?{}:void 0}=e;s&&(s.op="peek",s.key=t,s.cache=this),e.status=s;let i=this.#q(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#q(t,e){let{status:s,allowStale:i=this.allowStale}=e,n=this.#c.get(t);if(n===void 0||!i&&this.#k(n)){s&&(s.peek=n===void 0?"miss":"stale");return}let o=this.#s[n],h=this.#u(o)?o.__staleWhileFetching:o;return s&&(h!==void 0?(s.peek="hit",s.value=h):s.peek="miss"),h}#L(t,e,s,i){let n=e===void 0?void 0:this.#s[e];if(this.#u(n))return n;let o=new AbortController,{signal:h}=s;h?.addEventListener("abort",()=>o.abort(h.reason),{signal:o.signal});let a={signal:o.signal,options:s,context:i},l=(p,b=!1)=>{let{aborted:g}=o.signal,y=s.ignoreFetchAbort&&p!==void 0,_=s.ignoreFetchAbort||!!(s.allowStaleOnFetchAbort&&p!==void 0);if(s.status&&(g&&!b?(s.status.fetchAborted=!0,s.status.fetchError=o.signal.reason,y&&(s.status.fetchAbortIgnored=!0)):s.status.fetchResolved=!0),g&&!y&&!b)return u(o.signal.reason,_);let v=d,S=this.#s[e];return (S===d||S===void 0&&y&&b)&&(p===void 0?v.__staleWhileFetching!==void 0?this.#s[e]=v.__staleWhileFetching:this.#W(t,"fetch"):(s.status&&(s.status.fetchUpdated=!0),this.#D(t,p,a.options,v))),p},c=p=>(s.status&&(s.status.fetchRejected=!0,s.status.fetchError=p),u(p,!1)),u=(p,b)=>{let{aborted:g}=o.signal,y=g&&s.allowStaleOnFetchAbort,_=y||s.allowStaleOnFetchRejection,v=_||s.noDeleteOnFetchRejection,S=d;if(this.#s[e]===d&&(!v||!b&&S.__staleWhileFetching===void 0?this.#W(t,"fetch"):y||(this.#s[e]=S.__staleWhileFetching)),_)return s.status&&S.__staleWhileFetching!==void 0&&(s.status.returnedStale=!0),S.__staleWhileFetching;if(S.__returned===S)throw p},f=(p,b)=>{let g=this.#d?.(t,n,a);o.signal.addEventListener("abort",()=>{(!s.ignoreFetchAbort||s.allowStaleOnFetchAbort)&&(p(void 0),s.allowStaleOnFetchAbort&&(p=y=>l(y,!0)));}),g&&g instanceof Promise?g.then(y=>p(y===void 0?void 0:y),b):g!==void 0&&p(g);};s.status&&(s.status.fetchDispatched=!0);let d=new Promise(f).then(l,c),m=Object.assign(d,{__abortController:o,__staleWhileFetching:n,__returned:void 0});return e===void 0?(this.#D(t,m,{...a.options,status:void 0}),e=this.#c.get(t)):this.#s[e]=m,m}#u(t){if(!this.#M)return !1;let e=t;return !!e&&e instanceof Promise&&e.hasOwnProperty("__staleWhileFetching")&&e.__abortController instanceof AbortController}fetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Xe()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#X(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#X(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,ttl:o=this.ttl,noDisposeOnSet:h=this.noDisposeOnSet,size:a=0,sizeCalculation:l=this.sizeCalculation,noUpdateTTL:c=this.noUpdateTTL,noDeleteOnFetchRejection:u=this.noDeleteOnFetchRejection,allowStaleOnFetchRejection:f=this.allowStaleOnFetchRejection,ignoreFetchAbort:d=this.ignoreFetchAbort,allowStaleOnFetchAbort:m=this.allowStaleOnFetchAbort,context:p,forceRefresh:b=!1,status:g,signal:y}=e;if(g&&(g.op="fetch",g.key=t,b&&(g.forceRefresh=!0),g.cache=this),!this.#M)return g&&(g.fetch="get"),this.#H(t,{allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,status:g});let _={allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,ttl:o,noDisposeOnSet:h,size:a,sizeCalculation:l,noUpdateTTL:c,noDeleteOnFetchRejection:u,allowStaleOnFetchRejection:f,allowStaleOnFetchAbort:m,ignoreFetchAbort:d,status:g,signal:y},v=this.#c.get(t);if(v===void 0){g&&(g.fetch="miss");let S=this.#L(t,v,_,p);return S.__returned=S}else {let S=this.#s[v];if(this.#u(S)){let rt=s&&S.__staleWhileFetching!==void 0;return g&&(g.fetch="inflight",rt&&(g.returnedStale=!0)),rt?S.__staleWhileFetching:S.__returned=S}let K=this.#k(v);if(!b&&!K)return g&&(g.fetch="hit"),this.#K(v),i&&this.#C(v),g&&this.#F(g,v),S;let B=this.#L(t,v,_,p),U=B.__staleWhileFetching!==void 0&&s;return g&&(g.fetch=K?"stale":"refresh",U&&K&&(g.returnedStale=!0)),U?B.__staleWhileFetching:B.__returned=B}}forceFetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Xe()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#I(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#I(t,e={}){let s=await this.#X(t,e);if(s===void 0)throw new Error("fetch() returned undefined");return s}memo(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="memo",s.key=t,e.context&&(s.context=e.context),s.cache=this);let i=this.#Z(t,e);return s&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s),i}#Z(t,e={}){let s=this.#l;if(!s)throw new Error("no memoMethod provided to constructor");let{context:i,status:n,forceRefresh:o,...h}=e;n&&o&&(n.forceRefresh=!0);let a=this.#H(t,h),l=o||a===void 0;if(n&&(n.memo=l?"miss":"hit",l||(n.value=a)),!l)return a;let c=s(t,a,{options:h,context:i});return n&&(n.value=c),this.#D(t,c,h),c}get(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="get",s.key=t,s.cache=this);let i=this.#H(t,e);return s&&(i!==void 0&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s)),i}#H(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,status:o}=e,h=this.#c.get(t);if(h===void 0){o&&(o.get="miss");return}let a=this.#s[h],l=this.#u(a);return o&&this.#F(o,h),this.#k(h)?l?(o&&(o.get="stale-fetching"),s&&a.__staleWhileFetching!==void 0?(o&&(o.returnedStale=!0),a.__staleWhileFetching):void 0):(n||this.#W(t,"expire"),o&&(o.get="stale"),s?(o&&(o.returnedStale=!0),a):void 0):(o&&(o.get=l?"fetching":"hit"),this.#K(h),i&&this.#C(h),l?a.__staleWhileFetching:a)}#J(t,e){this.#v[e]=t,this.#m[t]=e;}#K(t){t!==this.#w&&(t===this.#y?this.#y=this.#m[t]:this.#J(this.#v[t],this.#m[t]),this.#J(this.#w,t),this.#w=t);}delete(t){return this.#W(t,"delete")}#W(t,e){O.metrics.hasSubscribers&&O.metrics.publish({op:"delete",delete:e,key:t,cache:this});let s=!1;if(this.#o!==0){let i=this.#c.get(t);if(i!==void 0)if(this.#_?.[i]&&(clearTimeout(this.#_[i]),this.#_[i]=void 0),s=!0,this.#o===1)this.#Y(e);else {this.#j(i);let n=this.#s[i];if(this.#u(n)?n.__abortController.abort(new Error("deleted")):(this.#E||this.#i)&&(this.#E&&this.#e?.(n,t,e),this.#i&&this.#p?.push([n,t,e])),this.#c.delete(t),this.#h[i]=void 0,this.#s[i]=void 0,i===this.#w)this.#w=this.#v[i];else if(i===this.#y)this.#y=this.#m[i];else {let o=this.#v[i];this.#m[o]=this.#m[i];let h=this.#m[i];this.#v[h]=this.#v[i];}this.#o--,this.#b.push(i);}}if(this.#i&&this.#p?.length){let i=this.#p,n;for(;n=i?.shift();)this.#r?.(...n);}return s}clear(){return this.#Y("delete")}#Y(t){for(let e of this.#P({allowStale:!0})){let s=this.#s[e];if(this.#u(s))s.__abortController.abort(new Error("deleted"));else {let i=this.#h[e];this.#E&&this.#e?.(s,i,t),this.#i&&this.#p?.push([s,i,t]);}}if(this.#c.clear(),this.#s.fill(void 0),this.#h.fill(void 0),this.#S&&this.#x){this.#S.fill(0),this.#x.fill(0);for(let e of this.#_??[])e!==void 0&&clearTimeout(e);this.#_?.fill(void 0);}if(this.#O&&this.#O.fill(0),this.#y=0,this.#w=0,this.#b.length=0,this.#g=0,this.#o=0,this.#i&&this.#p){let e=this.#p,s;for(;s=e?.shift();)this.#r?.(...s);}}};Kt.LRUCache=Zn;});var ts=M(N=>{"use strict";var Qn=N&&N.__importDefault||function(r){return r&&r.__esModule?r:{default:r}};Object.defineProperty(N,"__esModule",{value:!0});N.Minipass=N.isWritable=N.isReadable=N.isStream=void 0;var hi=typeof process=="object"&&process?process:{stdout:null,stderr:null},Qe=require$$1$2,ui=Qn(require$$0$6),tr=require$$3,er=r=>!!r&&typeof r=="object"&&(r instanceof ee||r instanceof ui.default||(0,N.isReadable)(r)||(0,N.isWritable)(r));N.isStream=er;var sr=r=>!!r&&typeof r=="object"&&r instanceof Qe.EventEmitter&&typeof r.pipe=="function"&&r.pipe!==ui.default.Writable.prototype.pipe;N.isReadable=sr;var ir=r=>!!r&&typeof r=="object"&&r instanceof Qe.EventEmitter&&typeof r.write=="function"&&typeof r.end=="function";N.isWritable=ir;var X=Symbol("EOF"),H=Symbol("maybeEmitEnd"),Z=Symbol("emittedEnd"),Vt=Symbol("emittingEnd"),wt=Symbol("emittedError"),Jt=Symbol("closed"),ai=Symbol("read"),Yt=Symbol("flush"),li=Symbol("flushChunk"),W=Symbol("encoding"),ht=Symbol("decoder"),k=Symbol("flowing"),bt=Symbol("paused"),at=Symbol("resume"),A=Symbol("buffer"),F=Symbol("pipes"),C=Symbol("bufferLength"),He=Symbol("bufferPush"),Zt=Symbol("bufferShift"),P=Symbol("objectMode"),x=Symbol("destroyed"),Ke=Symbol("error"),Ve=Symbol("emitData"),ci=Symbol("emitEnd"),Je=Symbol("emitEnd2"),G=Symbol("async"),Ye=Symbol("abort"),Qt=Symbol("aborted"),yt=Symbol("signal"),st=Symbol("dataListeners"),j=Symbol("discarded"),St=r=>Promise.resolve().then(r),nr=r=>r(),rr=r=>r==="end"||r==="finish"||r==="prefinish",or=r=>r instanceof ArrayBuffer||!!r&&typeof r=="object"&&r.constructor&&r.constructor.name==="ArrayBuffer"&&r.byteLength>=0,hr=r=>!Buffer.isBuffer(r)&&ArrayBuffer.isView(r),te=class{src;dest;opts;ondrain;constructor(t,e,s){this.src=t,this.dest=e,this.opts=s,this.ondrain=()=>t[at](),this.dest.on("drain",this.ondrain);}unpipe(){this.dest.removeListener("drain",this.ondrain);}proxyErrors(t){}end(){this.unpipe(),this.opts.end&&this.dest.end();}},Ze=class extends te{unpipe(){this.src.removeListener("error",this.proxyErrors),super.unpipe();}constructor(t,e,s){super(t,e,s),this.proxyErrors=i=>this.dest.emit("error",i),t.on("error",this.proxyErrors);}},ar=r=>!!r.objectMode,lr=r=>!r.objectMode&&!!r.encoding&&r.encoding!=="buffer",ee=class extends Qe.EventEmitter{[k]=!1;[bt]=!1;[F]=[];[A]=[];[P];[W];[G];[ht];[X]=!1;[Z]=!1;[Vt]=!1;[Jt]=!1;[wt]=null;[C]=0;[x]=!1;[yt];[Qt]=!1;[st]=0;[j]=!1;writable=!0;readable=!0;constructor(...t){let e=t[0]||{};if(super(),e.objectMode&&typeof e.encoding=="string")throw new TypeError("Encoding and objectMode may not be used together");ar(e)?(this[P]=!0,this[W]=null):lr(e)?(this[W]=e.encoding,this[P]=!1):(this[P]=!1,this[W]=null),this[G]=!!e.async,this[ht]=this[W]?new tr.StringDecoder(this[W]):null,e&&e.debugExposeBuffer===!0&&Object.defineProperty(this,"buffer",{get:()=>this[A]}),e&&e.debugExposePipes===!0&&Object.defineProperty(this,"pipes",{get:()=>this[F]});let{signal:s}=e;s&&(this[yt]=s,s.aborted?this[Ye]():s.addEventListener("abort",()=>this[Ye]()));}get bufferLength(){return this[C]}get encoding(){return this[W]}set encoding(t){throw new Error("Encoding must be set at instantiation time")}setEncoding(t){throw new Error("Encoding must be set at instantiation time")}get objectMode(){return this[P]}set objectMode(t){throw new Error("objectMode must be set at instantiation time")}get async(){return this[G]}set async(t){this[G]=this[G]||!!t;}[Ye](){this[Qt]=!0,this.emit("abort",this[yt]?.reason),this.destroy(this[yt]?.reason);}get aborted(){return this[Qt]}set aborted(t){}write(t,e,s){if(this[Qt])return !1;if(this[X])throw new Error("write after end");if(this[x])return this.emit("error",Object.assign(new Error("Cannot call write after a stream was destroyed"),{code:"ERR_STREAM_DESTROYED"})),!0;typeof e=="function"&&(s=e,e="utf8"),e||(e="utf8");let i=this[G]?St:nr;if(!this[P]&&!Buffer.isBuffer(t)){if(hr(t))t=Buffer.from(t.buffer,t.byteOffset,t.byteLength);else if(or(t))t=Buffer.from(t);else if(typeof t!="string")throw new Error("Non-contiguous data written to non-objectMode stream")}return this[P]?(this[k]&&this[C]!==0&&this[Yt](!0),this[k]?this.emit("data",t):this[He](t),this[C]!==0&&this.emit("readable"),s&&i(s),this[k]):t.length?(typeof t=="string"&&!(e===this[W]&&!this[ht]?.lastNeed)&&(t=Buffer.from(t,e)),Buffer.isBuffer(t)&&this[W]&&(t=this[ht].write(t)),this[k]&&this[C]!==0&&this[Yt](!0),this[k]?this.emit("data",t):this[He](t),this[C]!==0&&this.emit("readable"),s&&i(s),this[k]):(this[C]!==0&&this.emit("readable"),s&&i(s),this[k])}read(t){if(this[x])return null;if(this[j]=!1,this[C]===0||t===0||t&&t>this[C])return this[H](),null;this[P]&&(t=null),this[A].length>1&&!this[P]&&(this[A]=[this[W]?this[A].join(""):Buffer.concat(this[A],this[C])]);let e=this[ai](t||null,this[A][0]);return this[H](),e}[ai](t,e){if(this[P])this[Zt]();else {let s=e;t===s.length||t===null?this[Zt]():typeof s=="string"?(this[A][0]=s.slice(t),e=s.slice(0,t),this[C]-=t):(this[A][0]=s.subarray(t),e=s.subarray(0,t),this[C]-=t);}return this.emit("data",e),!this[A].length&&!this[X]&&this.emit("drain"),e}end(t,e,s){return typeof t=="function"&&(s=t,t=void 0),typeof e=="function"&&(s=e,e="utf8"),t!==void 0&&this.write(t,e),s&&this.once("end",s),this[X]=!0,this.writable=!1,(this[k]||!this[bt])&&this[H](),this}[at](){this[x]||(!this[st]&&!this[F].length&&(this[j]=!0),this[bt]=!1,this[k]=!0,this.emit("resume"),this[A].length?this[Yt]():this[X]?this[H]():this.emit("drain"));}resume(){return this[at]()}pause(){this[k]=!1,this[bt]=!0,this[j]=!1;}get destroyed(){return this[x]}get flowing(){return this[k]}get paused(){return this[bt]}[He](t){this[P]?this[C]+=1:this[C]+=t.length,this[A].push(t);}[Zt](){return this[P]?this[C]-=1:this[C]-=this[A][0].length,this[A].shift()}[Yt](t=!1){do;while(this[li](this[Zt]())&&this[A].length);!t&&!this[A].length&&!this[X]&&this.emit("drain");}[li](t){return this.emit("data",t),this[k]}pipe(t,e){if(this[x])return t;this[j]=!1;let s=this[Z];return e=e||{},t===hi.stdout||t===hi.stderr?e.end=!1:e.end=e.end!==!1,e.proxyErrors=!!e.proxyErrors,s?e.end&&t.end():(this[F].push(e.proxyErrors?new Ze(this,t,e):new te(this,t,e)),this[G]?St(()=>this[at]()):this[at]()),t}unpipe(t){let e=this[F].find(s=>s.dest===t);e&&(this[F].length===1?(this[k]&&this[st]===0&&(this[k]=!1),this[F]=[]):this[F].splice(this[F].indexOf(e),1),e.unpipe());}addListener(t,e){return this.on(t,e)}on(t,e){let s=super.on(t,e);if(t==="data")this[j]=!1,this[st]++,!this[F].length&&!this[k]&&this[at]();else if(t==="readable"&&this[C]!==0)super.emit("readable");else if(rr(t)&&this[Z])super.emit(t),this.removeAllListeners(t);else if(t==="error"&&this[wt]){let i=e;this[G]?St(()=>i.call(this,this[wt])):i.call(this,this[wt]);}return s}removeListener(t,e){return this.off(t,e)}off(t,e){let s=super.off(t,e);return t==="data"&&(this[st]=this.listeners("data").length,this[st]===0&&!this[j]&&!this[F].length&&(this[k]=!1)),s}removeAllListeners(t){let e=super.removeAllListeners(t);return (t==="data"||t===void 0)&&(this[st]=0,!this[j]&&!this[F].length&&(this[k]=!1)),e}get emittedEnd(){return this[Z]}[H](){!this[Vt]&&!this[Z]&&!this[x]&&this[A].length===0&&this[X]&&(this[Vt]=!0,this.emit("end"),this.emit("prefinish"),this.emit("finish"),this[Jt]&&this.emit("close"),this[Vt]=!1);}emit(t,...e){let s=e[0];if(t!=="error"&&t!=="close"&&t!==x&&this[x])return !1;if(t==="data")return !this[P]&&!s?!1:this[G]?(St(()=>this[Ve](s)),!0):this[Ve](s);if(t==="end")return this[ci]();if(t==="close"){if(this[Jt]=!0,!this[Z]&&!this[x])return !1;let n=super.emit("close");return this.removeAllListeners("close"),n}else if(t==="error"){this[wt]=s,super.emit(Ke,s);let n=!this[yt]||this.listeners("error").length?super.emit("error",s):!1;return this[H](),n}else if(t==="resume"){let n=super.emit("resume");return this[H](),n}else if(t==="finish"||t==="prefinish"){let n=super.emit(t);return this.removeAllListeners(t),n}let i=super.emit(t,...e);return this[H](),i}[Ve](t){for(let s of this[F])s.dest.write(t)===!1&&this.pause();let e=this[j]?!1:super.emit("data",t);return this[H](),e}[ci](){return this[Z]?!1:(this[Z]=!0,this.readable=!1,this[G]?(St(()=>this[Je]()),!0):this[Je]())}[Je](){if(this[ht]){let e=this[ht].end();if(e){for(let s of this[F])s.dest.write(e);this[j]||super.emit("data",e);}}for(let e of this[F])e.end();let t=super.emit("end");return this.removeAllListeners("end"),t}async collect(){let t=Object.assign([],{dataLength:0});this[P]||(t.dataLength=0);let e=this.promise();return this.on("data",s=>{t.push(s),this[P]||(t.dataLength+=s.length);}),await e,t}async concat(){if(this[P])throw new Error("cannot concat in objectMode");let t=await this.collect();return this[W]?t.join(""):Buffer.concat(t,t.dataLength)}async promise(){return new Promise((t,e)=>{this.on(x,()=>e(new Error("stream destroyed"))),this.on("error",s=>e(s)),this.on("end",()=>t());})}[Symbol.asyncIterator](){this[j]=!1;let t=!1,e=async()=>(this.pause(),t=!0,{value:void 0,done:!0});return {next:()=>{if(t)return e();let i=this.read();if(i!==null)return Promise.resolve({done:!1,value:i});if(this[X])return e();let n,o,h=u=>{this.off("data",a),this.off("end",l),this.off(x,c),e(),o(u);},a=u=>{this.off("error",h),this.off("end",l),this.off(x,c),this.pause(),n({value:u,done:!!this[X]});},l=()=>{this.off("error",h),this.off("data",a),this.off(x,c),e(),n({done:!0,value:void 0});},c=()=>h(new Error("stream destroyed"));return new Promise((u,f)=>{o=f,n=u,this.once(x,c),this.once("error",h),this.once("end",l),this.once("data",a);})},throw:e,return:e,[Symbol.asyncIterator](){return this},[Symbol.asyncDispose]:async()=>{}}}[Symbol.iterator](){this[j]=!1;let t=!1,e=()=>(this.pause(),this.off(Ke,e),this.off(x,e),this.off("end",e),t=!0,{done:!0,value:void 0}),s=()=>{if(t)return e();let i=this.read();return i===null?e():{done:!1,value:i}};return this.once("end",e),this.once(Ke,e),this.once(x,e),{next:s,throw:e,return:e,[Symbol.iterator](){return this},[Symbol.dispose]:()=>{}}}destroy(t){if(this[x])return t?this.emit("error",t):this.emit(x),this;this[x]=!0,this[j]=!0,this[A].length=0,this[C]=0;let e=this;return typeof e.close=="function"&&!this[Jt]&&e.close(),t?this.emit("error",t):this.emit(x),this}static get isStream(){return N.isStream}};N.Minipass=ee;});var xi=M(E=>{"use strict";var cr=E&&E.__createBinding||(Object.create?(function(r,t,e,s){s===void 0&&(s=e);var i=Object.getOwnPropertyDescriptor(t,e);(!i||("get"in i?!t.__esModule:i.writable||i.configurable))&&(i={enumerable:!0,get:function(){return t[e]}}),Object.defineProperty(r,s,i);}):(function(r,t,e,s){s===void 0&&(s=e),r[s]=t[e];})),ur=E&&E.__setModuleDefault||(Object.create?(function(r,t){Object.defineProperty(r,"default",{enumerable:!0,value:t});}):function(r,t){r.default=t;}),fr=E&&E.__importStar||(function(){var r=function(t){return r=Object.getOwnPropertyNames||function(e){var s=[];for(var i in e)Object.prototype.hasOwnProperty.call(e,i)&&(s[s.length]=i);return s},r(t)};return function(t){if(t&&t.__esModule)return t;var e={};if(t!=null)for(var s=r(t),i=0;i<s.length;i++)s[i]!=="default"&&cr(e,t,s[i]);return ur(e,t),e}})();Object.defineProperty(E,"__esModule",{value:!0});E.PathScurry=E.Path=E.PathScurryDarwin=E.PathScurryPosix=E.PathScurryWin32=E.PathScurryBase=E.PathPosix=E.PathWin32=E.PathBase=E.ChildrenCache=E.ResolveCache=void 0;var le=oi(),oe=path__default$1,dr=require$$5$2,_t=fs__default$1,pr=fr(fs__default),gr=_t.realpathSync.native,se=fs__default$2,fi=ts(),Et={lstatSync:_t.lstatSync,readdir:_t.readdir,readdirSync:_t.readdirSync,readlinkSync:_t.readlinkSync,realpathSync:gr,promises:{lstat:se.lstat,readdir:se.readdir,readlink:se.readlink,realpath:se.realpath}},bi=r=>!r||r===Et||r===pr?Et:{...Et,...r,promises:{...Et.promises,...r.promises}},mr=/^\\\\\?\\([a-z]:)\\?$/i,wr=/^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i,br=/^\\\\[^\\?]+\\[^\\]+$/,di=r=>r.replace(/\//g,"\\").replace(mr,"$1\\").replace(wr,"\\\\$1\\").replace(br,"$&\\"),yr=/^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i,Sr=/^[\\/]{2}\?[\\/](?=[a-z]:)/i,vr=/^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i,_r=/[\\/]/,L=0,yi=1,Si=2,I=4,vi=6,_i=8,it=10,Ei=12,D=15,vt=~D,es=16,pi=32,Ot=64,z=128,ie=256,re=512,gi=Ot|z|re,Er=1023,ss=r=>r.isFile()?_i:r.isDirectory()?I:r.isSymbolicLink()?it:r.isCharacterDevice()?Si:r.isBlockDevice()?vi:r.isSocket()?Ei:r.isFIFO()?yi:L,mi=new le.LRUCache({max:2**12}),xt=r=>{let t=mi.get(r);if(t)return t;let e=r.normalize("NFKD");return mi.set(r,e),e},wi=new le.LRUCache({max:2**12}),ne=r=>{let t=wi.get(r);if(t)return t;let e=xt(r.toLowerCase());return wi.set(r,e),e},Mt=class extends le.LRUCache{constructor(){super({max:256});}};E.ResolveCache=Mt;var he=class extends le.LRUCache{constructor(t=16*1024){super({maxSize:t,sizeCalculation:e=>e.length+1});}};E.ChildrenCache=he;var Oi=Symbol("PathScurry setAsCwd"),R=class{name;root;roots;parent;nocase;isCWD=!1;#t;#n;get dev(){return this.#n}#e;get mode(){return this.#e}#a;get nlink(){return this.#a}#r;get uid(){return this.#r}#d;get gid(){return this.#d}#l;get rdev(){return this.#l}#f;get blksize(){return this.#f}#o;get ino(){return this.#o}#g;get size(){return this.#g}#c;get blocks(){return this.#c}#h;get atimeMs(){return this.#h}#s;get mtimeMs(){return this.#s}#m;get ctimeMs(){return this.#m}#v;get birthtimeMs(){return this.#v}#y;get atime(){return this.#y}#w;get mtime(){return this.#w}#b;get ctime(){return this.#b}#p;get birthtime(){return this.#p}#O;#x;#S;#_;#E;#M;#i;#A;#T;#C;get parentPath(){return (this.parent||this).fullpath()}get path(){return this.parentPath}constructor(t,e=L,s,i,n,o,h){this.name=t,this.#O=n?ne(t):xt(t),this.#i=e&Er,this.nocase=n,this.roots=i,this.root=s||this,this.#A=o,this.#S=h.fullpath,this.#E=h.relative,this.#M=h.relativePosix,this.parent=h.parent,this.parent?this.#t=this.parent.#t:this.#t=bi(h.fs);}get fs(){return this.#t}depth(){return this.#x!==void 0?this.#x:this.parent?this.#x=this.parent.depth()+1:this.#x=0}childrenCache(){return this.#A}resolve(t){if(!t)return this;let e=this.getRootString(t),i=t.substring(e.length).split(this.splitSep);return e?this.getRoot(e).#F(i):this.#F(i)}#F(t){let e=this;for(let s of t)e=e.child(s);return e}children(){let t=this.#A.get(this);if(t)return t;let e=Object.assign([],{provisional:0});return this.#A.set(this,e),this.#i&=~es,e}child(t,e){if(t===""||t===".")return this;if(t==="..")return this.parent||this;let s=this.children(),i=this.nocase?ne(t):xt(t);for(let a of s)if(a.#O===i)return a;let n=this.parent?this.sep:"",o=this.#S?this.#S+n+t:void 0,h=this.newChild(t,L,{...e,parent:this,fullpath:o});return this.canReaddir()||(h.#i|=z),s.push(h),h}relative(){if(this.isCWD)return "";if(this.#E!==void 0)return this.#E;let t=this.name,e=this.parent;if(!e)return this.#E=this.name;let s=e.relative();return s+(!s||!e.parent?"":this.sep)+t}relativePosix(){if(this.sep==="/")return this.relative();if(this.isCWD)return "";if(this.#M!==void 0)return this.#M;let t=this.name,e=this.parent;if(!e)return this.#M=this.fullpathPosix();let s=e.relativePosix();return s+(!s||!e.parent?"":"/")+t}fullpath(){if(this.#S!==void 0)return this.#S;let t=this.name,e=this.parent;if(!e)return this.#S=this.name;let i=e.fullpath()+(e.parent?this.sep:"")+t;return this.#S=i}fullpathPosix(){if(this.#_!==void 0)return this.#_;if(this.sep==="/")return this.#_=this.fullpath();if(!this.parent){let i=this.fullpath().replace(/\\/g,"/");return /^[a-z]:\//i.test(i)?this.#_=`//?/${i}`:this.#_=i}let t=this.parent,e=t.fullpathPosix(),s=e+(!e||!t.parent?"":"/")+this.name;return this.#_=s}isUnknown(){return (this.#i&D)===L}isType(t){return this[`is${t}`]()}getType(){return this.isUnknown()?"Unknown":this.isDirectory()?"Directory":this.isFile()?"File":this.isSymbolicLink()?"SymbolicLink":this.isFIFO()?"FIFO":this.isCharacterDevice()?"CharacterDevice":this.isBlockDevice()?"BlockDevice":this.isSocket()?"Socket":"Unknown"}isFile(){return (this.#i&D)===_i}isDirectory(){return (this.#i&D)===I}isCharacterDevice(){return (this.#i&D)===Si}isBlockDevice(){return (this.#i&D)===vi}isFIFO(){return (this.#i&D)===yi}isSocket(){return (this.#i&D)===Ei}isSymbolicLink(){return (this.#i&it)===it}lstatCached(){return this.#i&pi?this:void 0}readlinkCached(){return this.#T}realpathCached(){return this.#C}readdirCached(){let t=this.children();return t.slice(0,t.provisional)}canReadlink(){if(this.#T)return !0;if(!this.parent)return !1;let t=this.#i&D;return !(t!==L&&t!==it||this.#i&ie||this.#i&z)}calledReaddir(){return !!(this.#i&es)}isENOENT(){return !!(this.#i&z)}isNamed(t){return this.nocase?this.#O===ne(t):this.#O===xt(t)}async readlink(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=await this.#t.promises.readlink(this.fullpath()),s=(await this.parent.realpath())?.resolve(e);if(s)return this.#T=s}catch(e){this.#P(e.code);return}}readlinkSync(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=this.#t.readlinkSync(this.fullpath()),s=this.parent.realpathSync()?.resolve(e);if(s)return this.#T=s}catch(e){this.#P(e.code);return}}#z(t){this.#i|=es;for(let e=t.provisional;e<t.length;e++){let s=t[e];s&&s.#k();}}#k(){this.#i&z||(this.#i=(this.#i|z)&vt,this.#U());}#U(){let t=this.children();t.provisional=0;for(let e of t)e.#k();}#j(){this.#i|=re,this.#N();}#N(){if(this.#i&Ot)return;let t=this.#i;(t&D)===I&&(t&=vt),this.#i=t|Ot,this.#U();}#B(t=""){t==="ENOTDIR"||t==="EPERM"?this.#N():t==="ENOENT"?this.#k():this.children().provisional=0;}#R(t=""){t==="ENOTDIR"?this.parent.#N():t==="ENOENT"&&this.#k();}#P(t=""){let e=this.#i;e|=ie,t==="ENOENT"&&(e|=z),(t==="EINVAL"||t==="UNKNOWN")&&(e&=vt),this.#i=e,t==="ENOTDIR"&&this.parent&&this.parent.#N();}#G(t,e){return this.#$(t,e)||this.#D(t,e)}#D(t,e){let s=ss(t),i=this.newChild(t.name,s,{parent:this}),n=i.#i&D;return n!==I&&n!==it&&n!==L&&(i.#i|=Ot),e.unshift(i),e.provisional++,i}#$(t,e){for(let s=e.provisional;s<e.length;s++){let i=e[s];if((this.nocase?ne(t.name):xt(t.name))===i.#O)return this.#V(t,i,s,e)}}#V(t,e,s,i){let n=e.name;return e.#i=e.#i&vt|ss(t),n!==t.name&&(e.name=t.name),s!==i.provisional&&(s===i.length-1?i.pop():i.splice(s,1),i.unshift(e)),i.provisional++,e}async lstat(){if((this.#i&z)===0)try{return this.#q(await this.#t.promises.lstat(this.fullpath())),this}catch(t){this.#R(t.code);}}lstatSync(){if((this.#i&z)===0)try{return this.#q(this.#t.lstatSync(this.fullpath())),this}catch(t){this.#R(t.code);}}#q(t){let{atime:e,atimeMs:s,birthtime:i,birthtimeMs:n,blksize:o,blocks:h,ctime:a,ctimeMs:l,dev:c,gid:u,ino:f,mode:d,mtime:m,mtimeMs:p,nlink:b,rdev:g,size:y,uid:_}=t;this.#y=e,this.#h=s,this.#p=i,this.#v=n,this.#f=o,this.#c=h,this.#b=a,this.#m=l,this.#n=c,this.#d=u,this.#o=f,this.#e=d,this.#w=m,this.#s=p,this.#a=b,this.#l=g,this.#g=y,this.#r=_;let v=ss(t);this.#i=this.#i&vt|v|pi,v!==L&&v!==I&&v!==it&&(this.#i|=Ot);}#L=[];#u=!1;#X(t){this.#u=!1;let e=this.#L.slice();this.#L.length=0,e.forEach(s=>s(null,t));}readdirCB(t,e=!1){if(!this.canReaddir()){e?t(null,[]):queueMicrotask(()=>t(null,[]));return}let s=this.children();if(this.calledReaddir()){let n=s.slice(0,s.provisional);e?t(null,n):queueMicrotask(()=>t(null,n));return}if(this.#L.push(t),this.#u)return;this.#u=!0;let i=this.fullpath();this.#t.readdir(i,{withFileTypes:!0},(n,o)=>{if(n)this.#B(n.code),s.provisional=0;else {for(let h of o)this.#G(h,s);this.#z(s);}this.#X(s.slice(0,s.provisional));});}#I;async readdir(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();if(this.#I)await this.#I;else {let s=()=>{};this.#I=new Promise(i=>s=i);try{for(let i of await this.#t.promises.readdir(e,{withFileTypes:!0}))this.#G(i,t);this.#z(t);}catch(i){this.#B(i.code),t.provisional=0;}this.#I=void 0,s();}return t.slice(0,t.provisional)}readdirSync(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();try{for(let s of this.#t.readdirSync(e,{withFileTypes:!0}))this.#G(s,t);this.#z(t);}catch(s){this.#B(s.code),t.provisional=0;}return t.slice(0,t.provisional)}canReaddir(){if(this.#i&gi)return !1;let t=D&this.#i;return t===L||t===I||t===it}shouldWalk(t,e){return (this.#i&I)===I&&!(this.#i&gi)&&!t.has(this)&&(!e||e(this))}async realpath(){if(this.#C)return this.#C;if(!((re|ie|z)&this.#i))try{let t=await this.#t.promises.realpath(this.fullpath());return this.#C=this.resolve(t)}catch{this.#j();}}realpathSync(){if(this.#C)return this.#C;if(!((re|ie|z)&this.#i))try{let t=this.#t.realpathSync(this.fullpath());return this.#C=this.resolve(t)}catch{this.#j();}}[Oi](t){if(t===this)return;t.isCWD=!1,this.isCWD=!0;let e=new Set([]),s=[],i=this;for(;i&&i.parent;)e.add(i),i.#E=s.join(this.sep),i.#M=s.join("/"),i=i.parent,s.push("..");for(i=t;i&&i.parent&&!e.has(i);)i.#E=void 0,i.#M=void 0,i=i.parent;}};E.PathBase=R;var kt=class r extends R{sep="\\";splitSep=_r;constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}getRootString(t){return yr.exec(t)?.[0]??oe.win32.parse(t).root}getRoot(t){if(t=di(t.toUpperCase()),t===this.root.name||/^[\\/]$/.test(t))return this.root;for(let[e,s]of Object.entries(this.roots))if(this.sameRoot(t,e))return this.roots[t]=s;return this.roots[t]=new Rt(t,{nocase:this.nocase,fs:this.fs}).root}sameRoot(t,e=this.root.name){return di(t.toUpperCase())===e}};E.PathWin32=kt;var At=class r extends R{splitSep="/";sep="/";constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}getRootString(t){return t.startsWith("/")?"/":""}getRoot(t){return this.root}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}};E.PathPosix=At;var Ct=class{root;rootPath;roots;cwd;#t;#n;#e;nocase;#a;constructor(t=process.cwd(),e,s,{nocase:i,childrenCacheSize:n=16*1024,fs:o=Et}={}){this.#a=bi(o),(t instanceof URL||t.startsWith("file://"))&&(t=(0,dr.fileURLToPath)(t));let h=e.resolve(t);this.roots=Object.create(null),this.rootPath=this.parseRootPath(h),this.#t=new Mt,this.#n=new Mt,this.#e=new he(n);let a=h.substring(this.rootPath.length).split(s);if(a.length===1&&!a[0]&&a.pop(),i===void 0)throw new TypeError("must provide nocase setting to PathScurryBase ctor");this.nocase=i,this.root=this.newRoot(this.#a),this.roots[this.rootPath]=this.root;let l=this.root,c=a.length-1,u=e.sep,f=this.rootPath,d=!1;for(let m of a){let p=c--;l=l.child(m,{relative:new Array(p).fill("..").join(u),relativePosix:new Array(p).fill("..").join("/"),fullpath:f+=(d?"":u)+m}),d=!0;}this.cwd=l;}depth(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.depth()}childrenCache(){return this.#e}resolve(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#t.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpath();return this.#t.set(e,i),i}resolvePosix(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#n.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpathPosix();return this.#n.set(e,i),i}relative(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relative()}relativePosix(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relativePosix()}basename(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.name}dirname(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),(t.parent||t).fullpath()}async readdir(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s}=e;if(t.canReaddir()){let i=await t.readdir();return s?i:i.map(n=>n.name)}else return []}readdirSync(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0}=e;return t.canReaddir()?s?t.readdirSync():t.readdirSync().map(i=>i.name):[]}async lstat(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstat()}lstatSync(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstatSync()}async readlink(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.readlink();return e?s:s?.fullpath()}readlinkSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.readlinkSync();return e?s:s?.fullpath()}async realpath(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.realpath();return e?s:s?.fullpath()}realpathSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.realpathSync();return e?s:s?.fullpath()}async walk(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set,l=(u,f)=>{a.add(u),u.readdirCB((d,m)=>{if(d)return f(d);let p=m.length;if(!p)return f();let b=()=>{--p===0&&f();};for(let g of m)(!n||n(g))&&h.push(s?g:g.fullpath()),i&&g.isSymbolicLink()?g.realpath().then(y=>y?.isUnknown()?y.lstat():y).then(y=>y?.shouldWalk(a,o)?l(y,b):b()):g.shouldWalk(a,o)?l(g,b):b();},!0);},c=t;return new Promise((u,f)=>{l(c,d=>{if(d)return f(d);u(h);});})}walkSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set([t]);for(let l of a){let c=l.readdirSync();for(let u of c){(!n||n(u))&&h.push(s?u:u.fullpath());let f=u;if(u.isSymbolicLink()){if(!(i&&(f=u.realpathSync())))continue;f.isUnknown()&&f.lstatSync();}f.shouldWalk(a,o)&&a.add(f);}}return h}[Symbol.asyncIterator](){return this.iterate()}iterate(t=this.cwd,e={}){return typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd),this.stream(t,e)[Symbol.asyncIterator]()}[Symbol.iterator](){return this.iterateSync()}*iterateSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e;(!n||n(t))&&(yield s?t:t.fullpath());let h=new Set([t]);for(let a of h){let l=a.readdirSync();for(let c of l){(!n||n(c))&&(yield s?c:c.fullpath());let u=c;if(c.isSymbolicLink()){if(!(i&&(u=c.realpathSync())))continue;u.isUnknown()&&u.lstatSync();}u.shouldWalk(h,o)&&h.add(u);}}}stream(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new fi.Minipass({objectMode:!0});(!n||n(t))&&h.write(s?t:t.fullpath());let a=new Set,l=[t],c=0,u=()=>{let f=!1;for(;!f;){let d=l.shift();if(!d){c===0&&h.end();return}c++,a.add(d);let m=(b,g,y=!1)=>{if(b)return h.emit("error",b);if(i&&!y){let _=[];for(let v of g)v.isSymbolicLink()&&_.push(v.realpath().then(S=>S?.isUnknown()?S.lstat():S));if(_.length){Promise.all(_).then(()=>m(null,g,!0));return}}for(let _ of g)_&&(!n||n(_))&&(h.write(s?_:_.fullpath())||(f=!0));c--;for(let _ of g){let v=_.realpathCached()||_;v.shouldWalk(a,o)&&l.push(v);}f&&!h.flowing?h.once("drain",u):p||u();},p=!0;d.readdirCB(m,!0),p=!1;}};return u(),h}streamSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new fi.Minipass({objectMode:!0}),a=new Set;(!n||n(t))&&h.write(s?t:t.fullpath());let l=[t],c=0,u=()=>{let f=!1;for(;!f;){let d=l.shift();if(!d){c===0&&h.end();return}c++,a.add(d);let m=d.readdirSync();for(let p of m)(!n||n(p))&&(h.write(s?p:p.fullpath())||(f=!0));c--;for(let p of m){let b=p;if(p.isSymbolicLink()){if(!(i&&(b=p.realpathSync())))continue;b.isUnknown()&&b.lstatSync();}b.shouldWalk(a,o)&&l.push(b);}}f&&!h.flowing&&h.once("drain",u);};return u(),h}chdir(t=this.cwd){let e=this.cwd;this.cwd=typeof t=="string"?this.cwd.resolve(t):t,this.cwd[Oi](e);}};E.PathScurryBase=Ct;var Rt=class extends Ct{sep="\\";constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;typeof t=="string"&&!t.startsWith("file://")&&(t=t.replace(Sr,"").replace(vr,"\\")),super(t,oe.win32,"\\",{...e,nocase:s}),this.nocase=s;for(let i=this.cwd;i;i=i.parent)i.nocase=this.nocase;}parseRootPath(t){return oe.win32.parse(t).root.toUpperCase()}newRoot(t){return new kt(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")||t.startsWith("\\")||/^[a-z]:(\/|\\)/i.test(t)}};E.PathScurryWin32=Rt;var Pt=class extends Ct{sep="/";constructor(t=process.cwd(),e={}){let{nocase:s=!1}=e;super(t,oe.posix,"/",{...e,nocase:s}),this.nocase=s;}parseRootPath(t){return "/"}newRoot(t){return new At(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")}};E.PathScurryPosix=Pt;var ae=class extends Pt{constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;super(t,{...e,nocase:s});}};E.PathScurryDarwin=ae;E.Path=process.platform==="win32"?kt:At;E.PathScurry=process.platform==="win32"?Rt:process.platform==="darwin"?ae:Pt;});var ns=M(ce=>{"use strict";Object.defineProperty(ce,"__esModule",{value:!0});ce.Pattern=void 0;var Or=J(),xr=r=>r.length>=1,Mr=r=>r.length>=1,kr=Symbol.for("nodejs.util.inspect.custom"),is=class r{#t;#n;#e;length;#a;#r;#d;#l;#f;#o;#g=!0;constructor(t,e,s,i){if(!xr(t))throw new TypeError("empty pattern list");if(!Mr(e))throw new TypeError("empty glob list");if(e.length!==t.length)throw new TypeError("mismatched pattern list and glob list lengths");if(this.length=t.length,s<0||s>=this.length)throw new TypeError("index out of range");if(this.#t=t,this.#n=e,this.#e=s,this.#a=i,this.#e===0){if(this.isUNC()){let n=this.#c()?6:4,o=this.#t.slice(0,n),h=this.#n.slice(0,n),a=this.#t.slice(n),l=this.#n.slice(n);a[0]===""&&(a.shift(),l.shift());let c=[...o,""].join("/"),u=[...h,""].join("/");this.#t=[c,...a],this.#n=[u,...l],this.length=this.#t.length;}else if(this.isDrive()||this.isAbsolute()){let[n,...o]=this.#t,[h,...a]=this.#n;o[0]===""&&(o.shift(),a.shift());let l=`${n}/`,c=`${h}/`;this.#t=[l,...o],this.#n=[c,...a],this.length=this.#t.length;}}}[kr](){return `Pattern <${this.#n.slice(this.#e).join("/")}>`}pattern(){return this.#t[this.#e]}isString(){return typeof this.#t[this.#e]=="string"}isGlobstar(){return this.#t[this.#e]===Or.GLOBSTAR}isMatcher(){return typeof this.#t[this.#e]=="object"}globString(){return this.#d=this.#d||(this.#e===0?this.isAbsolute()?this.#n[0]+this.#n.slice(1).join("/"):this.#n.join("/"):this.#n.slice(this.#e).join("/"))}hasMore(){return this.length>this.#e+1}rest(){return this.#r!==void 0?this.#r:this.hasMore()?(this.#r=new r(this.#t,this.#n,this.#e+1,this.#a),this.#r.#o=this.#o,this.#r.#f=this.#f,this.#r.#l=this.#l,this.#r):this.#r=null}#c(){let t=this.#t;return t[2]==="?"&&typeof t[3]=="string"&&/^unc$/i.test(t[3])}isUNC(){let t=this.#t,e=this.#c()?4:2;return this.#f!==void 0?this.#f:this.#f=this.#a==="win32"&&this.#e===0&&t[0]===""&&t[1]===""&&typeof t[e]=="string"&&!!t[e]&&typeof t[e+1]=="string"&&!!t[e+1]}isDrive(){let t=this.#t;return this.#l!==void 0?this.#l:this.#l=this.#a==="win32"&&this.#e===0&&this.length>1&&typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0])}isAbsolute(){let t=this.#t;return this.#o!==void 0?this.#o:this.#o=t[0]===""&&t.length>1||this.isDrive()||this.isUNC()}root(){let t=this.#t[0];return typeof t=="string"&&this.isAbsolute()&&this.#e===0?t:""}checkFollowGlobstar(){return !(this.#e===0||!this.isGlobstar()||!this.#g)}markFollowGlobstar(){return this.#e===0||!this.isGlobstar()||!this.#g?!1:(this.#g=!1,!0)}};ce.Pattern=is;});var hs=M(ue=>{"use strict";Object.defineProperty(ue,"__esModule",{value:!0});ue.Ignore=void 0;var rs=J(),Ar=ns(),Cr=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",os=class{relative;relativeChildren;absolute;absoluteChildren;platform;mmopts;slashRoot;constructor(t,{nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,platform:h=Cr,root:a,windowsPathsNoEscape:l,allowWindowsEscape:c,braceExpandMax:u=1e4},f){this.relative=[],this.absolute=[],this.relativeChildren=[],this.absoluteChildren=[],this.platform=h,l=!!l||c===!1,this.mmopts={braceExpandMax:u,dot:!0,nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,optimizationLevel:2,platform:h,nocomment:!0,nonegate:!0,windowsPathsNoEscape:l};let d=f?.resolve(a??"/").fullpath()??"/",m=h==="win32"?d.replace(/\\/g,"/"):d;this.slashRoot=(0,rs.escape)(m.replace(/\/$/,""),{magicalBraces:!0});for(let p of t)this.add(p);}add(t){let e=new rs.Minimatch(t,this.mmopts);for(let s=0;s<e.set.length;s++){let i=e.set[s],n=e.globParts[s];if(!i||!n)throw new Error("invalid pattern object");for(;i[0]==="."&&n[0]===".";)i.shift(),n.shift();let o=new Ar.Pattern(i,n,0,this.platform),h=o.root()==="/"?`${this.slashRoot}/${o.rest()?.globString()??""}`:o.globString(),a=new rs.Minimatch(h,{...this.mmopts,windowsPathsNoEscape:!1}),l=n[n.length-1]==="**",c=o.isAbsolute();c?this.absolute.push(a):this.relative.push(a),l&&(c?this.absoluteChildren.push(a):this.relativeChildren.push(a));}}ignored(t){let e=t.fullpath(),s=`${e}/`,i=t.relative()||".",n=`${i}/`;for(let o of this.relative)if(o.match(i)||o.match(n))return !0;for(let o of this.absolute)if(o.match(e)||o.match(s))return !0;return !1}childrenIgnored(t){let e=`${t.fullpath()}/`,s=`${t.relative()||"."}/`;for(let i of this.relativeChildren)if(i.match(s))return !0;for(let i of this.absoluteChildren)if(i.match(e))return !0;return !1}};ue.Ignore=os;});var ki=M($=>{"use strict";Object.defineProperty($,"__esModule",{value:!0});$.Processor=$.SubWalks=$.MatchRecord=$.HasWalkedCache=void 0;var Mi=J(),fe=class r{parent;store;constructor(t){this.parent=t;}copy(){return new r(this)}#t(t){let e=this.store?.get(t);return e||!this.parent?e:this.parent.#t(t)}hasWalked(t,e){return !!this.#t(t.fullpath())?.has(e.globString())}storeWalked(t,e){let s=t.fullpath(),i=this.#t(s);i?i.add(e.globString()):(this.store??=new Map).set(s,new Set([e.globString()]));}};$.HasWalkedCache=fe;var de=class r{static ABSOLUTE=2;static IF_DIR=1;store=new Map;add(t,e,s){let i=(e?r.ABSOLUTE:0)|(s?r.IF_DIR:0),n=this.store.get(t);this.store.set(t,n===void 0?i:i&n);}};$.MatchRecord=de;var pe=class{store=new Map;add(t,e){if(!t.canReaddir())return;let s=this.store.get(t);s?s.find(i=>i.globString()===e.globString())||s.push(e):this.store.set(t,[e]);}get(t){let e=this.store.get(t);if(!e)throw new Error("attempting to walk unknown path");return e}entries(){return this.keys().map(t=>[t,this.store.get(t)])}keys(){return [...this.store.keys()].filter(t=>t.canReaddir())}};$.SubWalks=pe;var as=class r{hasWalkedCache;matches=new de;subwalks=new pe;patterns;follow;dot;opts;constructor(t,e){this.opts=t,this.follow=!!t.follow,this.dot=!!t.dot,this.hasWalkedCache=e?e.copy():new fe;}processPatterns(t,e){this.patterns=e;let s=e.map(i=>[t,i]);for(let[i,n]of s){this.hasWalkedCache.storeWalked(i,n);let o=n.root(),h=n.isAbsolute()&&this.opts.absolute!==!1;if(o){i=i.resolve(o==="/"&&this.opts.root!==void 0?this.opts.root:o);let u=n.rest();if(u)n=u;else {this.matches.add(i,!0,!1);continue}}if(i.isENOENT())continue;let a,l,c=!1;for(;typeof(a=n.pattern())=="string"&&(l=n.rest());)i=i.resolve(a),n=l,c=!0;if(a=n.pattern(),l=n.rest(),c){if(this.hasWalkedCache.hasWalked(i,n))continue;this.hasWalkedCache.storeWalked(i,n);}if(typeof a=="string"){let u=a===".."||a===""||a===".";this.matches.add(i.resolve(a),h,u);continue}else if(a===Mi.GLOBSTAR){(!i.isSymbolicLink()||this.follow||n.checkFollowGlobstar())&&this.subwalks.add(i,n);let u=l?.pattern(),f=l?.rest();if(!l||(u===""||u===".")&&!f)this.matches.add(i,h,u===""||u===".");else if(u===".."){let d=i.parent||i;f?this.hasWalkedCache.hasWalked(d,f)||this.subwalks.add(d,f):this.matches.add(d,h,!0);}}else typeof a=="object"&&this.subwalks.add(i,n);}return this}subwalkTargets(){return this.subwalks.keys()}child(){return new r(this.opts,this.hasWalkedCache)}filterEntries(t,e){let s=this.subwalks.get(t),i=this.child();for(let n of e)for(let o of s){let h=o.isAbsolute(),a=o.pattern(),l=o.rest();a===Mi.GLOBSTAR?i.testGlobstar(n,o,l,h):typeof a=="object"?i.testMatcher(n,a,l,h):i.testString(n,a,l,h);}return i}testGlobstar(t,e,s,i){if((this.dot||!t.name.startsWith("."))&&(e.hasMore()||this.matches.add(t,i,!1),t.canReaddir()&&(this.follow||!t.isSymbolicLink()?this.subwalks.add(t,e):t.isSymbolicLink()&&(s&&e.checkFollowGlobstar()?this.subwalks.add(t,s):e.markFollowGlobstar()&&this.subwalks.add(t,e)))),s){let n=s.pattern();if(typeof n=="string"&&n!==".."&&n!==""&&n!==".")this.testString(t,n,s.rest(),i);else if(n===".."){let o=t.parent||t;this.subwalks.add(o,s);}else typeof n=="object"&&this.testMatcher(t,n,s.rest(),i);}}testMatcher(t,e,s,i){e.testUnchecked(t.name)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}testString(t,e,s,i){t.isNamed(e)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}};$.Processor=as;});var Ci=M(Q=>{"use strict";Object.defineProperty(Q,"__esModule",{value:!0});Q.GlobStream=Q.GlobWalker=Q.GlobUtil=void 0;var Rr=ts(),Ai=hs(),ls=ki(),{ABSOLUTE:ge,IF_DIR:me}=ls.MatchRecord,Pr=(r,t,e)=>typeof r=="string"?new Ai.Ignore([r],t,e):Array.isArray(r)?new Ai.Ignore(r,t,e):r,Tt=class{path;patterns;opts;seen=new Set;paused=!1;aborted=!1;#t=[];#n;#e;#a;signal;maxDepth;includeChildMatches;constructor(t,e,s){if(this.patterns=t,this.path=e,this.opts=s,this.#a=!s.posix&&s.platform==="win32"?"\\":"/",this.includeChildMatches=s.includeChildMatches!==!1,(s.ignore||!this.includeChildMatches)&&(this.#e=Pr(s.ignore??[],s,e),!this.includeChildMatches&&typeof this.#e.add!="function")){let i="cannot ignore child matches, ignore lacks add() method.";throw new Error(i)}this.maxDepth=s.maxDepth||1/0,this.signal=s.signal;}#r(t){return this.seen.has(t)||!!this.#e?.ignored?.(t)}#d(t){return !!this.#e?.childrenIgnored?.(t)}pause(){this.paused=!0,this.signal&&!this.#n&&(this.#n=()=>{this.#t.length=0;},this.signal.addEventListener("abort",this.#n,{once:!0}));}resume(){if(this.signal?.aborted)return;this.paused=!1;let t;for(;!this.paused&&(t=this.#t.shift());)t();}onResume(t){this.paused?this.#t.push(t):t();}async matchCheck(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||await t.realpath(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?await i.lstat():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=await o.realpath();h&&(h.isUnknown()||this.opts.stat)&&await h.lstat();}return this.matchCheckTest(o,e)}matchCheckTest(t,e){return t&&(this.maxDepth===1/0||t.depth()<=this.maxDepth)&&(!e||t.canReaddir())&&(!this.opts.nodir||!t.isDirectory())&&(!this.opts.nodir||!this.opts.follow||!t.isSymbolicLink()||!t.realpathCached()?.isDirectory())&&!this.#r(t)?t:void 0}matchCheckSync(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||t.realpathSync(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?i.lstatSync():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=o.realpathSync();h&&(h?.isUnknown()||this.opts.stat)&&h.lstatSync();}return this.matchCheckTest(o,e)}matchFinish(t,e){this.#r(t)||this.#l(t,e);}#l(t,e){if(!this.includeChildMatches&&this.#e?.add){let n=`${t.relativePosix()}/**`;this.#e.add(n);}let s=this.opts.absolute===void 0?e:this.opts.absolute;this.seen.add(t);let i=this.opts.mark&&t.isDirectory()?this.#a:"";if(this.opts.withFileTypes)this.matchEmit(t);else if(s){let n=this.opts.posix?t.fullpathPosix():t.fullpath();this.matchEmit(n+i);}else {let n=this.opts.posix?t.relativePosix():t.relative(),o=this.opts.dotRelative&&!n.startsWith(`..${this.#a}`)?`.${this.#a}`:"";this.matchEmit(n?o+n+i:`.${i}`);}}async match(t,e,s){let i=await this.matchCheck(t,s);i&&this.matchFinish(i,e);}matchSync(t,e,s){let i=this.matchCheckSync(t,s);i&&this.#l(i,e);}walkCB(t,e,s){if(this.signal?.aborted)return s();this.walkCB2(t,e,new ls.Processor(this.opts),s);}walkCB2(t,e,s,i){if(this.#d(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#r(h)||(n++,this.match(h,!!(a&ge),!!(a&me)).then(()=>o()));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirCached();h.calledReaddir()?this.walkCB3(h,a,s,o):h.readdirCB((l,c)=>this.walkCB3(h,c,s,o),!0);}o();}walkCB3(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#r(a)||(o++,this.match(a,!!(l&ge),!!(l&me)).then(()=>h()));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2(a,l,n.child(),h);h();}walkCBSync(t,e,s){if(this.signal?.aborted)return s();this.walkCB2Sync(t,e,new ls.Processor(this.opts),s);}walkCB2Sync(t,e,s,i){if(this.#d(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2Sync(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#r(h)||this.matchSync(h,!!(a&ge),!!(a&me));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirSync();this.walkCB3Sync(h,a,s,o);}o();}walkCB3Sync(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#r(a)||this.matchSync(a,!!(l&ge),!!(l&me));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2Sync(a,l,n.child(),h);h();}};Q.GlobUtil=Tt;var cs=class extends Tt{matches=[];constructor(t,e,s){super(t,e,s);}matchEmit(t){this.matches.push(t);}async walk(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&await this.path.lstat(),await new Promise((t,e)=>{this.walkCB(this.path,this.patterns,()=>{this.signal?.aborted?e(this.signal.reason):t(this.matches);});}),this.matches}walkSync(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>{if(this.signal?.aborted)throw this.signal.reason}),this.matches}};Q.GlobWalker=cs;var us=class extends Tt{results;constructor(t,e,s){super(t,e,s),this.results=new Rr.Minipass({signal:this.signal,objectMode:!0}),this.results.on("drain",()=>this.resume()),this.results.on("resume",()=>this.resume());}matchEmit(t){this.results.write(t),this.results.flowing||this.pause();}stream(){let t=this.path;return t.isUnknown()?t.lstat().then(()=>{this.walkCB(t,this.patterns,()=>this.results.end());}):this.walkCB(t,this.patterns,()=>this.results.end()),this.results}streamSync(){return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>this.results.end()),this.results}};Q.GlobStream=us;});var ds=M(ye=>{"use strict";Object.defineProperty(ye,"__esModule",{value:!0});ye.Glob=void 0;var Tr=J(),Fr=require$$5$2,we=xi(),Nr=ns(),be=Ci(),jr=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",fs=class{absolute;cwd;root;dot;dotRelative;follow;ignore;magicalBraces;mark;matchBase;maxDepth;nobrace;nocase;nodir;noext;noglobstar;pattern;platform;realpath;scurry;stat;signal;windowsPathsNoEscape;withFileTypes;includeChildMatches;opts;patterns;constructor(t,e){if(!e)throw new TypeError("glob options required");if(this.withFileTypes=!!e.withFileTypes,this.signal=e.signal,this.follow=!!e.follow,this.dot=!!e.dot,this.dotRelative=!!e.dotRelative,this.nodir=!!e.nodir,this.mark=!!e.mark,e.cwd?(e.cwd instanceof URL||e.cwd.startsWith("file://"))&&(e.cwd=(0,Fr.fileURLToPath)(e.cwd)):this.cwd="",this.cwd=e.cwd||"",this.root=e.root,this.magicalBraces=!!e.magicalBraces,this.nobrace=!!e.nobrace,this.noext=!!e.noext,this.realpath=!!e.realpath,this.absolute=e.absolute,this.includeChildMatches=e.includeChildMatches!==!1,this.noglobstar=!!e.noglobstar,this.matchBase=!!e.matchBase,this.maxDepth=typeof e.maxDepth=="number"?e.maxDepth:1/0,this.stat=!!e.stat,this.ignore=e.ignore,this.withFileTypes&&this.absolute!==void 0)throw new Error("cannot set absolute and withFileTypes:true");let s=typeof t=="string"?[t]:t;if(this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e.allowWindowsEscape===!1,this.windowsPathsNoEscape&&(s=s.map(l=>l.replace(/\\/g,"/"))),this.matchBase){if(e.noglobstar)throw new TypeError("base matching requires globstar");s=s.map(l=>l.includes("/")?l:`./**/${l}`);}if(this.pattern=s,this.platform=e.platform||jr,this.opts={...e,platform:this.platform},e.scurry){if(this.scurry=e.scurry,e.nocase!==void 0&&e.nocase!==e.scurry.nocase)throw new Error("nocase option contradicts provided scurry option")}else {let l=e.platform==="win32"?we.PathScurryWin32:e.platform==="darwin"?we.PathScurryDarwin:e.platform?we.PathScurryPosix:we.PathScurry;this.scurry=new l(this.cwd,{nocase:e.nocase,fs:e.fs});}this.nocase=this.scurry.nocase;let i=this.platform==="darwin"||this.platform==="win32",n={braceExpandMax:1e4,...e,dot:this.dot,matchBase:this.matchBase,nobrace:this.nobrace,nocase:this.nocase,nocaseMagicOnly:i,nocomment:!0,noext:this.noext,nonegate:!0,optimizationLevel:2,platform:this.platform,windowsPathsNoEscape:this.windowsPathsNoEscape},o=this.pattern.map(l=>new Tr.Minimatch(l,n)),[h,a]=o.reduce((l,c)=>(l[0].push(...c.set),l[1].push(...c.globParts),l),[[],[]]);this.patterns=h.map((l,c)=>{let u=a[c];if(!u)throw new Error("invalid pattern object");return new Nr.Pattern(l,u,0,this.platform)});}async walk(){return await new be.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walk()}walkSync(){return new be.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walkSync()}stream(){return new be.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).stream()}streamSync(){return new be.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).streamSync()}iterateSync(){return this.streamSync()[Symbol.iterator]()}[Symbol.iterator](){return this.iterateSync()}iterate(){return this.stream()[Symbol.asyncIterator]()}[Symbol.asyncIterator](){return this.iterate()}};ye.Glob=fs;});var ps=M(Se=>{"use strict";Object.defineProperty(Se,"__esModule",{value:!0});Se.hasMagic=void 0;var Dr=J(),Lr=(r,t={})=>{for(let e of Array.isArray(r)?r:[r])if(new Dr.Minimatch(e,t).hasMagic())return !0;return !1};Se.hasMagic=Lr;});Object.defineProperty(exports,"__esModule",{value:true});exports.glob=exports.sync=exports.iterate=exports.iterateSync=exports.stream=exports.streamSync=exports.Ignore=exports.hasMagic=exports.Glob=exports.unescape=exports.escape=void 0;exports.globStreamSync=Ft;exports.globStream=gs;exports.globSync=ms;exports.globIterateSync=Nt;exports.globIterate=ws;var Ri=J(),nt=ds(),Wr=ps(),Ti=J();Object.defineProperty(exports,"escape",{enumerable:true,get:function(){return Ti.escape}});Object.defineProperty(exports,"unescape",{enumerable:true,get:function(){return Ti.unescape}});var zr=ds();Object.defineProperty(exports,"Glob",{enumerable:true,get:function(){return zr.Glob}});var Br=ps();Object.defineProperty(exports,"hasMagic",{enumerable:true,get:function(){return Br.hasMagic}});var Gr=hs();Object.defineProperty(exports,"Ignore",{enumerable:true,get:function(){return Gr.Ignore}});function Ft(r,t={}){return new nt.Glob(r,t).streamSync()}function gs(r,t={}){return new nt.Glob(r,t).stream()}function ms(r,t={}){return new nt.Glob(r,t).walkSync()}async function Pi(r,t={}){return new nt.Glob(r,t).walk()}function Nt(r,t={}){return new nt.Glob(r,t).iterateSync()}function ws(r,t={}){return new nt.Glob(r,t).iterate()}exports.streamSync=Ft;exports.stream=Object.assign(gs,{sync:Ft});exports.iterateSync=Nt;exports.iterate=Object.assign(ws,{sync:Nt});exports.sync=Object.assign(ms,{stream:Ft,iterate:Nt});exports.glob=Object.assign(Pi,{glob:Pi,globSync:ms,sync:exports.sync,globStream:gs,stream:exports.stream,globStreamSync:Ft,streamSync:exports.streamSync,globIterate:ws,iterate:exports.iterate,globIterateSync:Nt,iterateSync:exports.iterateSync,Glob:nt.Glob,hasMagic:Wr.hasMagic,escape:Ri.escape,unescape:Ri.unescape});exports.glob.glob=exports.glob;
+`)},Pe=class{gen;threads=[];match=!1;runs=[];ids=[];constructor(t){this.gen=t;}get dead(){return !this.threads.length&&!this.match&&!this.runs.length}},Ds=(r,t)=>r.ids.length!==t.ids.length||r.runs.length!==t.runs.length||r.ids.some((e,s)=>e!==t.ids[s])?!1:r.runs.every(e=>t.runs.some(s=>s.neg===e.neg&&Ds(s.state,e.state))),Cs=r=>({has:new Float64Array(r),seen:new Float64Array(r),gen:0}),ft=class{dots;dotStart;#t;constructor(t,e,s){this.dots=t,this.dotStart=e,this.#t=s;}state(){return new Pe(++this.#t.gen)}done(t){return t.ids=t.threads.map(e=>e.id).sort((e,s)=>e-s),t.match&&t.ids.unshift(Re.id),t}#n(t,e){let{seen:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,!0)}#e(t,e){let{has:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,t.threads.push(e),!0)}restricted(t,e){return e&&(this.dots||this.dotStart&&t===0)}add(t,e,s,i){switch(e.t){case "split":if(!this.#n(t,e))return;for(let o of e.out)this.add(t,o,s,i);return;case "neg":if(!this.#n(t,e))return;let n=this.state();return this.add(n,e.sub,s,!1),this.done(n),this.addRun(t,{t:"run",neg:e,state:n},s,i);case "star":if(this.restricted(s,i))return;this.#e(t,e)&&this.add(t,e.next,s,i);return;case "match":t.match=!0;return;default:this.#e(t,e);}}addRun(t,e,s,i){for(let n of t.runs)if(n.neg===e.neg&&Ds(n.state,e.state))return;t.runs.push(e),e.state.match||this.add(t,e.neg.next,s,i);}step(t,e,s,i){let n=this.state();for(let o of t.threads)switch(o.t){case "lit":Ne(o,e)&&this.add(n,o.next,s+1,i);break;case "any":this.restricted(s,i)||this.add(n,o.next,s+1,i);break;case "class":!this.restricted(s,i)&&o.re.test(e)&&this.add(n,o.next,s+1,i);break;case "star":this.restricted(s,i)||this.add(n,o,s+1,i);}if(!this.restricted(s,i))for(let o of t.runs){if(o.state.dead){this.addRun(n,o,s+1,i);continue}let h=this.step(o.state,e,s,!1);this.addRun(n,{t:"run",neg:o.neg,state:h},s+1,i);}return this.done(n)}},Ls=r=>{let t=r.ids.join();if(!r.runs.length)return t;let e=r.runs.map(s=>`${s.neg.id}(${Ls(s.state)})`);return `${t}|${e.sort().join("|")}`},fn=1<<18,Te=class{#t;#n=new Map;#e=0;#a;#r;#d;#l;constructor(t,e){this.#t=t,this.#d=new ft(!1,!1,e),this.#l=new ft(!1,!0,e);}#f(t){return {state:t,match:t.match,dead:t.dead,next:new Map}}#o(t){let e=Ls(t),s=this.#n.get(e);if(s)return s;this.#e>fn&&this.#g();let i=this.#f(t);return this.#n.set(e,i),this.#e+=e.length+1,i}#g(){this.#n.clear(),this.#e=0,this.#a=void 0,this.#r=void 0;}start(t){if(t){if(this.#r)return this.#r;let s=this.#l.state();return this.#l.add(s,this.#t,0,!0),this.#r=this.#f(this.#l.done(s))}if(this.#a)return this.#a;let e=this.#d.state();return this.#d.add(e,this.#t,0,!0),this.#a=this.#o(this.#d.done(e))}next(t,e){let s=e.charCodeAt(0),i=s<128?void 0:t.next.get(e);if(i)return i;let n=t===this.#r?this.#o(this.#l.step(t.state,e,0,!0)):this.#o(this.#d.step(t.state,e,1,!0));return s<128?(t.ascii||(t.ascii=new Array(128),this.#e+=128),t.ascii[s]=n):t.next.set(e,n),this.#e++,n}},dn=r=>{let t=[];for(let e=r;e.t!=="match";e=e.next){if(e.t==="split"||e.t==="neg")return;t.push(e);}return t},pn=(r,t,e,s)=>{let i=0,n=e,o=-1,h=0;for(;n<s;){let a=r[i];if(a?.t==="star"){o=i++,h=n;continue}let l=t[n];if(a&&(a.t==="any"||a.t==="lit"&&Ne(a,l)||a.t==="class"&&a.re.test(l))){i++,n++;continue}if(o===-1)return !1;i=o+1,n=++h;}for(;r[i]?.t==="star";)i++;return i===r.length},Ws=r=>{let t=0,e=0;for(let s of r){let[i,n]=gn(s);t+=i,e+=n;}return [t,e]},gn=r=>{if(r.t==="star")return [0,1/0];if(r.t!=="ext")return [1,1];if(r.type==="!")return [0,1/0];let t=r.alts.map(Ws),e=Math.min(...t.map(n=>n[0])),s=Math.max(...t.map(n=>n[1])),i=s===0?0:1/0;return r.type==="@"?[e,s]:r.type==="?"?[0,s]:r.type==="*"?[0,i]:[e,i]},Rs=(r,t,e)=>{for(let s=0;s<r.length;s++)if(!Ne(r[s],t[e+s]))return !1;return !0},mn=/[/\ud800-\udfff]/,wn=/[\ud800-\udfff]/,Wt=r=>wn.test(r)?[...r]:r,Ps=r=>{if(r.includes("/"))throw new Error("can only match a single path portion, got: "+r)},Fe=class{pattern;options;#t;#n;#e;#a;#r;#d=!1;#l;#f;#o=!1;#g=0;#c=1/0;#h=[];#s=[];#m;#v;#y=!1;#w;#b;constructor(t,e={}){if(t.includes("/"))throw new Error("can only match a single path portion, got pattern: "+t);this.pattern=t,this.options=e;let{nocase:s=!1,noext:i=!1,normalize:n}=e;this.#b=n===!0?"NFC":n||void 0;let o=/^[?*+@]\(\)$/.test(t),h=an(t,s,i||o,this.#b,e.rangeMark),[a]=Ns(h,ln(h),0,h.length,!0);this.#b&&(a=js(a,this.#b));let[l,c]=cn(a,s);if(this.#t=l,this.#n=c,a.every(u=>u.t==="lit"))this.#r=a.map(u=>u.ch).join(""),this.#d=s;else {let u=m=>m.t!=="lit"?void 0:s?{ch:m.ch,re:Fs(m.ch)}:{ch:m.ch};for(let m of a){let p=u(m);if(!p)break;this.#h.push(p);}for(let m=a.length-1;m>=0;m--){let p=u(a[m]);if(!p)break;this.#s.unshift(p);}this.#y=!!(this.#h.length||this.#s.length),s||(this.#m=this.#h.map(m=>m.ch).join(""),this.#v=this.#s.map(m=>m.ch).join("")),this.#f=dn(this.#t)?.slice(this.#h.length,-this.#s.length||void 0),this.#o=!!this.#f?.every(m=>m.t==="star"||m.t==="any");let[f,d]=Ws(a);this.#g=f,this.#c=d;}}test(t){return this.#b?(Ps(t),this.#p(t.normalize(this.#b))):mn.test(t)?(Ps(t),this.#p(t,[...t])):this.#p(t,t)}testUnchecked(t){return this.#p(this.#b?t.normalize(this.#b):t)}#p(t,e){if(this.#r!==void 0)return this.#d?(this.#l??=Ts(this.#r)).test(t):t===this.#r;let s=this.#g,i=this.#c;if(e===void 0){let c=t.length,u=c+1>>1;if(c<s||u>i)return !1;(u<s||c>i)&&(e=Wt(t));}if(e!==void 0&&(e.length<s||e.length>i))return !1;let n=this.#h.length;if(this.#y)if(this.#m!==void 0&&this.#v!==void 0){if(!t.startsWith(this.#m)||!t.endsWith(this.#v))return !1}else {e??=Wt(t);let c=e.length-this.#s.length;if(!Rs(this.#h,e,0)||!Rs(this.#s,e,c))return !1}let o=!this.options.dot&&t.startsWith(".");if(this.#f){if(t==="."||t===".."||o&&!n)return !1;if(this.#o)return !0;e??=Wt(t);let c=e.length-this.#s.length;return pn(this.#f,e,n,c)}if(e??=Wt(t),t==="."||t===".."){this.#e??=Cs(this.#n);let c=this.#a??=new ft(!0,!1,this.#e),u=c.state();c.add(u,this.#t,0,!0);let f=c.done(u);for(let d=0;d<e.length;d++)f=c.step(f,e[d],d,!0);return f.match}this.#e??=Cs(this.#n);let h=this.#w??=new Te(this.#t,this.#e),a=h.start(o),l=e===t;for(let c=0;c<e.length;c++){if(a.dead)return !1;let u=l?t.charCodeAt(c):e[c].charCodeAt(0);a=a.ascii?.[u]??h.next(a,e[c]);}return a.match}toString(){return un(this.#t)}};zt.Matcher=Fe;});var Bs=M(Bt=>{"use strict";Object.defineProperty(Bt,"__esModule",{value:!0});Bt.assertValidPattern=void 0;var bn=1024*64,yn=r=>{if(typeof r!="string")throw new TypeError("invalid pattern");if(r.length>bn)throw new TypeError("pattern is too long")};Bt.assertValidPattern=yn;});var je=M(Gt=>{"use strict";Object.defineProperty(Gt,"__esModule",{value:!0});Gt.escape=void 0;var Sn=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!1}={})=>{let s=e?t?r.replace(/[?*()[\]{}]/g,"[$&]"):r.replace(/[?*()[\]\\{}]/g,"\\$&"):t?r.replace(/[?*()[\]]/g,"[$&]"):r.replace(/[?*()[\]\\]/g,"\\$&"),i=s.charAt(0);return i==="#"?(t?"[#]":"\\#")+s.slice(1):i==="!"?(t?"@(!)":"\\!")+s.slice(1):s};Gt.escape=Sn;});var De=M(dt=>{"use strict";Object.defineProperty(dt,"__esModule",{value:!0});dt.unescape=void 0;var vn=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!0}={})=>t&&r.startsWith("@(!)")?"!"+(0,dt.unescape)(r.slice(4),{windowsPathsNoEscape:t,magicalBraces:e}):e?t?r.replace(/\[([^/\\])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\])\]/g,"$1$2").replace(/\\([^/])/g,"$1"):t?r.replace(/\[([^/\\{}])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\{}])\]/g,"$1$2").replace(/\\([^/{}])/g,"$1");dt.unescape=vn;});var J=M(w=>{"use strict";Object.defineProperty(w,"__esModule",{value:!0});w.unescape=w.escape=w.Minimatch=w.match=w.braceExpand=w.defaults=w.filter=w.GLOBSTAR=w.sep=w.minimatch=void 0;var _n=xs(),Gs=zs(),Ut=Bs(),En=je(),On=De(),Ks=1e5,Vs=200,qe="allowWindowsEscape",xn=(r,t,e)=>((0,Ut.assertValidPattern)(t),!e?.nocomment&&t.charAt(0)==="#"?!1:Ys(t,e).match(r));w.minimatch=xn;var pt=new Map,Is=new Map,Le=0,We=0,Mn=256,kn=32768,Js=4096,An=r=>{let t=r.pattern.length;for(let e of r.globSet)if(t+=e.length+1,t>Js)break;return t},Cn=r=>r===void 0?0:r?2:1,Rn=new Map(Object.keys({nobrace:0,nocomment:0,nonegate:0,noglobstar:0,noext:0,nonull:0,partial:0,dot:0,nocase:0,nocaseMagicOnly:0,magicalBraces:0,matchBase:0,flipNegate:0,preserveMultipleSlashes:0,windowsNoMagicRoot:0}).map((r,t)=>[r,24*3**t])),Pn=r=>{let t=0,e=!1;for(let s in r){let i=r[s];switch(s){case "windowsPathsNoEscape":i&&(e=!0);break;case qe:i===!1&&(e=!0);break;case "platform":{let n=i||qt;if(n===qt)break;if(n==="darwin")t+=3;else if(n==="win32")t+=6;else if(n==="linux")t+=9;else return JSON.stringify(r);break}case "optimizationLevel":if(i===void 0)break;t+=i>=2?1:i>=1?0:2;break;case "braceExpandMax":if(i!==void 0&&i!==Ks)return JSON.stringify(r);break;case "maxGlobstarRecursion":if(i!==void 0&&i!==Vs)return JSON.stringify(r);break;case "normalize":if(i!==void 0)return JSON.stringify(r);break;default:t+=(Rn.get(s)??0)*Cn(i);}}return e?t+12:t},Tn=r=>{let t=Object.create(null);for(let e in r)t[e]=r[e];return t},Fn={},Ys=(r,t)=>{t||=Fn;let e=Pn(t),s=pt.get(e)?.get(r);if(s)return s;s=Is.get(e)?.get(r)??new ot(r,Tn(t));let i=An(s);if(i>Js)return s;(Le>=Mn||We+i>kn)&&(Is=pt,pt=new Map,Le=0,We=0);let n=pt.get(e);return n||pt.set(e,n=new Map),n.set(r,s),Le++,We+=i,s},qt=typeof process=="object"&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:"posix",$s={win32:{sep:"\\"},posix:{sep:"/"}};w.sep=qt==="win32"?$s.win32.sep:$s.posix.sep;w.minimatch.sep=w.sep;w.GLOBSTAR=Symbol("globstar **");w.minimatch.GLOBSTAR=w.GLOBSTAR;var Nn=(r,t)=>{let e;return s=>(e??=Ys(r,t)).match(s)};w.filter=Nn;w.minimatch.filter=w.filter;var q=(r,t={})=>Object.assign({},r,t),jn=r=>{if(!r||typeof r!="object"||!Object.keys(r).length)return w.minimatch;let t=w.minimatch;return Object.assign((s,i,n={})=>t(s,i,q(r,n)),{Minimatch:class extends t.Minimatch{constructor(i,n={}){super(i,q(r,n));}static defaults(i){return t.defaults(q(r,i)).Minimatch}},unescape:(s,i={})=>t.unescape(s,q(r,i)),escape:(s,i={})=>t.escape(s,q(r,i)),filter:(s,i={})=>t.filter(s,q(r,i)),defaults:s=>t.defaults(q(r,s)),braceExpand:(s,i={})=>t.braceExpand(s,q(r,i)),match:(s,i,n={})=>t.match(s,i,q(r,n)),sep:t.sep,GLOBSTAR:w.GLOBSTAR})};w.defaults=jn;w.minimatch.defaults=w.defaults;var Dn=(r,t={})=>{if((0,Ut.assertValidPattern)(r),t.nobrace||!/\{(?:(?!\{).)*\}/.test(r))return [r];let e=r.replace(/\\\\/g,"\\\\\\\\");return (t.windowsPathsNoEscape||t[qe]===!1)&&(e=e.replace(/\[([{}])\]/g,"[\\$1]")),(0,_n.expand)(e,{max:t.braceExpandMax})};w.braceExpand=Dn;w.minimatch.braceExpand=w.braceExpand;var Ln=100,Wn=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,zn=(r,t)=>{let e=[];for(let s=0;s<r.length;s++){let i=r.charAt(s);if(i==="\\")s++;else if(i===t){if(e.some(n=>n!=="@"&&n!=="?"))return !0}else r.charAt(s+1)==="("&&"!?+*@".includes(i)?(e.push(i),s++):i===")"&&e.pop();}return !1},Bn=(r,t,e={})=>{let s=new ot(t,e);return r=r.filter(i=>s.match(i)),s.options.nonull&&!r.length&&r.push(t),r};w.match=Bn;w.minimatch.match=w.match;var Us=/[?*]|[+@!]\(.*?\)|\[|\]/,Zs=(r,t)=>{let e=t+1;(r.charAt(e)==="!"||r.charAt(e)==="^")&&e++;let s=!1;for(;e<r.length;e++){let i=r.charAt(e);if(i==="]"&&s)return e;s=!0,i==="\\"&&e++;}return -1},Gn=(r,t)=>{if(!t&&(r==="+()"||r==="@()"))return r;let e="";for(let s=0;s<r.length;s++){let i=r.charAt(s);if(i==="\\")e+=r.charAt(++s)||i;else {if(i==="*"||i==="?")return;if(i==="["){let n=Zs(r,s);if(n===-1){e+=i;continue}let o=r.slice(s+1,n);if(o.startsWith("\\")&&(o=o.slice(1)),[...o].length!==1||"!^".includes(r.charAt(s+1)))return;e+=o,s=n;}else {if(!t&&"+@!".includes(i)&&r.charAt(s+1)==="("&&r.includes(")",s+2))return;e+=i;}}}return e},Qs=256,ti=r=>{let t=0;for(let e=0;e<r.length-1;e++){let s=r.charAt(e);s==="\\"?e++:"+@!?*".includes(s)&&r.charAt(e+1)==="("&&(t++,e++);}return t},In=r=>{if(ti(r)>Qs)throw new TypeError("pattern has too many extglobs")},$n=r=>{if(/^[?*+@]\(\)$/.test(r)||r.includes("[:"))return !1;let t=0;for(let e=0;e<r.length;e++){let s=r.charAt(e);if(s==="\\"){if(++e===r.length)return !1}else if(s==="["){let i=Zs(r,e);i!==-1&&(e=i);}else if("+@!?*".includes(s)&&r.charAt(e+1)==="(")t++,e++;else if(s===")"){if(!t--)return !1}else if(s==="|"&&!t)return !1}return !t},ze,qs,V=(r,t)=>typeof r=="string"?t===r:t!==""&&r.testUnchecked(t),Xs=(r,t,e,s,i)=>V(r,t)?e:s!==void 0&&V(r,s)?i:-1,$e=r=>r==="."||r==="..",Be=r=>typeof r=="string"&&/^[a-z]:$/i.test(r),$t=r=>typeof r=="string"&&/^unc$/i.test(r),Ge=r=>{if(r[0]!==""||r[1]!=="")return -1;let t=r[2]!=="?"?2:$t(r[3])?4:-1,e=r[t],s=r[t+1];return t!==-1&&e!==void 0&&e!==""&&e!==w.GLOBSTAR&&s!==void 0&&s!==""&&s!==w.GLOBSTAR?t:-1},It=(r,t)=>!$e(r)&&(t||!r.startsWith(".")),gt=(r,t,e,s,i)=>{for(let n=t;n<e;){if(r.charCodeAt(n)===46){if(!s)return !0;let h=r.charCodeAt(n+1)===46?n+2:n+1;if(h>=e||Xt(r.charCodeAt(h),i))return !0}let o=Ue(r,n,i);if(o===-1)return !1;for(n=o+1;n<e&&Xt(r.charCodeAt(n),i);)n++;}return !1},Xt=(r,t)=>t==="/"?r===47:t==="\\"?r===92:r===47||r===92,Ue=(r,t,e)=>{if(e!=="both")return r.indexOf(e,t);let s=r.indexOf("/",t),i=r.indexOf("\\",t);return s===-1?i:i===-1?s:Math.min(s,i)},Hs=(r,t,e)=>e!=="both"?r.lastIndexOf(e,t):Math.max(r.lastIndexOf("/",t),r.lastIndexOf("\\",t)),Ie={},ot=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#t;#n;#e;#a;#r=[];#d=[];#l=[];#f=new Map;#o=!1;#g;#c=new WeakMap;constructor(t,e={}){(0,Ut.assertValidPattern)(t),e=e||{},this.options=e,this.maxGlobstarRecursion=e.maxGlobstarRecursion??Vs,this.pattern=t,this.platform=e.platform||qt,this.isWindows=this.platform==="win32",this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e[qe]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,"/")),this.preserveMultipleSlashes=!!e.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!e.nonegate,this.comment=!1,this.empty=!1,this.partial=!!e.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=e.windowsNoMagicRoot!==void 0?e.windowsNoMagicRoot:!!(this.isWindows&&this.nocase),this.globSet=[],this.globParts=[],this.set=[],this.#t=!this.preserveMultipleSlashes,this.#e=(e.optimizationLevel??1)>=2;let s=e.normalize;this.#a=s===!0?"NFC":s||void 0,this.make();let i=this.set.map(n=>this.#s(n));this.#l=this.set.map((n,o)=>this.#t&&n.length-1>i[o]),this.#r=this.set.map((n,o)=>{let h=this.#l[o]?n.length-1:n.length,a=n.slice(i[o]+1,h).filter(l=>typeof l=="string"&&!!l);return [...new Set(a)]}),this.#n=this.#r.some(n=>n.length),this.#d=this.set.map((n,o)=>{let[h,a,l]=n;if(this.#l[o]&&n.length===2&&h===w.GLOBSTAR&&a!==w.GLOBSTAR)return "tail";if(this.#l[o]&&e.matchBase&&n.length===1&&h!==w.GLOBSTAR&&h!=="")return "base";if(!(!this.#t||i[o]!==-1)){if(n.length===3&&h===w.GLOBSTAR&&l===w.GLOBSTAR&&a!==w.GLOBSTAR&&a!==""&&this.maxGlobstarRecursion>0)return "mid";if(n.length===2&&a===w.GLOBSTAR&&h!==w.GLOBSTAR&&h!=="")return "head"}});}#h(t){return this.#a?t.normalize(this.#a):t}#s(t){if(!this.isWindows)return -1;if(Be(t[0]))return 0;if(t[0]===""&&t[1]===""&&t[2]==="?"&&Be(t[3]))return 3;let s=Ge(t);return s===-1?-1:s+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return !0;for(let t of this.set)for(let e of t)if(typeof e!="string")return !0;return !1}make(){let t=this.pattern,e=this.options;if(!e.nocomment&&t.charAt(0)==="#"){this.comment=!0;return}if(!t){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#i())];let s=this.globSet.map(n=>this.#A(n));this.globParts=this.preprocess(s),this.#o=!0;let i=this.globParts.map((n,o,h)=>{if(this.isWindows&&this.windowsNoMagicRoot){let a=n[2]==="?"&&$t(n[3])?6:4,l=n[0]===""&&n[1]===""&&(n[2]==="?"||!Us.test(n[2]))&&n.slice(3,a).every(u=>!Us.test(u)),c=/^[a-z]:/i.test(n[0]);if(l)return [...n.slice(0,a).map(u=>this.#h(u)),...n.slice(a).map(u=>this.parse(u))];if(c)return [this.#h(n[0]),...n.slice(1).map(u=>this.parse(u))]}return n.map(a=>this.parse(a))});if(this.set=i.filter(n=>n.indexOf(!1)===-1),this.isWindows)for(let n=0;n<this.set.length;n++){let o=this.set[n];o[0]===""&&o[1]===""&&this.globParts[n][2]==="?"&&(Be(o[3])||$t(this.globParts[n][3]))&&($t(this.globParts[n][3])&&(o[3]="UNC"),o[2]="?");}e.noext||this.mergeRows(),this.#o=!1,this.set.forEach((n,o)=>{for(let h=0;h<n.length;h++)n[h]===Ie&&(n[h]=this.parse(this.globParts[o][h]));});}mergeRows(){let t=!0;for(;t;){if(t=!1,this.set.length<2)return;let e=this.#m(),s=Math.max(0,...this.set.map(i=>i.length));for(let i=0;i<s;i++){let n=new Map,o=this.set.length+1;this.set.forEach((a,l)=>{if(!(a[i]instanceof Gs.Matcher||a[i]===Ie)||!$n(this.globParts[l][i]))return;let{pre:c,suf:u}=e[l],f=c[i]*o+u[i+1],d=n.get(f);d?d.push(l):n.set(f,[l]);});let h=new Set;for(let a of n.values()){if(a.length<2)continue;let[l,...c]=a,f=`@(${a.map(d=>this.globParts[d][i]).join("|")})`;if(!(ti(f)>Qs)){this.globParts[l][i]=f,this.set[l][i]=this.parse(f);for(let d of c)h.add(d);}}if(h.size){if(t=!0,this.set=this.set.filter((a,l)=>!h.has(l)),this.globParts=this.globParts.filter((a,l)=>!h.has(l)),this.set.length<2)return;e=this.#m();}}}}#m(){let t=new Map,e=this.globParts.map(o=>o.map(h=>{let a=t.get(h);return a===void 0&&t.set(h,a=t.size),a})),s=t.size,i=Math.max(0,...e.map(o=>o.length)),n=e.map(o=>({pre:[0],suf:new Array(o.length+1).fill(0)}));for(let o=0;o<i;o++){let h=new Map;e.forEach((a,l)=>{if(o>=a.length)return;let{pre:c}=n[l],u=c[o]*s+a[o],f=h.get(u);f===void 0&&h.set(u,f=h.size+1),c.push(f);});}for(let o=i-1;o>=0;o--){let h=new Map;e.forEach((a,l)=>{if(o>=a.length)return;let{suf:c}=n[l],u=c[o+1]*s+a[o],f=h.get(u);f===void 0&&h.set(u,f=h.size+1),c[o]=f;});}return n}preprocess(t){if(this.options.noglobstar)for(let s of t)for(let i=0;i<s.length;i++)s[i]==="**"&&(s[i]="*");let{optimizationLevel:e=1}=this.options;return e>=2?(t=this.firstPhasePreProcess(t),t=this.secondPhasePreProcess(t)):e>=1?t=this.levelOneOptimize(t):t=this.adjascentGlobstarOptimize(t),t}adjascentGlobstarOptimize(t){return t.map(e=>{let s=-1;for(;(s=e.indexOf("**",s+1))!==-1;){let i=s;for(;e[i+1]==="**";)i++;i!==s&&e.splice(s,i-s);}return e})}levelOneOptimize(t){return t.map(e=>{let s=this.#s(e)+1;return e=e.reduce((i,n)=>{let o=i[i.length-1];return n==="**"&&o==="**"?i:n===".."&&i.length>s&&o&&o!==".."&&o!=="."&&o!=="**"?(i.pop(),i):(i.push(n),i)},[]),e.length===0?[""]:e})}#v(t){let e=!this.isWindows||!t.includes("\\")?"/":t.includes("/")?"both":"\\",s=this.#t?0:-1,i="",n=0,o,h=0,a=!!this.options.dot;t:for(let l=0;l<this.set.length;l++){let c=this.set[l],u=c[c.length-1],f=s!==-1&&this.#l[l]&&u!==w.GLOBSTAR;if(f&&s===0){let p=Hs(t,t.length,e);if(n=p+1,i=t.slice(n),i===""&&p>=0){let g=p;for(;g>0&&Xt(t.charCodeAt(g-1),e);)g--;h=g===0?0:Hs(t,g-1,e)+1,o=t.slice(h,g);}let b=this.#e&&($e(i)||i===""&&o!==void 0&&$e(o));s=b?-1:1,f=!b;}let d=-1;if(f&&typeof u=="string"&&(d=Xs(u,i,n,o,h),d===-1))continue;if(this.#n){for(let p of this.#r[l])if(!t.includes(p))continue t}if(f&&typeof u=="object"&&(d=Xs(u,i,n,o,h),d===-1))continue;let m=this.#d[l];if(m==="base"&&f)return "yes";if(m==="tail"&&f){if(this.#e&&gt(t,0,d,!0,e))return "maybe";if(!gt(t,0,d,a,e))return "yes";continue}if(m==="mid"||m==="head"){let p=this.#w(t,c,m==="head",a,e);if(p!=="no")return p;continue}return "maybe"}return "no"}#y(t,e,s){let i=!!this.options.dot,n=t.length;if(s==="head"){if(n<2||!V(e[0],t[0]))return !1;for(let h=1;h<n;h++)if(!It(t[h],i))return !1;return !0}let o=e[1];if(s==="tail"){let h=n-1;if(!V(o,t[h])&&(t[h]!==""||n===1||!V(o,t[--h])))return !1;for(let a=0;a<h;a++)if(!It(t[a],i))return !1;return !0}for(let h=0;h<n;h++){if(V(o,t[h])&&h+1<n){let a=h+1;for(;a<n&&It(t[a],i);)a++;if(a===n)return !0}if(!It(t[h],i))return !1}return !1}#w(t,e,s,i,n){if(this.#e&&gt(t,0,t.length,!0,n))return "maybe";let o=e[s?0:1],h=0;for(let a=Ue(t,h,n);a!==-1;a=Ue(t,h,n)){let l=a+1;for(;l<t.length&&Xt(t.charCodeAt(l),n);)l++;if((typeof o=="string"?a-h===o.length&&t.startsWith(o,h):a>h&&o.testUnchecked(t.slice(h,a)))&&!gt(t,l,t.length,i,n))return "yes";if(s||gt(t,h,l,i,n))return "no";h=l;}return "no"}#b(t){let e=ze;return e?.f===t&&e.isWindows===this.isWindows&&e.preserveMultipleSlashes===this.preserveMultipleSlashes&&e.normalize===this.#a?e:void 0}#p(t){let{isWindows:e,preserveMultipleSlashes:s}=this,i=this.#A(e?t.split("\\").join("/"):t),n=this.#a;return n&&(i=i.map(o=>o.normalize(n))),ze={f:t,isWindows:e,preserveMultipleSlashes:s,normalize:n,parts:i},ze}#O(t){let e=[...t],s=!1;do{if(s=!1,!this.preserveMultipleSlashes){for(let o=1;o<e.length-1;o++){let h=e[o];o===1&&h===""&&e[0]===""||(h==="."||h==="")&&(s=!0,e.splice(o,1),o--);}e[0]==="."&&e.length===2&&(e[1]==="."||e[1]==="")&&(s=!0,e.pop());}let i=this.#s(e)+1,n=i;for(;(n=e.indexOf("..",n+1))!==-1;){let o=e[n-1];o&&o!=="."&&o!==".."&&o!=="**"&&(s=!0,e.splice(n-1,2),n=Math.max(n-2,i));}}while(s);return e.length===0?[""]:e}firstPhasePreProcess(t){let{braceExpandMax:e=Ks}=this.options,s=0,i=1e6,n=!1;do{n=!1;for(let o of t){let h=-1;for(;(h=o.indexOf("**",h+1))!==-1;){let c=h;for(;o[c+1]==="**";)c++;c>h&&o.splice(h+1,c-h);let u=o[h+1],f=o[h+2],d=o[h+3];if(u!==".."||!f||f==="."||f===".."||!d||d==="."||d==="..")continue;let m=o.length-1;if(t.length>=e||s+m>i)throw new RangeError("optimizationLevel 2: too many patterns from '**/..'");n=!0,o.splice(h,1);let p=o.slice(0);p[h]="**",s+=m,t.push(p),h--;}if(!this.preserveMultipleSlashes){for(let c=1;c<o.length-1;c++){let u=o[c];c===1&&u===""&&o[0]===""||(u==="."||u==="")&&(n=!0,o.splice(c,1),c--);}o[0]==="."&&o.length===2&&(o[1]==="."||o[1]==="")&&(n=!0,o.pop());}let a=this.#s(o)+1,l=a;for(;(l=o.indexOf("..",l+1))!==-1;){let c=o[l-1];if(c&&c!=="."&&c!==".."&&c!=="**"){n=!0;let f=l===1&&o[l+1]==="**"?["."]:[];o.splice(l-1,2,...f),o.length===0&&o.push(""),l=Math.max(l-2,a);}}}}while(n);return t}secondPhasePreProcess(t){let e=new Set,s=t.filter(o=>{let h=o.join("/");return e.has(h)?!1:(e.add(h),!0)}),i=new Map;for(let o of s){let h=[];for(let a=0;a<o.length;a++)o[a]==="*"&&h.push(a);h.length&&i.set(h.join(","),h);}if(!i.size||s.length*i.size>1e5)return s;let{dot:n}=this.options;return s.filter(o=>{for(let h of i.values()){if(h[h.length-1]>=o.length)continue;let a=[...o],l=!0,c=!1;for(let u of h){let f=o[u];if(f!=="*"){if(!f||f==="**"||!n&&f.startsWith(".")){l=!1;break}a[u]="*",c=!0;}}if(l&&c&&e.has(a.join("/")))return !1}return !0})}parseNegate(){if(this.nonegate)return;let t=this.pattern,e=!1,s=0;for(let i=0;i<t.length&&t.charAt(i)==="!";i++)e=!e,s++;s&&(this.pattern=t.slice(s)),this.negate=e;}#x(t,e,s,i){let n=0,o=0,h=this.isWindows?Ge(e):-1,a=h===-1?-1:Ge(s);if(a!==-1){let l=s[a],c=s[a+1];typeof l!="string"||typeof c!="string"?(n=h,o=a):e[h].toLowerCase()===l.toLowerCase()&&e[h+1].toLowerCase()===c.toLowerCase()&&(n=h+2,o=a+2);}else if(this.isWindows){let l=typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0]),c=!l&&t[0]===""&&t[1]===""&&t[2]==="?"&&/^[a-z]:$/i.test(t[3]),u=typeof s[0]=="string"&&/^[a-z]:$/i.test(s[0]),f=!u&&s[0]===""&&s[1]===""&&s[2]==="?"&&typeof s[3]=="string"&&/^[a-z]:$/i.test(s[3]),d=c?3:l?0:void 0,m=f?3:u?0:void 0;if(typeof d=="number"&&typeof m=="number"){let[p,b]=[t[d],s[m]];p.toLowerCase()===b.toLowerCase()&&(o=m+1,n=d+1);}}return t=e,s.includes(w.GLOBSTAR)?this.#S(t,s,i,n,o):this.#M(t,s,i,n,o)}#S(t,e,s,i,n){let{head:o,body:h,tail:a,segments:l}=this.#_(e,s,n);if(o.length){let u=i+o.length;if(!this.#M(t,o,s,i,0,u))return !1;i+=o.length,n+=o.length;}let c=0;if(a.length){if(a.length+i>t.length)return !1;let u=t.length-a.length;if(this.#M(t,a,s,u,0))c=a.length;else {if(t[t.length-1]!==""||i+a.length===t.length||(u--,!this.#M(t,a,s,u,0)))return !1;c=a.length+1;}}if(!h.length){let u=!!c;for(let f=i;f<t.length-c;f++){let d=String(t[f]);if(u=!0,d==="."||d===".."||!this.options.dot&&d.startsWith("."))return !1}return s||u}return !!this.#E(t,l,t.length-c,i,0,s,0,!!c,new Set)}#_(t,e,s){let i=this.#c.get(t);i||(i=[],this.#c.set(t,i));let n=s*2+(e?1:0),o=i[n];if(o)return o;let h=t.indexOf(w.GLOBSTAR,s),a=t.lastIndexOf(w.GLOBSTAR),l=t.slice(s,h),c=t.slice(h+1,e?void 0:a),u=e?[]:t.slice(a+1),f=[[[],0]],d=f[0],m=0,p=[0];for(let g of c)g===w.GLOBSTAR?(p.push(m),d=[[],0],f.push(d)):(d[0].push(g),m++);f.forEach((g,y)=>{g[1]=m-p[y];});let b={head:l,body:c,tail:u,segments:f};return i[n]=b,b}#E(t,e,s,i,n,o,h,a,l){let c=e[n];if(!c){if(o)return i>=s||i===s-1&&t[i]==="";for(let m=i;m<s;m++){a=!0;let p=t[m];if(p==="."||p===".."||!this.options.dot&&p.startsWith("."))return !1}return a}let[u,f]=c,d=o?s:s-f;for(;i<=d;){let m=n*(t.length+1)+i;if(l.has(m))return !1;if(l.add(m),this.#M(t,u,o,i,0,i+u.length)&&h<this.maxGlobstarRecursion){let g=this.#E(t,e,s,i+u.length,n+1,o,h+1,a,l);if(g!==!1)return g}if(i===d)break;let b=t[i];if(b==="."||b===".."||!this.options.dot&&b.startsWith("."))return !1;i++;}return o||null}#M(t,e,s,i,n,o=t.length){let h,a,l,c;for(h=i,a=n,c=Math.min(o,t.length),l=e.length;h<c&&a<l;h++,a++){let u=e[a],f=t[h];if(u===!1||u===w.GLOBSTAR||!V(u,f))return !1}if(h===c&&a===l)return !0;if(h===c)return s;if(a===l)return h===c-1&&t[h]==="";throw new Error("wtf?")}braceExpand(){return (0,w.braceExpand)(this.pattern,this.options)}#i(){let{pattern:t}=this;if(this.options.nobrace)return this.braceExpand();let e=57344;for(;t.includes(String.fromCharCode(e));)if(++e>63743)return this.braceExpand();let s=String.fromCharCode(e),i=!1,n=t.replace(Wn,(h,a,l)=>{let c=Number(a),u=Number(l);return !Number.isSafeInteger(c)||!Number.isSafeInteger(u)||Math.abs(c-u)+1<Ln?h:(i=!0,`${s}${a}..${l}${s}`)});if(!i)return this.braceExpand();let o=(0,w.braceExpand)(n,this.options);for(let h of o)for(let a of h.split("/")){let l=a.indexOf("[");if(l!==-1&&l<a.lastIndexOf(s))return this.braceExpand();if(!this.options.noext&&zn(a,s))return this.braceExpand()}return this.#g=s,o}parse(t){(0,Ut.assertValidPattern)(t);let e=this.options;if(t==="**")return w.GLOBSTAR;if(t==="")return "";let{nocase:s,nocaseMagicOnly:i,noext:n=!1,dot:o,normalize:h}=e,a=this.#g,l=a&&t.includes(a)?void 0:Gn(t,n);if(l!==void 0&&!(s&&!i&&t.toUpperCase()!==t.toLowerCase()))return this.#h(l);if(this.#o)return Ie;let c=this.#f.get(t);return c||(n||In(t),c=new Gs.Matcher(t,{nocase:s,noext:n,dot:o,normalize:h,...a&&{rangeMark:a}}),this.#f.set(t,c)),c}#A(t){return this.preserveMultipleSlashes?t.split("/"):this.isWindows&&/^\/\/[^/]+/.test(t)?["",...t.split(/\/+/)]:t.split(/\/+/)}match(t,e=this.partial){if(this.comment)return !1;if(this.empty)return t==="";if(t==="/"&&e)return !0;let s=this.options,i=this.#b(t);if(!i){if(!e&&!this.#a&&(this.#t||this.#n)&&qs!==t){qs=t;let l=this.#v(t);if(l==="no")return s.flipNegate?!1:this.negate;if(l==="yes")return s.flipNegate?!0:!this.negate}i=this.#p(t);}let n=i.parts,o=this.#e?i.resolved??=this.#O(n):n,h=this.set,a=n[n.length-1];if(!a)for(let l=n.length-2;!a&&l>=0;l--)a=n[l];for(let l=0;l<h.length;l++){let c=h[l],u=e?void 0:this.#d[l];if(u==="base"?V(c[0],a):u?this.#y(o,c,u):s.matchBase&&c.length===1?this.#x([a],[a],c,e):this.#x(n,o,c,e))return s.flipNegate?!0:!this.negate}return s.flipNegate?!1:this.negate}static defaults(t){return w.minimatch.defaults(t).Minimatch}};w.Minimatch=ot;var Un=je();Object.defineProperty(w,"escape",{enumerable:!0,get:function(){return Un.escape}});var qn=De();Object.defineProperty(w,"unescape",{enumerable:!0,get:function(){return qn.unescape}});w.minimatch.Minimatch=ot;w.minimatch.escape=En.escape;w.minimatch.unescape=On.unescape;});var oi=M(Kt=>{"use strict";var si=(r,t)=>()=>(t||r((t={exports:{}}).exports,t),t.exports),Xn=si(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.tracing=r.metrics=void 0;var t=nodeDiagnosticsChannel__default;r.metrics=(0,t.channel)("lru-cache:metrics"),r.tracing=(0,t.tracingChannel)("lru-cache");}),Hn=si(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.defaultPerf=void 0,r.defaultPerf=typeof performance=="object"&&performance&&typeof performance.now=="function"?performance:Date;});Object.defineProperty(Kt,"__esModule",{value:!0});Kt.LRUCache=void 0;var O=Xn(),Kn=Hn(),Xe=()=>O.metrics.hasSubscribers||O.tracing.hasSubscribers,ii=new Set,ei=typeof process=="object"&&process?process:{},Vn=(r,t,e,s)=>{typeof ei.emitWarning=="function"?ei.emitWarning(r,t,e,s):console.error(`[${e}] ${t}: ${r}`);},Jn=r=>!ii.has(r),Y=r=>!!r&&r===Math.floor(r)&&r>0&&isFinite(r),ni=r=>Y(r)?r<=Math.pow(2,8)?Uint8Array:r<=Math.pow(2,16)?Uint16Array:r<=Math.pow(2,32)?Uint32Array:r<=Number.MAX_SAFE_INTEGER?Ht:null:null,Ht=class extends Array{constructor(r){super(r),this.fill(0);}},Yn=class mt{heap;length;static#t=!1;static create(t){let e=ni(t);if(!e)return [];mt.#t=!0;let s=new mt(t,e);return mt.#t=!1,s}constructor(t,e){if(!mt.#t)throw new TypeError("instantiate Stack using Stack.create(n)");this.heap=new e(t),this.length=0;}push(t){this.heap[this.length++]=t;}pop(){return this.heap[--this.length]}},Zn=class ri{#t;#n;#e;#a;#r;#d;#l;#f;get perf(){return this.#f}ttl;ttlResolution;ttlAutopurge;updateAgeOnGet;updateAgeOnHas;allowStale;noDisposeOnSet;noUpdateTTL;maxEntrySize;sizeCalculation;noDeleteOnFetchRejection;noDeleteOnStaleGet;allowStaleOnFetchAbort;allowStaleOnFetchRejection;ignoreFetchAbort;backgroundFetchSize;#o;#g;#c;#h;#s;#m;#v;#y;#w;#b;#p;#O;#x;#S;#_;#E;#M;#i;#A;static unsafeExposeInternals(t){return {starts:t.#x,ttls:t.#S,autopurgeTimers:t.#_,sizes:t.#O,keyMap:t.#c,keyList:t.#h,valList:t.#s,next:t.#m,prev:t.#v,get head(){return t.#y},get tail(){return t.#w},free:t.#b,isBackgroundFetch:e=>t.#u(e),backgroundFetch:(e,s,i,n)=>t.#L(e,s,i,n),moveToTail:e=>t.#K(e),indexes:e=>t.#R(e),rindexes:e=>t.#P(e),isStale:e=>t.#k(e)}}get max(){return this.#t}get maxSize(){return this.#n}get calculatedSize(){return this.#g}get size(){return this.#o}get fetchMethod(){return this.#d}get memoMethod(){return this.#l}get dispose(){return this.#e}get onInsert(){return this.#a}get disposeAfter(){return this.#r}constructor(t){let{max:e=0,ttl:s,ttlResolution:i=1,ttlAutopurge:n,updateAgeOnGet:o,updateAgeOnHas:h,allowStale:a,dispose:l,onInsert:c,disposeAfter:u,noDisposeOnSet:f,noUpdateTTL:d,maxSize:m=0,maxEntrySize:p=0,sizeCalculation:b,fetchMethod:g,memoMethod:y,noDeleteOnFetchRejection:_,noDeleteOnStaleGet:v,allowStaleOnFetchRejection:S,allowStaleOnFetchAbort:K,ignoreFetchAbort:B,backgroundFetchSize:U=1,perf:rt}=t;if(this.backgroundFetchSize=U,rt!==void 0&&typeof rt?.now!="function")throw new TypeError("perf option must have a now() method if specified");if(this.#f=rt??Kn.defaultPerf,e!==0&&!Y(e))throw new TypeError("max option must be a nonnegative integer");let ve=e?ni(e):Array;if(!ve)throw new Error("invalid max value: "+e);if(this.#t=e,this.#n=m,this.maxEntrySize=p||this.#n,this.sizeCalculation=b,this.sizeCalculation){if(!this.#n&&!this.maxEntrySize)throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");if(typeof this.sizeCalculation!="function")throw new TypeError("sizeCalculation set to non-function")}if(y!==void 0&&typeof y!="function")throw new TypeError("memoMethod must be a function if defined");if(this.#l=y,g!==void 0&&typeof g!="function")throw new TypeError("fetchMethod must be a function if specified");if(this.#d=g,this.#M=!!g,this.#c=new Map,this.#h=Array.from({length:e}).fill(void 0),this.#s=Array.from({length:e}).fill(void 0),this.#m=new ve(e),this.#v=new ve(e),this.#y=0,this.#w=0,this.#b=Yn.create(e),this.#o=0,this.#g=0,typeof l=="function"&&(this.#e=l),typeof c=="function"&&(this.#a=c),typeof u=="function"?(this.#r=u,this.#p=[]):(this.#r=void 0,this.#p=void 0),this.#E=!!this.#e,this.#A=!!this.#a,this.#i=!!this.#r,this.noDisposeOnSet=!!f,this.noUpdateTTL=!!d,this.noDeleteOnFetchRejection=!!_,this.allowStaleOnFetchRejection=!!S,this.allowStaleOnFetchAbort=!!K,this.ignoreFetchAbort=!!B,this.maxEntrySize!==0){if(this.#n!==0&&!Y(this.#n))throw new TypeError("maxSize must be a positive integer if specified");if(!Y(this.maxEntrySize))throw new TypeError("maxEntrySize must be a positive integer if specified");this.#U();}if(this.allowStale=!!a,this.noDeleteOnStaleGet=!!v,this.updateAgeOnGet=!!o,this.updateAgeOnHas=!!h,this.ttlResolution=Y(i)||i===0?i:1,this.ttlAutopurge=!!n,this.ttl=s||0,this.ttl){if(!Y(this.ttl))throw new TypeError("ttl must be a positive integer if specified");this.#T();}if(this.#t===0&&this.ttl===0&&this.#n===0)throw new TypeError("At least one of max, maxSize, or ttl is required");if(!this.ttlAutopurge&&!this.#t&&!this.#n){let _e="LRU_CACHE_UNBOUNDED";Jn(_e)&&(ii.add(_e),Vn("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.","UnboundedCacheWarning",_e,ri));}}getRemainingTTL(t){return this.#c.has(t)?1/0:0}#T(){let t=new Ht(this.#t),e=new Ht(this.#t);this.#S=t,this.#x=e;let s=this.ttlAutopurge?Array.from({length:this.#t}):void 0;this.#_=s,this.#z=(a,l,c=this.#f.now())=>{e[a]=l!==0?c:0,t[a]=l,i(a,l);},this.#C=a=>{e[a]=t[a]!==0?this.#f.now():0,i(a,t[a]);};let i=this.ttlAutopurge?(a,l)=>{if(s?.[a]&&(clearTimeout(s[a]),s[a]=void 0),l&&l!==0&&s){let c=setTimeout(()=>{this.#k(a)?(this.#W(this.#h[a],"expire"),s[a]=void 0):i(a,h(a));},l+1);c.unref&&c.unref(),s[a]=c;}}:()=>{};this.#F=(a,l)=>{if(t[l]){let c=t[l],u=e[l];if(!c||!u)return;a.ttl=c,a.start=u,a.now=n||o();let f=a.now-u;a.remainingTTL=c-f;}};let n=0,o=()=>{let a=this.#f.now();if(this.ttlResolution>0){n=a;let l=setTimeout(()=>n=0,this.ttlResolution);l.unref&&l.unref();}return a};this.getRemainingTTL=a=>{let l=this.#c.get(a);return l===void 0?0:h(l)};let h=a=>{let l=t[a],c=e[a];if(!l||!c)return 1/0;let u=(n||o())-c;return l-u};this.#k=a=>{let l=e[a],c=t[a];return !!c&&!!l&&(n||o())-l>c};}#C=()=>{};#F=()=>{};#z=()=>{};#k=()=>!1;#U(){let t=new Ht(this.#t);this.#g=0,this.#O=t,this.#j=e=>{this.#g-=t[e],t[e]=0;},this.#B=(e,s,i,n)=>{if(!Y(i)){if(this.#u(s))return this.backgroundFetchSize;if(n){if(typeof n!="function")throw new TypeError("sizeCalculation must be a function");if(i=n(s,e),!Y(i))throw new TypeError("sizeCalculation return invalid (expect positive integer)")}else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.")}return i},this.#N=(e,s,i)=>{if(t[e]=s,this.#n){let n=this.#n-t[e];for(;this.#g>n;)this.#$(!0);}this.#g+=t[e],i&&(i.entrySize=s,i.totalCalculatedSize=this.#g);};}#j=t=>{};#N=(t,e,s)=>{};#B=(t,e,s,i)=>{if(s||i)throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");return 0};*#R({allowStale:t=this.allowStale}={}){if(this.#o)for(let e=this.#w;this.#G(e)&&((t||!this.#k(e))&&(yield e),e!==this.#y);)e=this.#v[e];}*#P({allowStale:t=this.allowStale}={}){if(this.#o)for(let e=this.#y;this.#G(e)&&((t||!this.#k(e))&&(yield e),e!==this.#w);)e=this.#m[e];}#G(t){return t!==void 0&&this.#c.get(this.#h[t])===t}*entries(){for(let t of this.#R())this.#s[t]!==void 0&&this.#h[t]!==void 0&&!this.#u(this.#s[t])&&(yield [this.#h[t],this.#s[t]]);}*rentries(){for(let t of this.#P())this.#s[t]!==void 0&&this.#h[t]!==void 0&&!this.#u(this.#s[t])&&(yield [this.#h[t],this.#s[t]]);}*keys(){for(let t of this.#R()){let e=this.#h[t];e!==void 0&&!this.#u(this.#s[t])&&(yield e);}}*rkeys(){for(let t of this.#P()){let e=this.#h[t];e!==void 0&&!this.#u(this.#s[t])&&(yield e);}}*values(){for(let t of this.#R())this.#s[t]!==void 0&&!this.#u(this.#s[t])&&(yield this.#s[t]);}*rvalues(){for(let t of this.#P())this.#s[t]!==void 0&&!this.#u(this.#s[t])&&(yield this.#s[t]);}[Symbol.iterator](){return this.entries()}[Symbol.toStringTag]="LRUCache";find(t,e={}){for(let s of this.#R()){let i=this.#s[s],n=this.#u(i)?i.__staleWhileFetching:i;if(n!==void 0&&t(n,this.#h[s],this))return this.#H(this.#h[s],e)}}forEach(t,e=this){for(let s of this.#R()){let i=this.#s[s],n=this.#u(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#h[s],this);}}rforEach(t,e=this){for(let s of this.#P()){let i=this.#s[s],n=this.#u(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#h[s],this);}}purgeStale(){let t=!1;for(let e of this.#P({allowStale:!0}))this.#k(e)&&(this.#W(this.#h[e],"expire"),t=!0);return t}info(t){let e=this.#c.get(t);if(e===void 0)return;let s=this.#s[e],i=this.#u(s)?s.__staleWhileFetching:s;if(i===void 0)return;let n={value:i};if(this.#S&&this.#x){let o=this.#S[e],h=this.#x[e];if(o&&h){let a=o-(this.#f.now()-h);n.ttl=a,n.start=Date.now();}}return this.#O&&(n.size=this.#O[e]),n}dump(){let t=[];for(let e of this.#R({allowStale:!0})){let s=this.#h[e],i=this.#s[e],n=this.#u(i)?i.__staleWhileFetching:i;if(n===void 0||s===void 0)continue;let o={value:n};if(this.#S&&this.#x){o.ttl=this.#S[e];let h=this.#f.now()-this.#x[e];o.start=Math.floor(Date.now()-h);}this.#O&&(o.size=this.#O[e]),t.unshift([s,o]);}return t}load(t){this.clear();for(let[e,s]of t){if(s.start){let i=Date.now()-s.start;s.start=this.#f.now()-i;}this.#D(e,s.value,s);}}set(t,e,s={}){let{status:i=O.metrics.hasSubscribers?{}:void 0}=s;s.status=i,i&&(i.op="set",i.key=t,e!==void 0&&(i.value=e),i.cache=this);let n=this.#D(t,e,s);return i&&O.metrics.hasSubscribers&&O.metrics.publish(i),n}#D(t,e,s,i){let{ttl:n=this.ttl,start:o,noDisposeOnSet:h=this.noDisposeOnSet,sizeCalculation:a=this.sizeCalculation,status:l}=s,c=this.#u(e);if(e===void 0)return l&&(l.set="deleted"),this.delete(t),this;let{noUpdateTTL:u=this.noUpdateTTL}=s;l&&!c&&(l.value=e);let f=this.#B(t,e,s.size||0,a,l);if(this.maxEntrySize&&f>this.maxEntrySize)return this.#W(t,"set"),l&&(l.set="miss",l.maxEntrySizeExceeded=!0),this;let d=this.#o===0?void 0:this.#c.get(t);if(d===void 0)d=this.#o===0?this.#w:this.#b.length!==0?this.#b.pop():this.#o===this.#t?this.#$(!1):this.#o,this.#h[d]=t,this.#s[d]=e,this.#c.set(t,d),this.#m[this.#w]=d,this.#v[d]=this.#w,this.#w=d,this.#o++,this.#N(d,f,l),l&&(l.set="add"),u=!1,this.#A&&!c&&this.#a?.(e,t,"add");else {this.#K(d);let m=this.#s[d];if(e!==m){if(!h)if(this.#u(m)){m!==i&&m.__abortController.abort(new Error("replaced"));let{__staleWhileFetching:p}=m;p!==void 0&&p!==e&&(this.#E&&this.#e?.(p,t,"set"),this.#i&&this.#p?.push([p,t,"set"]));}else this.#E&&this.#e?.(m,t,"set"),this.#i&&this.#p?.push([m,t,"set"]);if(this.#j(d),this.#N(d,f,l),this.#s[d]=e,!c){let p=m&&this.#u(m)?m.__staleWhileFetching:m,b=p===void 0?"add":e!==p?"replace":"update";l&&(l.set=b,p!==void 0&&(l.oldValue=p)),this.#A&&this.onInsert?.(e,t,b);}}else c||(l&&(l.set="update"),this.#A&&this.onInsert?.(e,t,"update"));}if(n!==0&&!this.#S&&this.#T(),this.#S&&(u||this.#z(d,n,o),l&&this.#F(l,d)),!h&&this.#i&&this.#p){let m=this.#p,p;for(;p=m?.shift();)this.#r?.(...p);}return this}pop(){try{for(;this.#o;){let t=this.#s[this.#y];if(this.#$(!0),this.#u(t)){if(t.__staleWhileFetching)return t.__staleWhileFetching}else if(t!==void 0)return t}}finally{if(this.#i&&this.#p){let t=this.#p,e;for(;e=t?.shift();)this.#r?.(...e);}}}#$(t){let e=this.#y,s=this.#h[e],i=this.#s[e],n=this.#u(i);n&&i.__abortController.abort(new Error("evicted"));let o=n?i.__staleWhileFetching:i;return (this.#E||this.#i)&&o!==void 0&&(this.#E&&this.#e?.(o,s,"evict"),this.#i&&this.#p?.push([o,s,"evict"])),this.#j(e),this.#_?.[e]&&(clearTimeout(this.#_[e]),this.#_[e]=void 0),t&&(this.#h[e]=void 0,this.#s[e]=void 0,this.#b.push(e)),this.#o===1?(this.#y=this.#w=0,this.#b.length=0):this.#y=this.#m[e],this.#c.delete(s),this.#o--,e}has(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="has",s.key=t,s.cache=this);let i=this.#V(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#V(t,e={}){let{updateAgeOnHas:s=this.updateAgeOnHas,status:i}=e,n=this.#c.get(t);if(n!==void 0){let o=this.#s[n];if(this.#u(o)&&o.__staleWhileFetching===void 0)return !1;if(this.#k(n))i&&(i.has="stale",this.#F(i,n));else return s&&this.#C(n),i&&(i.has="hit",this.#F(i,n)),!0}else i&&(i.has="miss");return !1}peek(t,e={}){let{status:s=Xe()?{}:void 0}=e;s&&(s.op="peek",s.key=t,s.cache=this),e.status=s;let i=this.#q(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#q(t,e){let{status:s,allowStale:i=this.allowStale}=e,n=this.#c.get(t);if(n===void 0||!i&&this.#k(n)){s&&(s.peek=n===void 0?"miss":"stale");return}let o=this.#s[n],h=this.#u(o)?o.__staleWhileFetching:o;return s&&(h!==void 0?(s.peek="hit",s.value=h):s.peek="miss"),h}#L(t,e,s,i){let n=e===void 0?void 0:this.#s[e];if(this.#u(n))return n;let o=new AbortController,{signal:h}=s;h?.addEventListener("abort",()=>o.abort(h.reason),{signal:o.signal});let a={signal:o.signal,options:s,context:i},l=(p,b=!1)=>{let{aborted:g}=o.signal,y=s.ignoreFetchAbort&&p!==void 0,_=s.ignoreFetchAbort||!!(s.allowStaleOnFetchAbort&&p!==void 0);if(s.status&&(g&&!b?(s.status.fetchAborted=!0,s.status.fetchError=o.signal.reason,y&&(s.status.fetchAbortIgnored=!0)):s.status.fetchResolved=!0),g&&!y&&!b)return u(o.signal.reason,_);let v=d,S=this.#s[e];return (S===d||S===void 0&&y&&b)&&(p===void 0?v.__staleWhileFetching!==void 0?this.#s[e]=v.__staleWhileFetching:this.#W(t,"fetch"):(s.status&&(s.status.fetchUpdated=!0),this.#D(t,p,a.options,v))),p},c=p=>(s.status&&(s.status.fetchRejected=!0,s.status.fetchError=p),u(p,!1)),u=(p,b)=>{let{aborted:g}=o.signal,y=g&&s.allowStaleOnFetchAbort,_=y||s.allowStaleOnFetchRejection,v=_||s.noDeleteOnFetchRejection,S=d;if(this.#s[e]===d&&(!v||!b&&S.__staleWhileFetching===void 0?this.#W(t,"fetch"):y||(this.#s[e]=S.__staleWhileFetching)),_)return s.status&&S.__staleWhileFetching!==void 0&&(s.status.returnedStale=!0),S.__staleWhileFetching;if(S.__returned===S)throw p},f=(p,b)=>{let g=this.#d?.(t,n,a);o.signal.addEventListener("abort",()=>{(!s.ignoreFetchAbort||s.allowStaleOnFetchAbort)&&(p(void 0),s.allowStaleOnFetchAbort&&(p=y=>l(y,!0)));}),g&&g instanceof Promise?g.then(y=>p(y===void 0?void 0:y),b):g!==void 0&&p(g);};s.status&&(s.status.fetchDispatched=!0);let d=new Promise(f).then(l,c),m=Object.assign(d,{__abortController:o,__staleWhileFetching:n,__returned:void 0});return e===void 0?(this.#D(t,m,{...a.options,status:void 0}),e=this.#c.get(t)):this.#s[e]=m,m}#u(t){if(!this.#M)return !1;let e=t;return !!e&&e instanceof Promise&&e.hasOwnProperty("__staleWhileFetching")&&e.__abortController instanceof AbortController}fetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Xe()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#X(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#X(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,ttl:o=this.ttl,noDisposeOnSet:h=this.noDisposeOnSet,size:a=0,sizeCalculation:l=this.sizeCalculation,noUpdateTTL:c=this.noUpdateTTL,noDeleteOnFetchRejection:u=this.noDeleteOnFetchRejection,allowStaleOnFetchRejection:f=this.allowStaleOnFetchRejection,ignoreFetchAbort:d=this.ignoreFetchAbort,allowStaleOnFetchAbort:m=this.allowStaleOnFetchAbort,context:p,forceRefresh:b=!1,status:g,signal:y}=e;if(g&&(g.op="fetch",g.key=t,b&&(g.forceRefresh=!0),g.cache=this),!this.#M)return g&&(g.fetch="get"),this.#H(t,{allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,status:g});let _={allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,ttl:o,noDisposeOnSet:h,size:a,sizeCalculation:l,noUpdateTTL:c,noDeleteOnFetchRejection:u,allowStaleOnFetchRejection:f,allowStaleOnFetchAbort:m,ignoreFetchAbort:d,status:g,signal:y},v=this.#c.get(t);if(v===void 0){g&&(g.fetch="miss");let S=this.#L(t,v,_,p);return S.__returned=S}else {let S=this.#s[v];if(this.#u(S)){let rt=s&&S.__staleWhileFetching!==void 0;return g&&(g.fetch="inflight",rt&&(g.returnedStale=!0)),rt?S.__staleWhileFetching:S.__returned=S}let K=this.#k(v);if(!b&&!K)return g&&(g.fetch="hit"),this.#K(v),i&&this.#C(v),g&&this.#F(g,v),S;let B=this.#L(t,v,_,p),U=B.__staleWhileFetching!==void 0&&s;return g&&(g.fetch=K?"stale":"refresh",U&&K&&(g.returnedStale=!0)),U?B.__staleWhileFetching:B.__returned=B}}forceFetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Xe()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#I(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#I(t,e={}){let s=await this.#X(t,e);if(s===void 0)throw new Error("fetch() returned undefined");return s}memo(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="memo",s.key=t,e.context&&(s.context=e.context),s.cache=this);let i=this.#Z(t,e);return s&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s),i}#Z(t,e={}){let s=this.#l;if(!s)throw new Error("no memoMethod provided to constructor");let{context:i,status:n,forceRefresh:o,...h}=e;n&&o&&(n.forceRefresh=!0);let a=this.#H(t,h),l=o||a===void 0;if(n&&(n.memo=l?"miss":"hit",l||(n.value=a)),!l)return a;let c=s(t,a,{options:h,context:i});return n&&(n.value=c),this.#D(t,c,h),c}get(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="get",s.key=t,s.cache=this);let i=this.#H(t,e);return s&&(i!==void 0&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s)),i}#H(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,status:o}=e,h=this.#c.get(t);if(h===void 0){o&&(o.get="miss");return}let a=this.#s[h],l=this.#u(a);return o&&this.#F(o,h),this.#k(h)?l?(o&&(o.get="stale-fetching"),s&&a.__staleWhileFetching!==void 0?(o&&(o.returnedStale=!0),a.__staleWhileFetching):void 0):(n||this.#W(t,"expire"),o&&(o.get="stale"),s?(o&&(o.returnedStale=!0),a):void 0):(o&&(o.get=l?"fetching":"hit"),this.#K(h),i&&this.#C(h),l?a.__staleWhileFetching:a)}#J(t,e){this.#v[e]=t,this.#m[t]=e;}#K(t){t!==this.#w&&(t===this.#y?this.#y=this.#m[t]:this.#J(this.#v[t],this.#m[t]),this.#J(this.#w,t),this.#w=t);}delete(t){return this.#W(t,"delete")}#W(t,e){O.metrics.hasSubscribers&&O.metrics.publish({op:"delete",delete:e,key:t,cache:this});let s=!1;if(this.#o!==0){let i=this.#c.get(t);if(i!==void 0)if(this.#_?.[i]&&(clearTimeout(this.#_[i]),this.#_[i]=void 0),s=!0,this.#o===1)this.#Y(e);else {this.#j(i);let n=this.#s[i];if(this.#u(n)?n.__abortController.abort(new Error("deleted")):(this.#E||this.#i)&&(this.#E&&this.#e?.(n,t,e),this.#i&&this.#p?.push([n,t,e])),this.#c.delete(t),this.#h[i]=void 0,this.#s[i]=void 0,i===this.#w)this.#w=this.#v[i];else if(i===this.#y)this.#y=this.#m[i];else {let o=this.#v[i];this.#m[o]=this.#m[i];let h=this.#m[i];this.#v[h]=this.#v[i];}this.#o--,this.#b.push(i);}}if(this.#i&&this.#p?.length){let i=this.#p,n;for(;n=i?.shift();)this.#r?.(...n);}return s}clear(){return this.#Y("delete")}#Y(t){for(let e of this.#P({allowStale:!0})){let s=this.#s[e];if(this.#u(s))s.__abortController.abort(new Error("deleted"));else {let i=this.#h[e];this.#E&&this.#e?.(s,i,t),this.#i&&this.#p?.push([s,i,t]);}}if(this.#c.clear(),this.#s.fill(void 0),this.#h.fill(void 0),this.#S&&this.#x){this.#S.fill(0),this.#x.fill(0);for(let e of this.#_??[])e!==void 0&&clearTimeout(e);this.#_?.fill(void 0);}if(this.#O&&this.#O.fill(0),this.#y=0,this.#w=0,this.#b.length=0,this.#g=0,this.#o=0,this.#i&&this.#p){let e=this.#p,s;for(;s=e?.shift();)this.#r?.(...s);}}};Kt.LRUCache=Zn;});var ts=M(N=>{"use strict";var Qn=N&&N.__importDefault||function(r){return r&&r.__esModule?r:{default:r}};Object.defineProperty(N,"__esModule",{value:!0});N.Minipass=N.isWritable=N.isReadable=N.isStream=void 0;var hi=typeof process=="object"&&process?process:{stdout:null,stderr:null},Qe=require$$1$2,ui=Qn(require$$0$6),tr=require$$3,er=r=>!!r&&typeof r=="object"&&(r instanceof ee||r instanceof ui.default||(0,N.isReadable)(r)||(0,N.isWritable)(r));N.isStream=er;var sr=r=>!!r&&typeof r=="object"&&r instanceof Qe.EventEmitter&&typeof r.pipe=="function"&&r.pipe!==ui.default.Writable.prototype.pipe;N.isReadable=sr;var ir=r=>!!r&&typeof r=="object"&&r instanceof Qe.EventEmitter&&typeof r.write=="function"&&typeof r.end=="function";N.isWritable=ir;var X=Symbol("EOF"),H=Symbol("maybeEmitEnd"),Z=Symbol("emittedEnd"),Vt=Symbol("emittingEnd"),wt=Symbol("emittedError"),Jt=Symbol("closed"),ai=Symbol("read"),Yt=Symbol("flush"),li=Symbol("flushChunk"),W=Symbol("encoding"),ht=Symbol("decoder"),k=Symbol("flowing"),bt=Symbol("paused"),at=Symbol("resume"),A=Symbol("buffer"),F=Symbol("pipes"),C=Symbol("bufferLength"),He=Symbol("bufferPush"),Zt=Symbol("bufferShift"),P=Symbol("objectMode"),x=Symbol("destroyed"),Ke=Symbol("error"),Ve=Symbol("emitData"),ci=Symbol("emitEnd"),Je=Symbol("emitEnd2"),G=Symbol("async"),Ye=Symbol("abort"),Qt=Symbol("aborted"),yt=Symbol("signal"),st=Symbol("dataListeners"),j=Symbol("discarded"),St=r=>Promise.resolve().then(r),nr=r=>r(),rr=r=>r==="end"||r==="finish"||r==="prefinish",or=r=>r instanceof ArrayBuffer||!!r&&typeof r=="object"&&r.constructor&&r.constructor.name==="ArrayBuffer"&&r.byteLength>=0,hr=r=>!Buffer.isBuffer(r)&&ArrayBuffer.isView(r),te=class{src;dest;opts;ondrain;constructor(t,e,s){this.src=t,this.dest=e,this.opts=s,this.ondrain=()=>t[at](),this.dest.on("drain",this.ondrain);}unpipe(){this.dest.removeListener("drain",this.ondrain);}proxyErrors(t){}end(){this.unpipe(),this.opts.end&&this.dest.end();}},Ze=class extends te{unpipe(){this.src.removeListener("error",this.proxyErrors),super.unpipe();}constructor(t,e,s){super(t,e,s),this.proxyErrors=i=>this.dest.emit("error",i),t.on("error",this.proxyErrors);}},ar=r=>!!r.objectMode,lr=r=>!r.objectMode&&!!r.encoding&&r.encoding!=="buffer",ee=class extends Qe.EventEmitter{[k]=!1;[bt]=!1;[F]=[];[A]=[];[P];[W];[G];[ht];[X]=!1;[Z]=!1;[Vt]=!1;[Jt]=!1;[wt]=null;[C]=0;[x]=!1;[yt];[Qt]=!1;[st]=0;[j]=!1;writable=!0;readable=!0;constructor(...t){let e=t[0]||{};if(super(),e.objectMode&&typeof e.encoding=="string")throw new TypeError("Encoding and objectMode may not be used together");ar(e)?(this[P]=!0,this[W]=null):lr(e)?(this[W]=e.encoding,this[P]=!1):(this[P]=!1,this[W]=null),this[G]=!!e.async,this[ht]=this[W]?new tr.StringDecoder(this[W]):null,e&&e.debugExposeBuffer===!0&&Object.defineProperty(this,"buffer",{get:()=>this[A]}),e&&e.debugExposePipes===!0&&Object.defineProperty(this,"pipes",{get:()=>this[F]});let{signal:s}=e;s&&(this[yt]=s,s.aborted?this[Ye]():s.addEventListener("abort",()=>this[Ye]()));}get bufferLength(){return this[C]}get encoding(){return this[W]}set encoding(t){throw new Error("Encoding must be set at instantiation time")}setEncoding(t){throw new Error("Encoding must be set at instantiation time")}get objectMode(){return this[P]}set objectMode(t){throw new Error("objectMode must be set at instantiation time")}get async(){return this[G]}set async(t){this[G]=this[G]||!!t;}[Ye](){this[Qt]=!0,this.emit("abort",this[yt]?.reason),this.destroy(this[yt]?.reason);}get aborted(){return this[Qt]}set aborted(t){}write(t,e,s){if(this[Qt])return !1;if(this[X])throw new Error("write after end");if(this[x])return this.emit("error",Object.assign(new Error("Cannot call write after a stream was destroyed"),{code:"ERR_STREAM_DESTROYED"})),!0;typeof e=="function"&&(s=e,e="utf8"),e||(e="utf8");let i=this[G]?St:nr;if(!this[P]&&!Buffer.isBuffer(t)){if(hr(t))t=Buffer.from(t.buffer,t.byteOffset,t.byteLength);else if(or(t))t=Buffer.from(t);else if(typeof t!="string")throw new Error("Non-contiguous data written to non-objectMode stream")}return this[P]?(this[k]&&this[C]!==0&&this[Yt](!0),this[k]?this.emit("data",t):this[He](t),this[C]!==0&&this.emit("readable"),s&&i(s),this[k]):t.length?(typeof t=="string"&&!(e===this[W]&&!this[ht]?.lastNeed)&&(t=Buffer.from(t,e)),Buffer.isBuffer(t)&&this[W]&&(t=this[ht].write(t)),this[k]&&this[C]!==0&&this[Yt](!0),this[k]?this.emit("data",t):this[He](t),this[C]!==0&&this.emit("readable"),s&&i(s),this[k]):(this[C]!==0&&this.emit("readable"),s&&i(s),this[k])}read(t){if(this[x])return null;if(this[j]=!1,this[C]===0||t===0||t&&t>this[C])return this[H](),null;this[P]&&(t=null),this[A].length>1&&!this[P]&&(this[A]=[this[W]?this[A].join(""):Buffer.concat(this[A],this[C])]);let e=this[ai](t||null,this[A][0]);return this[H](),e}[ai](t,e){if(this[P])this[Zt]();else {let s=e;t===s.length||t===null?this[Zt]():typeof s=="string"?(this[A][0]=s.slice(t),e=s.slice(0,t),this[C]-=t):(this[A][0]=s.subarray(t),e=s.subarray(0,t),this[C]-=t);}return this.emit("data",e),!this[A].length&&!this[X]&&this.emit("drain"),e}end(t,e,s){return typeof t=="function"&&(s=t,t=void 0),typeof e=="function"&&(s=e,e="utf8"),t!==void 0&&this.write(t,e),s&&this.once("end",s),this[X]=!0,this.writable=!1,(this[k]||!this[bt])&&this[H](),this}[at](){this[x]||(!this[st]&&!this[F].length&&(this[j]=!0),this[bt]=!1,this[k]=!0,this.emit("resume"),this[A].length?this[Yt]():this[X]?this[H]():this.emit("drain"));}resume(){return this[at]()}pause(){this[k]=!1,this[bt]=!0,this[j]=!1;}get destroyed(){return this[x]}get flowing(){return this[k]}get paused(){return this[bt]}[He](t){this[P]?this[C]+=1:this[C]+=t.length,this[A].push(t);}[Zt](){return this[P]?this[C]-=1:this[C]-=this[A][0].length,this[A].shift()}[Yt](t=!1){do;while(this[li](this[Zt]())&&this[A].length);!t&&!this[A].length&&!this[X]&&this.emit("drain");}[li](t){return this.emit("data",t),this[k]}pipe(t,e){if(this[x])return t;this[j]=!1;let s=this[Z];return e=e||{},t===hi.stdout||t===hi.stderr?e.end=!1:e.end=e.end!==!1,e.proxyErrors=!!e.proxyErrors,s?e.end&&t.end():(this[F].push(e.proxyErrors?new Ze(this,t,e):new te(this,t,e)),this[G]?St(()=>this[at]()):this[at]()),t}unpipe(t){let e=this[F].find(s=>s.dest===t);e&&(this[F].length===1?(this[k]&&this[st]===0&&(this[k]=!1),this[F]=[]):this[F].splice(this[F].indexOf(e),1),e.unpipe());}addListener(t,e){return this.on(t,e)}on(t,e){let s=super.on(t,e);if(t==="data")this[j]=!1,this[st]++,!this[F].length&&!this[k]&&this[at]();else if(t==="readable"&&this[C]!==0)super.emit("readable");else if(rr(t)&&this[Z])super.emit(t),this.removeAllListeners(t);else if(t==="error"&&this[wt]){let i=e;this[G]?St(()=>i.call(this,this[wt])):i.call(this,this[wt]);}return s}removeListener(t,e){return this.off(t,e)}off(t,e){let s=super.off(t,e);return t==="data"&&(this[st]=this.listeners("data").length,this[st]===0&&!this[j]&&!this[F].length&&(this[k]=!1)),s}removeAllListeners(t){let e=super.removeAllListeners(t);return (t==="data"||t===void 0)&&(this[st]=0,!this[j]&&!this[F].length&&(this[k]=!1)),e}get emittedEnd(){return this[Z]}[H](){!this[Vt]&&!this[Z]&&!this[x]&&this[A].length===0&&this[X]&&(this[Vt]=!0,this.emit("end"),this.emit("prefinish"),this.emit("finish"),this[Jt]&&this.emit("close"),this[Vt]=!1);}emit(t,...e){let s=e[0];if(t!=="error"&&t!=="close"&&t!==x&&this[x])return !1;if(t==="data")return !this[P]&&!s?!1:this[G]?(St(()=>this[Ve](s)),!0):this[Ve](s);if(t==="end")return this[ci]();if(t==="close"){if(this[Jt]=!0,!this[Z]&&!this[x])return !1;let n=super.emit("close");return this.removeAllListeners("close"),n}else if(t==="error"){this[wt]=s,super.emit(Ke,s);let n=!this[yt]||this.listeners("error").length?super.emit("error",s):!1;return this[H](),n}else if(t==="resume"){let n=super.emit("resume");return this[H](),n}else if(t==="finish"||t==="prefinish"){let n=super.emit(t);return this.removeAllListeners(t),n}let i=super.emit(t,...e);return this[H](),i}[Ve](t){for(let s of this[F])s.dest.write(t)===!1&&this.pause();let e=this[j]?!1:super.emit("data",t);return this[H](),e}[ci](){return this[Z]?!1:(this[Z]=!0,this.readable=!1,this[G]?(St(()=>this[Je]()),!0):this[Je]())}[Je](){if(this[ht]){let e=this[ht].end();if(e){for(let s of this[F])s.dest.write(e);this[j]||super.emit("data",e);}}for(let e of this[F])e.end();let t=super.emit("end");return this.removeAllListeners("end"),t}async collect(){let t=Object.assign([],{dataLength:0});this[P]||(t.dataLength=0);let e=this.promise();return this.on("data",s=>{t.push(s),this[P]||(t.dataLength+=s.length);}),await e,t}async concat(){if(this[P])throw new Error("cannot concat in objectMode");let t=await this.collect();return this[W]?t.join(""):Buffer.concat(t,t.dataLength)}async promise(){return new Promise((t,e)=>{this.on(x,()=>e(new Error("stream destroyed"))),this.on("error",s=>e(s)),this.on("end",()=>t());})}[Symbol.asyncIterator](){this[j]=!1;let t=!1,e=async()=>(this.pause(),t=!0,{value:void 0,done:!0});return {next:()=>{if(t)return e();let i=this.read();if(i!==null)return Promise.resolve({done:!1,value:i});if(this[X])return e();let n,o,h=u=>{this.off("data",a),this.off("end",l),this.off(x,c),e(),o(u);},a=u=>{this.off("error",h),this.off("end",l),this.off(x,c),this.pause(),n({value:u,done:!!this[X]});},l=()=>{this.off("error",h),this.off("data",a),this.off(x,c),e(),n({done:!0,value:void 0});},c=()=>h(new Error("stream destroyed"));return new Promise((u,f)=>{o=f,n=u,this.once(x,c),this.once("error",h),this.once("end",l),this.once("data",a);})},throw:e,return:e,[Symbol.asyncIterator](){return this},[Symbol.asyncDispose]:async()=>{}}}[Symbol.iterator](){this[j]=!1;let t=!1,e=()=>(this.pause(),this.off(Ke,e),this.off(x,e),this.off("end",e),t=!0,{done:!0,value:void 0}),s=()=>{if(t)return e();let i=this.read();return i===null?e():{done:!1,value:i}};return this.once("end",e),this.once(Ke,e),this.once(x,e),{next:s,throw:e,return:e,[Symbol.iterator](){return this},[Symbol.dispose]:()=>{}}}destroy(t){if(this[x])return t?this.emit("error",t):this.emit(x),this;this[x]=!0,this[j]=!0,this[A].length=0,this[C]=0;let e=this;return typeof e.close=="function"&&!this[Jt]&&e.close(),t?this.emit("error",t):this.emit(x),this}static get isStream(){return N.isStream}};N.Minipass=ee;});var xi=M(E=>{"use strict";var cr=E&&E.__createBinding||(Object.create?(function(r,t,e,s){s===void 0&&(s=e);var i=Object.getOwnPropertyDescriptor(t,e);(!i||("get"in i?!t.__esModule:i.writable||i.configurable))&&(i={enumerable:!0,get:function(){return t[e]}}),Object.defineProperty(r,s,i);}):(function(r,t,e,s){s===void 0&&(s=e),r[s]=t[e];})),ur=E&&E.__setModuleDefault||(Object.create?(function(r,t){Object.defineProperty(r,"default",{enumerable:!0,value:t});}):function(r,t){r.default=t;}),fr=E&&E.__importStar||(function(){var r=function(t){return r=Object.getOwnPropertyNames||function(e){var s=[];for(var i in e)Object.prototype.hasOwnProperty.call(e,i)&&(s[s.length]=i);return s},r(t)};return function(t){if(t&&t.__esModule)return t;var e={};if(t!=null)for(var s=r(t),i=0;i<s.length;i++)s[i]!=="default"&&cr(e,t,s[i]);return ur(e,t),e}})();Object.defineProperty(E,"__esModule",{value:!0});E.PathScurry=E.Path=E.PathScurryDarwin=E.PathScurryPosix=E.PathScurryWin32=E.PathScurryBase=E.PathPosix=E.PathWin32=E.PathBase=E.ChildrenCache=E.ResolveCache=void 0;var le=oi(),oe=path__default,dr=require$$5$1,_t=fs__default$1,pr=fr(fs__default),gr=_t.realpathSync.native,se=fs__default$2,fi=ts(),Et={lstatSync:_t.lstatSync,readdir:_t.readdir,readdirSync:_t.readdirSync,readlinkSync:_t.readlinkSync,realpathSync:gr,promises:{lstat:se.lstat,readdir:se.readdir,readlink:se.readlink,realpath:se.realpath}},bi=r=>!r||r===Et||r===pr?Et:{...Et,...r,promises:{...Et.promises,...r.promises}},mr=/^\\\\\?\\([a-z]:)\\?$/i,wr=/^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i,br=/^\\\\[^\\?]+\\[^\\]+$/,di=r=>r.replace(/\//g,"\\").replace(mr,"$1\\").replace(wr,"\\\\$1\\").replace(br,"$&\\"),yr=/^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i,Sr=/^[\\/]{2}\?[\\/](?=[a-z]:)/i,vr=/^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i,_r=/[\\/]/,L=0,yi=1,Si=2,I=4,vi=6,_i=8,it=10,Ei=12,D=15,vt=~D,es=16,pi=32,Ot=64,z=128,ie=256,re=512,gi=Ot|z|re,Er=1023,ss=r=>r.isFile()?_i:r.isDirectory()?I:r.isSymbolicLink()?it:r.isCharacterDevice()?Si:r.isBlockDevice()?vi:r.isSocket()?Ei:r.isFIFO()?yi:L,mi=new le.LRUCache({max:2**12}),xt=r=>{let t=mi.get(r);if(t)return t;let e=r.normalize("NFKD");return mi.set(r,e),e},wi=new le.LRUCache({max:2**12}),ne=r=>{let t=wi.get(r);if(t)return t;let e=xt(r.toLowerCase());return wi.set(r,e),e},Mt=class extends le.LRUCache{constructor(){super({max:256});}};E.ResolveCache=Mt;var he=class extends le.LRUCache{constructor(t=16*1024){super({maxSize:t,sizeCalculation:e=>e.length+1});}};E.ChildrenCache=he;var Oi=Symbol("PathScurry setAsCwd"),R=class{name;root;roots;parent;nocase;isCWD=!1;#t;#n;get dev(){return this.#n}#e;get mode(){return this.#e}#a;get nlink(){return this.#a}#r;get uid(){return this.#r}#d;get gid(){return this.#d}#l;get rdev(){return this.#l}#f;get blksize(){return this.#f}#o;get ino(){return this.#o}#g;get size(){return this.#g}#c;get blocks(){return this.#c}#h;get atimeMs(){return this.#h}#s;get mtimeMs(){return this.#s}#m;get ctimeMs(){return this.#m}#v;get birthtimeMs(){return this.#v}#y;get atime(){return this.#y}#w;get mtime(){return this.#w}#b;get ctime(){return this.#b}#p;get birthtime(){return this.#p}#O;#x;#S;#_;#E;#M;#i;#A;#T;#C;get parentPath(){return (this.parent||this).fullpath()}get path(){return this.parentPath}constructor(t,e=L,s,i,n,o,h){this.name=t,this.#O=n?ne(t):xt(t),this.#i=e&Er,this.nocase=n,this.roots=i,this.root=s||this,this.#A=o,this.#S=h.fullpath,this.#E=h.relative,this.#M=h.relativePosix,this.parent=h.parent,this.parent?this.#t=this.parent.#t:this.#t=bi(h.fs);}get fs(){return this.#t}depth(){return this.#x!==void 0?this.#x:this.parent?this.#x=this.parent.depth()+1:this.#x=0}childrenCache(){return this.#A}resolve(t){if(!t)return this;let e=this.getRootString(t),i=t.substring(e.length).split(this.splitSep);return e?this.getRoot(e).#F(i):this.#F(i)}#F(t){let e=this;for(let s of t)e=e.child(s);return e}children(){let t=this.#A.get(this);if(t)return t;let e=Object.assign([],{provisional:0});return this.#A.set(this,e),this.#i&=~es,e}child(t,e){if(t===""||t===".")return this;if(t==="..")return this.parent||this;let s=this.children(),i=this.nocase?ne(t):xt(t);for(let a of s)if(a.#O===i)return a;let n=this.parent?this.sep:"",o=this.#S?this.#S+n+t:void 0,h=this.newChild(t,L,{...e,parent:this,fullpath:o});return this.canReaddir()||(h.#i|=z),s.push(h),h}relative(){if(this.isCWD)return "";if(this.#E!==void 0)return this.#E;let t=this.name,e=this.parent;if(!e)return this.#E=this.name;let s=e.relative();return s+(!s||!e.parent?"":this.sep)+t}relativePosix(){if(this.sep==="/")return this.relative();if(this.isCWD)return "";if(this.#M!==void 0)return this.#M;let t=this.name,e=this.parent;if(!e)return this.#M=this.fullpathPosix();let s=e.relativePosix();return s+(!s||!e.parent?"":"/")+t}fullpath(){if(this.#S!==void 0)return this.#S;let t=this.name,e=this.parent;if(!e)return this.#S=this.name;let i=e.fullpath()+(e.parent?this.sep:"")+t;return this.#S=i}fullpathPosix(){if(this.#_!==void 0)return this.#_;if(this.sep==="/")return this.#_=this.fullpath();if(!this.parent){let i=this.fullpath().replace(/\\/g,"/");return /^[a-z]:\//i.test(i)?this.#_=`//?/${i}`:this.#_=i}let t=this.parent,e=t.fullpathPosix(),s=e+(!e||!t.parent?"":"/")+this.name;return this.#_=s}isUnknown(){return (this.#i&D)===L}isType(t){return this[`is${t}`]()}getType(){return this.isUnknown()?"Unknown":this.isDirectory()?"Directory":this.isFile()?"File":this.isSymbolicLink()?"SymbolicLink":this.isFIFO()?"FIFO":this.isCharacterDevice()?"CharacterDevice":this.isBlockDevice()?"BlockDevice":this.isSocket()?"Socket":"Unknown"}isFile(){return (this.#i&D)===_i}isDirectory(){return (this.#i&D)===I}isCharacterDevice(){return (this.#i&D)===Si}isBlockDevice(){return (this.#i&D)===vi}isFIFO(){return (this.#i&D)===yi}isSocket(){return (this.#i&D)===Ei}isSymbolicLink(){return (this.#i&it)===it}lstatCached(){return this.#i&pi?this:void 0}readlinkCached(){return this.#T}realpathCached(){return this.#C}readdirCached(){let t=this.children();return t.slice(0,t.provisional)}canReadlink(){if(this.#T)return !0;if(!this.parent)return !1;let t=this.#i&D;return !(t!==L&&t!==it||this.#i&ie||this.#i&z)}calledReaddir(){return !!(this.#i&es)}isENOENT(){return !!(this.#i&z)}isNamed(t){return this.nocase?this.#O===ne(t):this.#O===xt(t)}async readlink(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=await this.#t.promises.readlink(this.fullpath()),s=(await this.parent.realpath())?.resolve(e);if(s)return this.#T=s}catch(e){this.#P(e.code);return}}readlinkSync(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=this.#t.readlinkSync(this.fullpath()),s=this.parent.realpathSync()?.resolve(e);if(s)return this.#T=s}catch(e){this.#P(e.code);return}}#z(t){this.#i|=es;for(let e=t.provisional;e<t.length;e++){let s=t[e];s&&s.#k();}}#k(){this.#i&z||(this.#i=(this.#i|z)&vt,this.#U());}#U(){let t=this.children();t.provisional=0;for(let e of t)e.#k();}#j(){this.#i|=re,this.#N();}#N(){if(this.#i&Ot)return;let t=this.#i;(t&D)===I&&(t&=vt),this.#i=t|Ot,this.#U();}#B(t=""){t==="ENOTDIR"||t==="EPERM"?this.#N():t==="ENOENT"?this.#k():this.children().provisional=0;}#R(t=""){t==="ENOTDIR"?this.parent.#N():t==="ENOENT"&&this.#k();}#P(t=""){let e=this.#i;e|=ie,t==="ENOENT"&&(e|=z),(t==="EINVAL"||t==="UNKNOWN")&&(e&=vt),this.#i=e,t==="ENOTDIR"&&this.parent&&this.parent.#N();}#G(t,e){return this.#$(t,e)||this.#D(t,e)}#D(t,e){let s=ss(t),i=this.newChild(t.name,s,{parent:this}),n=i.#i&D;return n!==I&&n!==it&&n!==L&&(i.#i|=Ot),e.unshift(i),e.provisional++,i}#$(t,e){for(let s=e.provisional;s<e.length;s++){let i=e[s];if((this.nocase?ne(t.name):xt(t.name))===i.#O)return this.#V(t,i,s,e)}}#V(t,e,s,i){let n=e.name;return e.#i=e.#i&vt|ss(t),n!==t.name&&(e.name=t.name),s!==i.provisional&&(s===i.length-1?i.pop():i.splice(s,1),i.unshift(e)),i.provisional++,e}async lstat(){if((this.#i&z)===0)try{return this.#q(await this.#t.promises.lstat(this.fullpath())),this}catch(t){this.#R(t.code);}}lstatSync(){if((this.#i&z)===0)try{return this.#q(this.#t.lstatSync(this.fullpath())),this}catch(t){this.#R(t.code);}}#q(t){let{atime:e,atimeMs:s,birthtime:i,birthtimeMs:n,blksize:o,blocks:h,ctime:a,ctimeMs:l,dev:c,gid:u,ino:f,mode:d,mtime:m,mtimeMs:p,nlink:b,rdev:g,size:y,uid:_}=t;this.#y=e,this.#h=s,this.#p=i,this.#v=n,this.#f=o,this.#c=h,this.#b=a,this.#m=l,this.#n=c,this.#d=u,this.#o=f,this.#e=d,this.#w=m,this.#s=p,this.#a=b,this.#l=g,this.#g=y,this.#r=_;let v=ss(t);this.#i=this.#i&vt|v|pi,v!==L&&v!==I&&v!==it&&(this.#i|=Ot);}#L=[];#u=!1;#X(t){this.#u=!1;let e=this.#L.slice();this.#L.length=0,e.forEach(s=>s(null,t));}readdirCB(t,e=!1){if(!this.canReaddir()){e?t(null,[]):queueMicrotask(()=>t(null,[]));return}let s=this.children();if(this.calledReaddir()){let n=s.slice(0,s.provisional);e?t(null,n):queueMicrotask(()=>t(null,n));return}if(this.#L.push(t),this.#u)return;this.#u=!0;let i=this.fullpath();this.#t.readdir(i,{withFileTypes:!0},(n,o)=>{if(n)this.#B(n.code),s.provisional=0;else {for(let h of o)this.#G(h,s);this.#z(s);}this.#X(s.slice(0,s.provisional));});}#I;async readdir(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();if(this.#I)await this.#I;else {let s=()=>{};this.#I=new Promise(i=>s=i);try{for(let i of await this.#t.promises.readdir(e,{withFileTypes:!0}))this.#G(i,t);this.#z(t);}catch(i){this.#B(i.code),t.provisional=0;}this.#I=void 0,s();}return t.slice(0,t.provisional)}readdirSync(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();try{for(let s of this.#t.readdirSync(e,{withFileTypes:!0}))this.#G(s,t);this.#z(t);}catch(s){this.#B(s.code),t.provisional=0;}return t.slice(0,t.provisional)}canReaddir(){if(this.#i&gi)return !1;let t=D&this.#i;return t===L||t===I||t===it}shouldWalk(t,e){return (this.#i&I)===I&&!(this.#i&gi)&&!t.has(this)&&(!e||e(this))}async realpath(){if(this.#C)return this.#C;if(!((re|ie|z)&this.#i))try{let t=await this.#t.promises.realpath(this.fullpath());return this.#C=this.resolve(t)}catch{this.#j();}}realpathSync(){if(this.#C)return this.#C;if(!((re|ie|z)&this.#i))try{let t=this.#t.realpathSync(this.fullpath());return this.#C=this.resolve(t)}catch{this.#j();}}[Oi](t){if(t===this)return;t.isCWD=!1,this.isCWD=!0;let e=new Set([]),s=[],i=this;for(;i&&i.parent;)e.add(i),i.#E=s.join(this.sep),i.#M=s.join("/"),i=i.parent,s.push("..");for(i=t;i&&i.parent&&!e.has(i);)i.#E=void 0,i.#M=void 0,i=i.parent;}};E.PathBase=R;var kt=class r extends R{sep="\\";splitSep=_r;constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}getRootString(t){return yr.exec(t)?.[0]??oe.win32.parse(t).root}getRoot(t){if(t=di(t.toUpperCase()),t===this.root.name||/^[\\/]$/.test(t))return this.root;for(let[e,s]of Object.entries(this.roots))if(this.sameRoot(t,e))return this.roots[t]=s;return this.roots[t]=new Rt(t,{nocase:this.nocase,fs:this.fs}).root}sameRoot(t,e=this.root.name){return di(t.toUpperCase())===e}};E.PathWin32=kt;var At=class r extends R{splitSep="/";sep="/";constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}getRootString(t){return t.startsWith("/")?"/":""}getRoot(t){return this.root}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}};E.PathPosix=At;var Ct=class{root;rootPath;roots;cwd;#t;#n;#e;nocase;#a;constructor(t=process.cwd(),e,s,{nocase:i,childrenCacheSize:n=16*1024,fs:o=Et}={}){this.#a=bi(o),(t instanceof URL||t.startsWith("file://"))&&(t=(0,dr.fileURLToPath)(t));let h=e.resolve(t);this.roots=Object.create(null),this.rootPath=this.parseRootPath(h),this.#t=new Mt,this.#n=new Mt,this.#e=new he(n);let a=h.substring(this.rootPath.length).split(s);if(a.length===1&&!a[0]&&a.pop(),i===void 0)throw new TypeError("must provide nocase setting to PathScurryBase ctor");this.nocase=i,this.root=this.newRoot(this.#a),this.roots[this.rootPath]=this.root;let l=this.root,c=a.length-1,u=e.sep,f=this.rootPath,d=!1;for(let m of a){let p=c--;l=l.child(m,{relative:new Array(p).fill("..").join(u),relativePosix:new Array(p).fill("..").join("/"),fullpath:f+=(d?"":u)+m}),d=!0;}this.cwd=l;}depth(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.depth()}childrenCache(){return this.#e}resolve(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#t.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpath();return this.#t.set(e,i),i}resolvePosix(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#n.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpathPosix();return this.#n.set(e,i),i}relative(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relative()}relativePosix(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relativePosix()}basename(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.name}dirname(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),(t.parent||t).fullpath()}async readdir(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s}=e;if(t.canReaddir()){let i=await t.readdir();return s?i:i.map(n=>n.name)}else return []}readdirSync(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0}=e;return t.canReaddir()?s?t.readdirSync():t.readdirSync().map(i=>i.name):[]}async lstat(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstat()}lstatSync(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstatSync()}async readlink(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.readlink();return e?s:s?.fullpath()}readlinkSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.readlinkSync();return e?s:s?.fullpath()}async realpath(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.realpath();return e?s:s?.fullpath()}realpathSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.realpathSync();return e?s:s?.fullpath()}async walk(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set,l=(u,f)=>{a.add(u),u.readdirCB((d,m)=>{if(d)return f(d);let p=m.length;if(!p)return f();let b=()=>{--p===0&&f();};for(let g of m)(!n||n(g))&&h.push(s?g:g.fullpath()),i&&g.isSymbolicLink()?g.realpath().then(y=>y?.isUnknown()?y.lstat():y).then(y=>y?.shouldWalk(a,o)?l(y,b):b()):g.shouldWalk(a,o)?l(g,b):b();},!0);},c=t;return new Promise((u,f)=>{l(c,d=>{if(d)return f(d);u(h);});})}walkSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set([t]);for(let l of a){let c=l.readdirSync();for(let u of c){(!n||n(u))&&h.push(s?u:u.fullpath());let f=u;if(u.isSymbolicLink()){if(!(i&&(f=u.realpathSync())))continue;f.isUnknown()&&f.lstatSync();}f.shouldWalk(a,o)&&a.add(f);}}return h}[Symbol.asyncIterator](){return this.iterate()}iterate(t=this.cwd,e={}){return typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd),this.stream(t,e)[Symbol.asyncIterator]()}[Symbol.iterator](){return this.iterateSync()}*iterateSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e;(!n||n(t))&&(yield s?t:t.fullpath());let h=new Set([t]);for(let a of h){let l=a.readdirSync();for(let c of l){(!n||n(c))&&(yield s?c:c.fullpath());let u=c;if(c.isSymbolicLink()){if(!(i&&(u=c.realpathSync())))continue;u.isUnknown()&&u.lstatSync();}u.shouldWalk(h,o)&&h.add(u);}}}stream(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new fi.Minipass({objectMode:!0});(!n||n(t))&&h.write(s?t:t.fullpath());let a=new Set,l=[t],c=0,u=()=>{let f=!1;for(;!f;){let d=l.shift();if(!d){c===0&&h.end();return}c++,a.add(d);let m=(b,g,y=!1)=>{if(b)return h.emit("error",b);if(i&&!y){let _=[];for(let v of g)v.isSymbolicLink()&&_.push(v.realpath().then(S=>S?.isUnknown()?S.lstat():S));if(_.length){Promise.all(_).then(()=>m(null,g,!0));return}}for(let _ of g)_&&(!n||n(_))&&(h.write(s?_:_.fullpath())||(f=!0));c--;for(let _ of g){let v=_.realpathCached()||_;v.shouldWalk(a,o)&&l.push(v);}f&&!h.flowing?h.once("drain",u):p||u();},p=!0;d.readdirCB(m,!0),p=!1;}};return u(),h}streamSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new fi.Minipass({objectMode:!0}),a=new Set;(!n||n(t))&&h.write(s?t:t.fullpath());let l=[t],c=0,u=()=>{let f=!1;for(;!f;){let d=l.shift();if(!d){c===0&&h.end();return}c++,a.add(d);let m=d.readdirSync();for(let p of m)(!n||n(p))&&(h.write(s?p:p.fullpath())||(f=!0));c--;for(let p of m){let b=p;if(p.isSymbolicLink()){if(!(i&&(b=p.realpathSync())))continue;b.isUnknown()&&b.lstatSync();}b.shouldWalk(a,o)&&l.push(b);}}f&&!h.flowing&&h.once("drain",u);};return u(),h}chdir(t=this.cwd){let e=this.cwd;this.cwd=typeof t=="string"?this.cwd.resolve(t):t,this.cwd[Oi](e);}};E.PathScurryBase=Ct;var Rt=class extends Ct{sep="\\";constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;typeof t=="string"&&!t.startsWith("file://")&&(t=t.replace(Sr,"").replace(vr,"\\")),super(t,oe.win32,"\\",{...e,nocase:s}),this.nocase=s;for(let i=this.cwd;i;i=i.parent)i.nocase=this.nocase;}parseRootPath(t){return oe.win32.parse(t).root.toUpperCase()}newRoot(t){return new kt(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")||t.startsWith("\\")||/^[a-z]:(\/|\\)/i.test(t)}};E.PathScurryWin32=Rt;var Pt=class extends Ct{sep="/";constructor(t=process.cwd(),e={}){let{nocase:s=!1}=e;super(t,oe.posix,"/",{...e,nocase:s}),this.nocase=s;}parseRootPath(t){return "/"}newRoot(t){return new At(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")}};E.PathScurryPosix=Pt;var ae=class extends Pt{constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;super(t,{...e,nocase:s});}};E.PathScurryDarwin=ae;E.Path=process.platform==="win32"?kt:At;E.PathScurry=process.platform==="win32"?Rt:process.platform==="darwin"?ae:Pt;});var ns=M(ce=>{"use strict";Object.defineProperty(ce,"__esModule",{value:!0});ce.Pattern=void 0;var Or=J(),xr=r=>r.length>=1,Mr=r=>r.length>=1,kr=Symbol.for("nodejs.util.inspect.custom"),is=class r{#t;#n;#e;length;#a;#r;#d;#l;#f;#o;#g=!0;constructor(t,e,s,i){if(!xr(t))throw new TypeError("empty pattern list");if(!Mr(e))throw new TypeError("empty glob list");if(e.length!==t.length)throw new TypeError("mismatched pattern list and glob list lengths");if(this.length=t.length,s<0||s>=this.length)throw new TypeError("index out of range");if(this.#t=t,this.#n=e,this.#e=s,this.#a=i,this.#e===0){if(this.isUNC()){let n=this.#c()?6:4,o=this.#t.slice(0,n),h=this.#n.slice(0,n),a=this.#t.slice(n),l=this.#n.slice(n);a[0]===""&&(a.shift(),l.shift());let c=[...o,""].join("/"),u=[...h,""].join("/");this.#t=[c,...a],this.#n=[u,...l],this.length=this.#t.length;}else if(this.isDrive()||this.isAbsolute()){let[n,...o]=this.#t,[h,...a]=this.#n;o[0]===""&&(o.shift(),a.shift());let l=`${n}/`,c=`${h}/`;this.#t=[l,...o],this.#n=[c,...a],this.length=this.#t.length;}}}[kr](){return `Pattern <${this.#n.slice(this.#e).join("/")}>`}pattern(){return this.#t[this.#e]}isString(){return typeof this.#t[this.#e]=="string"}isGlobstar(){return this.#t[this.#e]===Or.GLOBSTAR}isMatcher(){return typeof this.#t[this.#e]=="object"}globString(){return this.#d=this.#d||(this.#e===0?this.isAbsolute()?this.#n[0]+this.#n.slice(1).join("/"):this.#n.join("/"):this.#n.slice(this.#e).join("/"))}hasMore(){return this.length>this.#e+1}rest(){return this.#r!==void 0?this.#r:this.hasMore()?(this.#r=new r(this.#t,this.#n,this.#e+1,this.#a),this.#r.#o=this.#o,this.#r.#f=this.#f,this.#r.#l=this.#l,this.#r):this.#r=null}#c(){let t=this.#t;return t[2]==="?"&&typeof t[3]=="string"&&/^unc$/i.test(t[3])}isUNC(){let t=this.#t,e=this.#c()?4:2;return this.#f!==void 0?this.#f:this.#f=this.#a==="win32"&&this.#e===0&&t[0]===""&&t[1]===""&&typeof t[e]=="string"&&!!t[e]&&typeof t[e+1]=="string"&&!!t[e+1]}isDrive(){let t=this.#t;return this.#l!==void 0?this.#l:this.#l=this.#a==="win32"&&this.#e===0&&this.length>1&&typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0])}isAbsolute(){let t=this.#t;return this.#o!==void 0?this.#o:this.#o=t[0]===""&&t.length>1||this.isDrive()||this.isUNC()}root(){let t=this.#t[0];return typeof t=="string"&&this.isAbsolute()&&this.#e===0?t:""}checkFollowGlobstar(){return !(this.#e===0||!this.isGlobstar()||!this.#g)}markFollowGlobstar(){return this.#e===0||!this.isGlobstar()||!this.#g?!1:(this.#g=!1,!0)}};ce.Pattern=is;});var hs=M(ue=>{"use strict";Object.defineProperty(ue,"__esModule",{value:!0});ue.Ignore=void 0;var rs=J(),Ar=ns(),Cr=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",os=class{relative;relativeChildren;absolute;absoluteChildren;platform;mmopts;slashRoot;constructor(t,{nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,platform:h=Cr,root:a,windowsPathsNoEscape:l,allowWindowsEscape:c,braceExpandMax:u=1e4},f){this.relative=[],this.absolute=[],this.relativeChildren=[],this.absoluteChildren=[],this.platform=h,l=!!l||c===!1,this.mmopts={braceExpandMax:u,dot:!0,nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,optimizationLevel:2,platform:h,nocomment:!0,nonegate:!0,windowsPathsNoEscape:l};let d=f?.resolve(a??"/").fullpath()??"/",m=h==="win32"?d.replace(/\\/g,"/"):d;this.slashRoot=(0,rs.escape)(m.replace(/\/$/,""),{magicalBraces:!0});for(let p of t)this.add(p);}add(t){let e=new rs.Minimatch(t,this.mmopts);for(let s=0;s<e.set.length;s++){let i=e.set[s],n=e.globParts[s];if(!i||!n)throw new Error("invalid pattern object");for(;i[0]==="."&&n[0]===".";)i.shift(),n.shift();let o=new Ar.Pattern(i,n,0,this.platform),h=o.root()==="/"?`${this.slashRoot}/${o.rest()?.globString()??""}`:o.globString(),a=new rs.Minimatch(h,{...this.mmopts,windowsPathsNoEscape:!1}),l=n[n.length-1]==="**",c=o.isAbsolute();c?this.absolute.push(a):this.relative.push(a),l&&(c?this.absoluteChildren.push(a):this.relativeChildren.push(a));}}ignored(t){let e=t.fullpath(),s=`${e}/`,i=t.relative()||".",n=`${i}/`;for(let o of this.relative)if(o.match(i)||o.match(n))return !0;for(let o of this.absolute)if(o.match(e)||o.match(s))return !0;return !1}childrenIgnored(t){let e=`${t.fullpath()}/`,s=`${t.relative()||"."}/`;for(let i of this.relativeChildren)if(i.match(s))return !0;for(let i of this.absoluteChildren)if(i.match(e))return !0;return !1}};ue.Ignore=os;});var ki=M($=>{"use strict";Object.defineProperty($,"__esModule",{value:!0});$.Processor=$.SubWalks=$.MatchRecord=$.HasWalkedCache=void 0;var Mi=J(),fe=class r{parent;store;constructor(t){this.parent=t;}copy(){return new r(this)}#t(t){let e=this.store?.get(t);return e||!this.parent?e:this.parent.#t(t)}hasWalked(t,e){return !!this.#t(t.fullpath())?.has(e.globString())}storeWalked(t,e){let s=t.fullpath(),i=this.#t(s);i?i.add(e.globString()):(this.store??=new Map).set(s,new Set([e.globString()]));}};$.HasWalkedCache=fe;var de=class r{static ABSOLUTE=2;static IF_DIR=1;store=new Map;add(t,e,s){let i=(e?r.ABSOLUTE:0)|(s?r.IF_DIR:0),n=this.store.get(t);this.store.set(t,n===void 0?i:i&n);}};$.MatchRecord=de;var pe=class{store=new Map;add(t,e){if(!t.canReaddir())return;let s=this.store.get(t);s?s.find(i=>i.globString()===e.globString())||s.push(e):this.store.set(t,[e]);}get(t){let e=this.store.get(t);if(!e)throw new Error("attempting to walk unknown path");return e}entries(){return this.keys().map(t=>[t,this.store.get(t)])}keys(){return [...this.store.keys()].filter(t=>t.canReaddir())}};$.SubWalks=pe;var as=class r{hasWalkedCache;matches=new de;subwalks=new pe;patterns;follow;dot;opts;constructor(t,e){this.opts=t,this.follow=!!t.follow,this.dot=!!t.dot,this.hasWalkedCache=e?e.copy():new fe;}processPatterns(t,e){this.patterns=e;let s=e.map(i=>[t,i]);for(let[i,n]of s){this.hasWalkedCache.storeWalked(i,n);let o=n.root(),h=n.isAbsolute()&&this.opts.absolute!==!1;if(o){i=i.resolve(o==="/"&&this.opts.root!==void 0?this.opts.root:o);let u=n.rest();if(u)n=u;else {this.matches.add(i,!0,!1);continue}}if(i.isENOENT())continue;let a,l,c=!1;for(;typeof(a=n.pattern())=="string"&&(l=n.rest());)i=i.resolve(a),n=l,c=!0;if(a=n.pattern(),l=n.rest(),c){if(this.hasWalkedCache.hasWalked(i,n))continue;this.hasWalkedCache.storeWalked(i,n);}if(typeof a=="string"){let u=a===".."||a===""||a===".";this.matches.add(i.resolve(a),h,u);continue}else if(a===Mi.GLOBSTAR){(!i.isSymbolicLink()||this.follow||n.checkFollowGlobstar())&&this.subwalks.add(i,n);let u=l?.pattern(),f=l?.rest();if(!l||(u===""||u===".")&&!f)this.matches.add(i,h,u===""||u===".");else if(u===".."){let d=i.parent||i;f?this.hasWalkedCache.hasWalked(d,f)||this.subwalks.add(d,f):this.matches.add(d,h,!0);}}else typeof a=="object"&&this.subwalks.add(i,n);}return this}subwalkTargets(){return this.subwalks.keys()}child(){return new r(this.opts,this.hasWalkedCache)}filterEntries(t,e){let s=this.subwalks.get(t),i=this.child();for(let n of e)for(let o of s){let h=o.isAbsolute(),a=o.pattern(),l=o.rest();a===Mi.GLOBSTAR?i.testGlobstar(n,o,l,h):typeof a=="object"?i.testMatcher(n,a,l,h):i.testString(n,a,l,h);}return i}testGlobstar(t,e,s,i){if((this.dot||!t.name.startsWith("."))&&(e.hasMore()||this.matches.add(t,i,!1),t.canReaddir()&&(this.follow||!t.isSymbolicLink()?this.subwalks.add(t,e):t.isSymbolicLink()&&(s&&e.checkFollowGlobstar()?this.subwalks.add(t,s):e.markFollowGlobstar()&&this.subwalks.add(t,e)))),s){let n=s.pattern();if(typeof n=="string"&&n!==".."&&n!==""&&n!==".")this.testString(t,n,s.rest(),i);else if(n===".."){let o=t.parent||t;this.subwalks.add(o,s);}else typeof n=="object"&&this.testMatcher(t,n,s.rest(),i);}}testMatcher(t,e,s,i){e.testUnchecked(t.name)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}testString(t,e,s,i){t.isNamed(e)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}};$.Processor=as;});var Ci=M(Q=>{"use strict";Object.defineProperty(Q,"__esModule",{value:!0});Q.GlobStream=Q.GlobWalker=Q.GlobUtil=void 0;var Rr=ts(),Ai=hs(),ls=ki(),{ABSOLUTE:ge,IF_DIR:me}=ls.MatchRecord,Pr=(r,t,e)=>typeof r=="string"?new Ai.Ignore([r],t,e):Array.isArray(r)?new Ai.Ignore(r,t,e):r,Tt=class{path;patterns;opts;seen=new Set;paused=!1;aborted=!1;#t=[];#n;#e;#a;signal;maxDepth;includeChildMatches;constructor(t,e,s){if(this.patterns=t,this.path=e,this.opts=s,this.#a=!s.posix&&s.platform==="win32"?"\\":"/",this.includeChildMatches=s.includeChildMatches!==!1,(s.ignore||!this.includeChildMatches)&&(this.#e=Pr(s.ignore??[],s,e),!this.includeChildMatches&&typeof this.#e.add!="function")){let i="cannot ignore child matches, ignore lacks add() method.";throw new Error(i)}this.maxDepth=s.maxDepth||1/0,this.signal=s.signal;}#r(t){return this.seen.has(t)||!!this.#e?.ignored?.(t)}#d(t){return !!this.#e?.childrenIgnored?.(t)}pause(){this.paused=!0,this.signal&&!this.#n&&(this.#n=()=>{this.#t.length=0;},this.signal.addEventListener("abort",this.#n,{once:!0}));}resume(){if(this.signal?.aborted)return;this.paused=!1;let t;for(;!this.paused&&(t=this.#t.shift());)t();}onResume(t){this.paused?this.#t.push(t):t();}async matchCheck(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||await t.realpath(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?await i.lstat():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=await o.realpath();h&&(h.isUnknown()||this.opts.stat)&&await h.lstat();}return this.matchCheckTest(o,e)}matchCheckTest(t,e){return t&&(this.maxDepth===1/0||t.depth()<=this.maxDepth)&&(!e||t.canReaddir())&&(!this.opts.nodir||!t.isDirectory())&&(!this.opts.nodir||!this.opts.follow||!t.isSymbolicLink()||!t.realpathCached()?.isDirectory())&&!this.#r(t)?t:void 0}matchCheckSync(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||t.realpathSync(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?i.lstatSync():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=o.realpathSync();h&&(h?.isUnknown()||this.opts.stat)&&h.lstatSync();}return this.matchCheckTest(o,e)}matchFinish(t,e){this.#r(t)||this.#l(t,e);}#l(t,e){if(!this.includeChildMatches&&this.#e?.add){let n=`${t.relativePosix()}/**`;this.#e.add(n);}let s=this.opts.absolute===void 0?e:this.opts.absolute;this.seen.add(t);let i=this.opts.mark&&t.isDirectory()?this.#a:"";if(this.opts.withFileTypes)this.matchEmit(t);else if(s){let n=this.opts.posix?t.fullpathPosix():t.fullpath();this.matchEmit(n+i);}else {let n=this.opts.posix?t.relativePosix():t.relative(),o=this.opts.dotRelative&&!n.startsWith(`..${this.#a}`)?`.${this.#a}`:"";this.matchEmit(n?o+n+i:`.${i}`);}}async match(t,e,s){let i=await this.matchCheck(t,s);i&&this.matchFinish(i,e);}matchSync(t,e,s){let i=this.matchCheckSync(t,s);i&&this.#l(i,e);}walkCB(t,e,s){if(this.signal?.aborted)return s();this.walkCB2(t,e,new ls.Processor(this.opts),s);}walkCB2(t,e,s,i){if(this.#d(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#r(h)||(n++,this.match(h,!!(a&ge),!!(a&me)).then(()=>o()));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirCached();h.calledReaddir()?this.walkCB3(h,a,s,o):h.readdirCB((l,c)=>this.walkCB3(h,c,s,o),!0);}o();}walkCB3(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#r(a)||(o++,this.match(a,!!(l&ge),!!(l&me)).then(()=>h()));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2(a,l,n.child(),h);h();}walkCBSync(t,e,s){if(this.signal?.aborted)return s();this.walkCB2Sync(t,e,new ls.Processor(this.opts),s);}walkCB2Sync(t,e,s,i){if(this.#d(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2Sync(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#r(h)||this.matchSync(h,!!(a&ge),!!(a&me));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirSync();this.walkCB3Sync(h,a,s,o);}o();}walkCB3Sync(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#r(a)||this.matchSync(a,!!(l&ge),!!(l&me));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2Sync(a,l,n.child(),h);h();}};Q.GlobUtil=Tt;var cs=class extends Tt{matches=[];constructor(t,e,s){super(t,e,s);}matchEmit(t){this.matches.push(t);}async walk(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&await this.path.lstat(),await new Promise((t,e)=>{this.walkCB(this.path,this.patterns,()=>{this.signal?.aborted?e(this.signal.reason):t(this.matches);});}),this.matches}walkSync(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>{if(this.signal?.aborted)throw this.signal.reason}),this.matches}};Q.GlobWalker=cs;var us=class extends Tt{results;constructor(t,e,s){super(t,e,s),this.results=new Rr.Minipass({signal:this.signal,objectMode:!0}),this.results.on("drain",()=>this.resume()),this.results.on("resume",()=>this.resume());}matchEmit(t){this.results.write(t),this.results.flowing||this.pause();}stream(){let t=this.path;return t.isUnknown()?t.lstat().then(()=>{this.walkCB(t,this.patterns,()=>this.results.end());}):this.walkCB(t,this.patterns,()=>this.results.end()),this.results}streamSync(){return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>this.results.end()),this.results}};Q.GlobStream=us;});var ds=M(ye=>{"use strict";Object.defineProperty(ye,"__esModule",{value:!0});ye.Glob=void 0;var Tr=J(),Fr=require$$5$1,we=xi(),Nr=ns(),be=Ci(),jr=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",fs=class{absolute;cwd;root;dot;dotRelative;follow;ignore;magicalBraces;mark;matchBase;maxDepth;nobrace;nocase;nodir;noext;noglobstar;pattern;platform;realpath;scurry;stat;signal;windowsPathsNoEscape;withFileTypes;includeChildMatches;opts;patterns;constructor(t,e){if(!e)throw new TypeError("glob options required");if(this.withFileTypes=!!e.withFileTypes,this.signal=e.signal,this.follow=!!e.follow,this.dot=!!e.dot,this.dotRelative=!!e.dotRelative,this.nodir=!!e.nodir,this.mark=!!e.mark,e.cwd?(e.cwd instanceof URL||e.cwd.startsWith("file://"))&&(e.cwd=(0,Fr.fileURLToPath)(e.cwd)):this.cwd="",this.cwd=e.cwd||"",this.root=e.root,this.magicalBraces=!!e.magicalBraces,this.nobrace=!!e.nobrace,this.noext=!!e.noext,this.realpath=!!e.realpath,this.absolute=e.absolute,this.includeChildMatches=e.includeChildMatches!==!1,this.noglobstar=!!e.noglobstar,this.matchBase=!!e.matchBase,this.maxDepth=typeof e.maxDepth=="number"?e.maxDepth:1/0,this.stat=!!e.stat,this.ignore=e.ignore,this.withFileTypes&&this.absolute!==void 0)throw new Error("cannot set absolute and withFileTypes:true");let s=typeof t=="string"?[t]:t;if(this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e.allowWindowsEscape===!1,this.windowsPathsNoEscape&&(s=s.map(l=>l.replace(/\\/g,"/"))),this.matchBase){if(e.noglobstar)throw new TypeError("base matching requires globstar");s=s.map(l=>l.includes("/")?l:`./**/${l}`);}if(this.pattern=s,this.platform=e.platform||jr,this.opts={...e,platform:this.platform},e.scurry){if(this.scurry=e.scurry,e.nocase!==void 0&&e.nocase!==e.scurry.nocase)throw new Error("nocase option contradicts provided scurry option")}else {let l=e.platform==="win32"?we.PathScurryWin32:e.platform==="darwin"?we.PathScurryDarwin:e.platform?we.PathScurryPosix:we.PathScurry;this.scurry=new l(this.cwd,{nocase:e.nocase,fs:e.fs});}this.nocase=this.scurry.nocase;let i=this.platform==="darwin"||this.platform==="win32",n={braceExpandMax:1e4,...e,dot:this.dot,matchBase:this.matchBase,nobrace:this.nobrace,nocase:this.nocase,nocaseMagicOnly:i,nocomment:!0,noext:this.noext,nonegate:!0,optimizationLevel:2,platform:this.platform,windowsPathsNoEscape:this.windowsPathsNoEscape},o=this.pattern.map(l=>new Tr.Minimatch(l,n)),[h,a]=o.reduce((l,c)=>(l[0].push(...c.set),l[1].push(...c.globParts),l),[[],[]]);this.patterns=h.map((l,c)=>{let u=a[c];if(!u)throw new Error("invalid pattern object");return new Nr.Pattern(l,u,0,this.platform)});}async walk(){return await new be.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walk()}walkSync(){return new be.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walkSync()}stream(){return new be.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).stream()}streamSync(){return new be.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).streamSync()}iterateSync(){return this.streamSync()[Symbol.iterator]()}[Symbol.iterator](){return this.iterateSync()}iterate(){return this.stream()[Symbol.asyncIterator]()}[Symbol.asyncIterator](){return this.iterate()}};ye.Glob=fs;});var ps=M(Se=>{"use strict";Object.defineProperty(Se,"__esModule",{value:!0});Se.hasMagic=void 0;var Dr=J(),Lr=(r,t={})=>{for(let e of Array.isArray(r)?r:[r])if(new Dr.Minimatch(e,t).hasMagic())return !0;return !1};Se.hasMagic=Lr;});Object.defineProperty(exports,"__esModule",{value:true});exports.glob=exports.sync=exports.iterate=exports.iterateSync=exports.stream=exports.streamSync=exports.Ignore=exports.hasMagic=exports.Glob=exports.unescape=exports.escape=void 0;exports.globStreamSync=Ft;exports.globStream=gs;exports.globSync=ms;exports.globIterateSync=Nt;exports.globIterate=ws;var Ri=J(),nt=ds(),Wr=ps(),Ti=J();Object.defineProperty(exports,"escape",{enumerable:true,get:function(){return Ti.escape}});Object.defineProperty(exports,"unescape",{enumerable:true,get:function(){return Ti.unescape}});var zr=ds();Object.defineProperty(exports,"Glob",{enumerable:true,get:function(){return zr.Glob}});var Br=ps();Object.defineProperty(exports,"hasMagic",{enumerable:true,get:function(){return Br.hasMagic}});var Gr=hs();Object.defineProperty(exports,"Ignore",{enumerable:true,get:function(){return Gr.Ignore}});function Ft(r,t={}){return new nt.Glob(r,t).streamSync()}function gs(r,t={}){return new nt.Glob(r,t).stream()}function ms(r,t={}){return new nt.Glob(r,t).walkSync()}async function Pi(r,t={}){return new nt.Glob(r,t).walk()}function Nt(r,t={}){return new nt.Glob(r,t).iterateSync()}function ws(r,t={}){return new nt.Glob(r,t).iterate()}exports.streamSync=Ft;exports.stream=Object.assign(gs,{sync:Ft});exports.iterateSync=Nt;exports.iterate=Object.assign(ws,{sync:Nt});exports.sync=Object.assign(ms,{stream:Ft,iterate:Nt});exports.glob=Object.assign(Pi,{glob:Pi,globSync:ms,sync:exports.sync,globStream:gs,stream:exports.stream,globStreamSync:Ft,streamSync:exports.streamSync,globIterate:ws,iterate:exports.iterate,globIterateSync:Nt,iterateSync:exports.iterateSync,Glob:nt.Glob,hasMagic:Wr.hasMagic,escape:Ri.escape,unescape:Ri.unescape});exports.glob.glob=exports.glob;
 		
 	} (index_min));
 	return index_min;
@@ -123776,7 +138278,7 @@ function requireFile () {
 	if (hasRequiredFile) return file.exports;
 	hasRequiredFile = 1;
 	var fs = requireGracefulFs();
-	var path = path__default;
+	var path = path__default$1;
 
 	var flatten = requireFlatten();
 	var difference = requireDifference();
@@ -123993,7 +138495,7 @@ function requireArchiverUtils () {
 	if (hasRequiredArchiverUtils) return archiverUtils.exports;
 	hasRequiredArchiverUtils = 1;
 	var fs = requireGracefulFs();
-	var path = path__default;
+	var path = path__default$1;
 	var isStream = requireIsStream();
 	var lazystream = requireLazystream();
 	var normalizePath = requireNormalizePath();
@@ -124212,7 +138714,7 @@ function requireCore () {
 	var fs = fs__default$1;
 	var glob = requireReaddirGlob();
 	var async = require$$2;
-	var path = path__default;
+	var path = path__default$1;
 	var util = requireArchiverUtils();
 
 	var inherits = require$$0$3.inherits;
@@ -126330,7 +140832,7 @@ function requireDeflateCrc32Stream () {
 	if (hasRequiredDeflateCrc32Stream) return deflateCrc32Stream;
 	hasRequiredDeflateCrc32Stream = 1;
 
-	const {DeflateRaw} = require$$0$d;
+	const {DeflateRaw} = require$$0$a;
 
 	const crc32 = requireCrc32();
 
@@ -130290,7 +144792,7 @@ var hasRequiredTar;
 function requireTar () {
 	if (hasRequiredTar) return tar;
 	hasRequiredTar = 1;
-	var zlib = require$$0$d;
+	var zlib = require$$0$a;
 
 	var engine = requireTarStream();
 	var util = requireArchiverUtils();
@@ -131008,7 +145510,7 @@ class WaterMarkedUploadStream extends require$$0$2.Transform {
 }
 function createRawFileUploadStream(filePath) {
     return __awaiter$7(this, void 0, void 0, function* () {
-        debug(`Creating raw file upload stream for: ${filePath}`);
+        debug$2(`Creating raw file upload stream for: ${filePath}`);
         const bufferSize = getUploadChunkSize();
         const uploadStream = new WaterMarkedUploadStream(bufferSize);
         // Check if symlink and resolve the source path
@@ -131022,8 +145524,8 @@ function createRawFileUploadStream(filePath) {
             highWaterMark: bufferSize
         });
         fileStream.on('error', error => {
-            error$1('An error has occurred while reading the file for upload');
-            error$1(String(error));
+            error$2('An error has occurred while reading the file for upload');
+            error$2(String(error));
             uploadStream.destroy(new Error('An error has occurred during file read for the artifact'));
         });
         fileStream.pipe(uploadStream);
@@ -131043,7 +145545,7 @@ var __awaiter$6 = (undefined && undefined.__awaiter) || function (thisArg, _argu
 const DEFAULT_COMPRESSION_LEVEL = 6;
 function createZipUploadStream(uploadSpecification_1) {
     return __awaiter$6(this, arguments, void 0, function* (uploadSpecification, compressionLevel = DEFAULT_COMPRESSION_LEVEL) {
-        debug(`Creating Artifact archive with compressionLevel: ${compressionLevel}`);
+        debug$2(`Creating Artifact archive with compressionLevel: ${compressionLevel}`);
         const zip = archiver.create('zip', {
             highWaterMark: getUploadChunkSize(),
             zlib: { level: compressionLevel }
@@ -131072,8 +145574,8 @@ function createZipUploadStream(uploadSpecification_1) {
         }
         const bufferSize = getUploadChunkSize();
         const zipUploadStream = new WaterMarkedUploadStream(bufferSize);
-        debug(`Zip write high watermark value ${zipUploadStream.writableHighWaterMark}`);
-        debug(`Zip read high watermark value ${zipUploadStream.readableHighWaterMark}`);
+        debug$2(`Zip write high watermark value ${zipUploadStream.writableHighWaterMark}`);
+        debug$2(`Zip read high watermark value ${zipUploadStream.readableHighWaterMark}`);
         zip.pipe(zipUploadStream);
         zip.finalize();
         return zipUploadStream;
@@ -131081,7 +145583,7 @@ function createZipUploadStream(uploadSpecification_1) {
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const zipErrorCallback = (error) => {
-    error$1('An error has occurred while creating the zip file for upload');
+    error$2('An error has occurred while creating the zip file for upload');
     info(error);
     throw new Error('An error has occurred during zip creation for the artifact');
 };
@@ -131097,10 +145599,10 @@ const zipWarningCallback = (error) => {
     }
 };
 const zipFinishCallback = () => {
-    debug('Zip stream for upload has finished.');
+    debug$2('Zip stream for upload has finished.');
 };
 const zipEndCallback = () => {
-    debug('Zip stream for upload has ended.');
+    debug$2('Zip stream for upload has ended.');
 };
 
 /**
@@ -132615,7 +147117,7 @@ function requireUnzipStream () {
 	var binary = requireBinary();
 	var stream = require$$0__default;
 	var util = require$$0$3;
-	var zlib = require$$0$d;
+	var zlib = require$$0$a;
 	var MatcherStream = requireMatcherStream();
 	var Entry = requireEntry();
 
@@ -133417,7 +147919,7 @@ var hasRequiredMkdirp;
 function requireMkdirp () {
 	if (hasRequiredMkdirp) return mkdirp;
 	hasRequiredMkdirp = 1;
-	var path = path__default;
+	var path = path__default$1;
 	var fs = fs__default$1;
 	var _0777 = parseInt('0777', 8);
 
@@ -133529,7 +148031,7 @@ function requireExtract () {
 	if (hasRequiredExtract) return extract;
 	hasRequiredExtract = 1;
 	var fs = fs__default$1;
-	var path = path__default;
+	var path = path__default$1;
 	var util = require$$0$3;
 	var mkdirp = requireMkdirp();
 	var Transform = require$$0__default.Transform;
@@ -133681,7 +148183,7 @@ function streamExtract(url, directory, skipDecompress) {
             }
             catch (error) {
                 retryCount++;
-                debug(`Failed to download artifact after ${retryCount} retries due to ${error.message}. Retrying in 5 seconds...`);
+                debug$2(`Failed to download artifact after ${retryCount} retries due to ${error.message}. Retrying in 5 seconds...`);
                 // wait 5 seconds before retrying
                 yield new Promise(resolve => setTimeout(resolve, 5000));
             }
@@ -133719,8 +148221,8 @@ function streamExtractExternal(url_1, directory_1) {
             // Use path.basename to extract only the filename component
             fileName = path$2.basename(decodeURIComponent(rawName.trim()));
         }
-        debug(`Content-Type: ${contentType}, mimeType: ${mimeType}, urlEndsWithZip: ${urlEndsWithZip}, isZip: ${isZip}, skipDecompress: ${skipDecompress}`);
-        debug(`Content-Disposition: ${contentDisposition}, fileName: ${fileName}`);
+        debug$2(`Content-Type: ${contentType}, mimeType: ${mimeType}, urlEndsWithZip: ${urlEndsWithZip}, isZip: ${isZip}, skipDecompress: ${skipDecompress}`);
+        debug$2(`Content-Disposition: ${contentDisposition}, fileName: ${fileName}`);
         let sha256Digest = undefined;
         return new Promise((resolve, reject) => {
             const timerFn = () => {
@@ -133730,7 +148232,7 @@ function streamExtractExternal(url_1, directory_1) {
             };
             const timer = setTimeout(timerFn, timeout);
             const onError = (error) => {
-                debug(`response.message: Artifact download failed: ${error.message}`);
+                debug$2(`response.message: Artifact download failed: ${error.message}`);
                 clearTimeout(timer);
                 reject(error);
             };
@@ -133798,8 +148300,8 @@ function downloadArtifactPublic(artifactId, repositoryOwner, repositoryName, tok
             if (options === null || options === void 0 ? void 0 : options.expectedHash) {
                 if ((options === null || options === void 0 ? void 0 : options.expectedHash) !== extractResponse.sha256Digest) {
                     digestMismatch = true;
-                    debug(`Computed digest: ${extractResponse.sha256Digest}`);
-                    debug(`Expected digest: ${options.expectedHash}`);
+                    debug$2(`Computed digest: ${extractResponse.sha256Digest}`);
+                    debug$2(`Expected digest: ${options.expectedHash}`);
                 }
             }
         }
@@ -133841,8 +148343,8 @@ function downloadArtifactInternal(artifactId, options) {
             if (options === null || options === void 0 ? void 0 : options.expectedHash) {
                 if ((options === null || options === void 0 ? void 0 : options.expectedHash) !== extractResponse.sha256Digest) {
                     digestMismatch = true;
-                    debug(`Computed digest: ${extractResponse.sha256Digest}`);
-                    debug(`Expected digest: ${options.expectedHash}`);
+                    debug$2(`Computed digest: ${extractResponse.sha256Digest}`);
+                    debug$2(`Expected digest: ${options.expectedHash}`);
                 }
             }
         }
@@ -133855,11 +148357,11 @@ function downloadArtifactInternal(artifactId, options) {
 function resolveOrCreateDirectory() {
     return __awaiter$4(this, arguments, void 0, function* (downloadPath = getGitHubWorkspaceDir()) {
         if (!(yield exists(downloadPath))) {
-            debug(`Artifact destination folder does not exist, creating: ${downloadPath}`);
+            debug$2(`Artifact destination folder does not exist, creating: ${downloadPath}`);
             yield fs$3.mkdir(downloadPath, { recursive: true });
         }
         else {
-            debug(`Artifact destination folder already exists: ${downloadPath}`);
+            debug$2(`Artifact destination folder already exists: ${downloadPath}`);
         }
         return downloadPath;
     });
@@ -133883,7 +148385,7 @@ function getRetryOptions(defaultOptions, retries = defaultMaxRetryNumber, exempt
     // see: https://github.com/actions/toolkit/blob/4fbc5c941a57249b19562015edbd72add14be93d/packages/github/src/utils.ts#L15
     // We pass these in here so they are not overridden.
     const requestOptions = Object.assign(Object.assign({}, defaultOptions.request), { retries });
-    debug(`GitHub client configured with: (retries: ${requestOptions.retries}, retry-exempt-status-code: ${(_a = retryOptions.doNotRetry) !== null && _a !== void 0 ? _a : 'octokit default: [400, 401, 403, 404, 422]'})`);
+    debug$2(`GitHub client configured with: (retries: ${requestOptions.retries}, retry-exempt-status-code: ${(_a = retryOptions.doNotRetry) !== null && _a !== void 0 ? _a : 'octokit default: [400, 401, 403, 404, 422]'})`);
     return [retryOptions, requestOptions];
 }
 
@@ -133950,7 +148452,7 @@ function getArtifactPublic(artifactName, workflowRunId, repositoryOwner, reposit
         let artifact = getArtifactResp.data.artifacts[0];
         if (getArtifactResp.data.artifacts.length > 1) {
             artifact = getArtifactResp.data.artifacts.sort((a, b) => b.id - a.id)[0];
-            debug(`More than one artifact found for a single name, returning newest (id: ${artifact.id})`);
+            debug$2(`More than one artifact found for a single name, returning newest (id: ${artifact.id})`);
         }
         return {
             artifact: {
@@ -133984,7 +148486,7 @@ function getArtifactInternal(artifactName) {
         let artifact = res.artifacts[0];
         if (res.artifacts.length > 1) {
             artifact = res.artifacts.sort((a, b) => Number(b.databaseId) - Number(a.databaseId))[0];
-            debug(`More than one artifact found for a single name, returning newest (id: ${artifact.databaseId})`);
+            debug$2(`More than one artifact found for a single name, returning newest (id: ${artifact.databaseId})`);
         }
         return {
             artifact: {
@@ -134051,7 +148553,7 @@ function deleteArtifactInternal(artifactName) {
         let artifact = listRes.artifacts[0];
         if (listRes.artifacts.length > 1) {
             artifact = listRes.artifacts.sort((a, b) => Number(b.databaseId) - Number(a.databaseId))[0];
-            debug(`More than one artifact found for a single name, returning newest (id: ${artifact.databaseId})`);
+            debug$2(`More than one artifact found for a single name, returning newest (id: ${artifact.databaseId})`);
         }
         const req = {
             workflowRunBackendId: artifact.workflowRunBackendId,
@@ -134121,7 +148623,7 @@ function listArtifactsPublic(workflowRunId_1, repositoryOwner_1, repositoryName_
         currentPageNumber++;
         // Iterate over any remaining pages
         for (currentPageNumber; currentPageNumber <= numberOfPages; currentPageNumber++) {
-            debug(`Fetching page ${currentPageNumber} of artifact list`);
+            debug$2(`Fetching page ${currentPageNumber} of artifact list`);
             const { data: listArtifactResponse } = yield github.request('GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts', {
                 owner: repositoryOwner,
                 repo: repositoryName,
@@ -134459,6 +148961,7 @@ class ArtifactManager {
         }
         catch (error) {
             const message = error instanceof Error ? error.message : "Unknown error";
+            captureError(error, "upload-artifact");
             warning(`Failed to upload test artifact: ${message}`);
             // Don't throw - artifact upload failure shouldn't fail the action
         }
@@ -134493,6 +148996,7 @@ class ArtifactManager {
         }
         catch (error) {
             const message = error instanceof Error ? error.message : "Unknown error";
+            captureError(error, "upload-artifact");
             warning(`Failed to upload coverage artifact: ${message}`);
             // Don't throw - artifact upload failure shouldn't fail the action
         }
@@ -134624,6 +149128,7 @@ class ArtifactManager {
         }
         catch (error) {
             const message = error instanceof Error ? error.message : "Unknown error";
+            captureError(error, "download-base");
             warning(`Failed to download base ${type} artifact: ${message}`);
             return null;
         }
@@ -134958,7 +149463,7 @@ class FileFinder {
         }
         catch (error) {
             const message = error instanceof Error ? error.message : "Unknown error";
-            error$1(`Error finding files with pattern '${pattern}': ${message}`);
+            error$2(`Error finding files with pattern '${pattern}': ${message}`);
             throw new Error(`Failed to find files: ${message}`);
         }
     }
@@ -135088,6 +149593,7 @@ function verboseLog(message, verbose) {
     }
 }
 async function run() {
+    initTelemetry(getInput("disable-telemetry").toLowerCase() !== "true");
     try {
         // Get inputs
         const junitPatternInput = getInput("junit-xml-pattern") || "**/*.junit.xml";
@@ -135158,6 +149664,7 @@ async function run() {
                             patchCoverage.percentage;
                     }
                     catch (error) {
+                        captureError(error, "patch-coverage");
                         warning(`Failed to calculate patch coverage: ${error}`);
                     }
                 }
@@ -135272,14 +149779,19 @@ async function run() {
             await githubClient.postOrUpdateComment(prCommentBody, commentKey);
         }
         info("✅ Coverage Action completed successfully!");
-        // Fail if thresholds met and fail-on-error is true
+        // Fail if thresholds met and fail-on-error is true.
+        // Not thrown, since a missed threshold is the user's result, not an error to report.
         if (coverageChecksFailed && coverageConfig.failOnError) {
-            throw new Error("Coverage thresholds were not met.");
+            setFailed("Action failed: Coverage thresholds were not met.");
         }
     }
     catch (error) {
+        captureError(error, "run");
         const message = error instanceof Error ? error.message : "Unknown error";
         setFailed(`Action failed: ${message}`);
+    }
+    finally {
+        await flushTelemetry();
     }
 }
 /**
@@ -135319,8 +149831,9 @@ async function processTestResults(junitPattern, artifactManager, currentBranch, 
             allResults.push(result);
         }
         catch (error) {
+            captureError(error, "parse-junit");
             const message = error instanceof Error ? error.message : "Unknown error";
-            error$1(`Failed to parse ${file}: ${message}`);
+            error$2(`Failed to parse ${file}: ${message}`);
             // Continue with other files
         }
     }
@@ -135506,7 +150019,8 @@ async function processCoverage(config, artifactManager, currentBranch, baseBranc
             if (failCiIfError) {
                 throw new Error(`Failed to parse ${file}: ${message}`);
             }
-            error$1(`Failed to parse ${file}: ${message}`);
+            captureError(error, "parse-coverage");
+            error$2(`Failed to parse ${file}: ${message}`);
             // Continue with other files
         }
     }

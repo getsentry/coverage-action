@@ -21,6 +21,11 @@ import { TestResultsComparator } from "./utils/comparison.js";
 import { CoverageComparator } from "./utils/coverage-comparison.js";
 import { FileFinder } from "./utils/file-finder.js";
 import { GitHubClient } from "./utils/github-client.js";
+import {
+  captureError,
+  flushTelemetry,
+  initTelemetry,
+} from "./utils/telemetry.js";
 
 /**
  * Coverage input configuration
@@ -173,6 +178,8 @@ function verboseLog(message: string, verbose: boolean): void {
 }
 
 async function run() {
+  initTelemetry(core.getInput("disable-telemetry").toLowerCase() !== "true");
+
   try {
     // Get inputs
     const junitPatternInput =
@@ -283,6 +290,7 @@ async function run() {
             aggregatedCoverageResults.patchCoverageRate =
               patchCoverage.percentage;
           } catch (error) {
+            captureError(error, "patch-coverage");
             core.warning(`Failed to calculate patch coverage: ${error}`);
           }
         }
@@ -454,13 +462,17 @@ async function run() {
 
     core.info("✅ Coverage Action completed successfully!");
 
-    // Fail if thresholds met and fail-on-error is true
+    // Fail if thresholds met and fail-on-error is true.
+    // Not thrown, since a missed threshold is the user's result, not an error to report.
     if (coverageChecksFailed && coverageConfig.failOnError) {
-      throw new Error("Coverage thresholds were not met.");
+      core.setFailed("Action failed: Coverage thresholds were not met.");
     }
   } catch (error) {
+    captureError(error, "run");
     const message = error instanceof Error ? error.message : "Unknown error";
     core.setFailed(`Action failed: ${message}`);
+  } finally {
+    await flushTelemetry();
   }
 }
 
@@ -514,6 +526,7 @@ async function processTestResults(
       const result = parser.parseFile(file);
       allResults.push(result);
     } catch (error) {
+      captureError(error, "parse-junit");
       const message = error instanceof Error ? error.message : "Unknown error";
       core.error(`Failed to parse ${file}: ${message}`);
       // Continue with other files
@@ -772,6 +785,7 @@ async function processCoverage(
       if (failCiIfError) {
         throw new Error(`Failed to parse ${file}: ${message}`);
       }
+      captureError(error, "parse-coverage");
       core.error(`Failed to parse ${file}: ${message}`);
       // Continue with other files
     }

@@ -3,6 +3,7 @@ import * as core from "@actions/core";
 import * as github from "@actions/github";
 import { ReportFormatter } from "../formatters/report-formatter.js";
 import { createOctokit } from "./octokit.js";
+import { captureError } from "./telemetry.js";
 
 export class GitHubClient {
   private octokit: ReturnType<typeof createOctokit>;
@@ -110,6 +111,7 @@ export class GitHubClient {
         core.info("Comment created successfully");
       }
     } catch (error) {
+      captureError(error, "pr-comment");
       const message = error instanceof Error ? error.message : "Unknown error";
       core.warning(`Failed to post/update PR comment: ${message}`);
       // Don't throw - comment posting failure shouldn't fail the action
@@ -132,6 +134,7 @@ export class GitHubClient {
       const { data } = await this.octokit.rest.repos.get({ owner, repo });
       return data.default_branch;
     } catch (error) {
+      captureError(error, "default-branch");
       core.warning(
         `Failed to detect default branch, falling back to 'main': ${
           error instanceof Error ? error.message : String(error)
@@ -253,6 +256,7 @@ export class GitHubClient {
           return data as unknown as string;
         }
       } catch (error) {
+        captureError(error, "pr-diff");
         core.warning(
           `Failed to diff against merge commit, falling back to PR diff: ${
             error instanceof Error ? error.message : String(error)

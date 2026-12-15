@@ -54,6 +54,7 @@ jobs:
 | `post-pr-comment` | Post results as a PR comment | No | `false` |
 | `comment-key` | Namespace the PR comment per step so steps sharing this action post separate comments instead of overwriting each other | No | — |
 | `title` | Heading of the PR comment and Job Summary | No | `Coverage Results 📊` |
+| `disable-telemetry` | Stop sending crash reports to Sentry (see [Telemetry](#telemetry)) | No | `false` |
 
 ### Coverage File Discovery (Codecov-style)
 
@@ -350,6 +351,19 @@ These status checks:
 When several steps report coverage on the same commit, for example one per package in a monorepo, give each a `status-key`. The statuses become `codecov/project (<key>)` and `codecov/patch (<key>)`, so each step keeps its own pair and a branch protection rule can require one package's status. Setting a key renames both statuses, so update any branch protection rule that requires the unkeyed names.
 
 GitHub treats status contexts as case-insensitive, so keys such as `frontend` and `Frontend` still overwrite each other's statuses. Keep each key stable across runs and distinct ignoring case. Use `name` to identify artifacts and `comment-key` to separate PR comments; `status-key` only separates commit statuses.
+
+## Telemetry
+
+The action sends crash reports to Sentry when something breaks inside it, like a failed artifact download or a report it couldn't parse. That's how we hear about bugs without waiting for an issue.
+
+A report holds the error, its stack trace, the step it happened in, the action version, and the event name, runner OS and Node version. Your workspace path is replaced with `<workspace>`, and no tokens, environment variables, request data or coverage contents are sent. Permission errors, like a fork PR that can't post a comment, are left out, and so is missing a coverage threshold.
+
+To turn it off:
+
+```yaml
+with:
+  disable-telemetry: true
+```
 
 ## Status Badges
 

@@ -110,6 +110,12 @@ inputs:
     required: false
     default: ""
 
+  # Telemetry
+  disable-telemetry:
+    description: The action sends crash reports to Sentry, so we can fix bugs we'd otherwise never hear about. Set to true to turn this off.
+    required: false
+    default: "false"
+
   # Legacy input (deprecated, use 'files' or 'directory' instead)
   coverage-xml-pattern:
     description: "[Deprecated] Glob pattern for finding coverage XML files. Use files/directory instead."
