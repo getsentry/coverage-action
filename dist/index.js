@@ -138137,6 +138137,32 @@ class ArtifactManager {
             // Don't throw - artifact upload failure shouldn't fail the action
         }
     }
+    async findBaseRuns(baseBranch) {
+        const currentRun = await this.octokit.rest.actions.getWorkflowRun({
+            owner: this.owner,
+            repo: this.repo,
+            run_id: Number(process.env.GITHUB_RUN_ID),
+        });
+        info(`   Searching completed runs of ${currentRun.data.path} on '${baseBranch}'`);
+        // Find the latest completed runs of the current workflow on the base branch.
+        // We use "completed" instead of "success" because the overall workflow
+        // conclusion may be "failure" due to unrelated jobs failing, even when
+        // the job that uploaded the coverage artifact succeeded.
+        const workflowRunsResponse = await this.octokit.rest.actions.listWorkflowRuns({
+            owner: this.owner,
+            repo: this.repo,
+            workflow_id: currentRun.data.workflow_id,
+            branch: baseBranch,
+            status: "completed",
+            per_page: 10,
+        });
+        // Filter to runs with valid conclusions (success, failure) — exclude
+        // cancelled/timed_out runs that may have incomplete artifacts.
+        return workflowRunsResponse.data.workflow_runs.filter((r) => r.conclusion &&
+            VALID_RUN_CONCLUSIONS.has(r.conclusion) &&
+            // A fork's branch can have the base branch's name, and so its artifact names too.
+            r.head_repository?.full_name === `${this.owner}/${this.repo}`);
+    }
     /**
      * Download test results from a base branch artifact using GitHub API
      */
@@ -138155,20 +138181,7 @@ class ArtifactManager {
                 ]),
             ];
             info(`📥 Attempting to download base test results: ${artifactNamesToTry[0]}`);
-            // Find the latest completed workflow run on the base branch.
-            // We use "completed" instead of "success" because the overall workflow
-            // conclusion may be "failure" due to unrelated jobs failing, even when
-            // the job that uploaded the coverage artifact succeeded.
-            const workflowRunsResponse = await this.octokit.rest.actions.listWorkflowRunsForRepo({
-                owner: this.owner,
-                repo: this.repo,
-                branch: baseBranch,
-                status: "completed",
-                per_page: 10,
-            });
-            // Filter to runs with valid conclusions (success, failure) — exclude
-            // cancelled/timed_out runs that may have incomplete artifacts.
-            const validRuns = workflowRunsResponse.data.workflow_runs.filter((r) => r.conclusion && VALID_RUN_CONCLUSIONS.has(r.conclusion));
+            const validRuns = await this.findBaseRuns(baseBranch);
             if (validRuns.length === 0) {
                 info(`ℹ️ No completed workflow runs found for branch '${baseBranch}'`);
                 return null;
@@ -138243,20 +138256,7 @@ class ArtifactManager {
             if (flags && flags.length > 0) {
                 info(`   Looking for flags: ${flags.join(", ")}`);
             }
-            // Find the latest completed workflow run on the base branch.
-            // We use "completed" instead of "success" because the overall workflow
-            // conclusion may be "failure" due to unrelated jobs failing, even when
-            // the job that uploaded the coverage artifact succeeded.
-            const workflowRunsResponse = await this.octokit.rest.actions.listWorkflowRunsForRepo({
-                owner: this.owner,
-                repo: this.repo,
-                branch: baseBranch,
-                status: "completed",
-                per_page: 10,
-            });
-            // Filter to runs with valid conclusions (success, failure) — exclude
-            // cancelled/timed_out runs that may have incomplete artifacts.
-            const validRuns = workflowRunsResponse.data.workflow_runs.filter((r) => r.conclusion && VALID_RUN_CONCLUSIONS.has(r.conclusion));
+            const validRuns = await this.findBaseRuns(baseBranch);
             if (validRuns.length === 0) {
                 info(`ℹ️ No completed workflow runs found for branch '${baseBranch}'`);
                 return null;
