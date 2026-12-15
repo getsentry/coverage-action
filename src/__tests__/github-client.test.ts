@@ -72,6 +72,9 @@ describe("GitHubClient.postOrUpdateComment", () => {
 
     expect(updateComment).not.toHaveBeenCalled();
     expect(createComment).toHaveBeenCalledOnce();
+    expect(createComment).toHaveBeenCalledWith(
+      expect.objectContaining({ request: { retries: 0 } }),
+    );
   });
 
   it("without comment-key: matches and updates legacy comment", async () => {

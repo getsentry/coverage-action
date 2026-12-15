@@ -104,6 +104,8 @@ export class GitHubClient {
           repo,
           issue_number: prNumber,
           body: fullCommentBody,
+          // A 5xx can come back after the comment was created, so a retry could post it twice.
+          request: { retries: 0 },
         });
         core.info("Comment created successfully");
       }
