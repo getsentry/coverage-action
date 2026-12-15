@@ -2,6 +2,10 @@ minVersion: "3.9.0"
 noMerge: false
 changelog:
   policy: auto
+  # Add a short AI summary above each release's changelog entries. The
+  # Release workflow gives Craft the workflow token for it.
+  aiSummary:
+    levels: [release]
 artifactProvider:
   name: github
   config:
