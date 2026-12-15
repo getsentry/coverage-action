@@ -10,6 +10,18 @@ const downloadArtifact = vi.fn();
 
 vi.mock("@actions/github", () => ({
   getOctokit: () => ({
+    // Fetch pages until one comes back short, like Octokit's paginate.
+    paginate: async (
+      fn: (params: object) => Promise<{ data: { artifacts: unknown[] } }>,
+      params: { per_page?: number },
+    ) => {
+      const items: unknown[] = [];
+      for (let page = 1; ; page++) {
+        const { data } = await fn({ ...params, page });
+        items.push(...data.artifacts);
+        if (data.artifacts.length < (params.per_page ?? 30)) return items;
+      }
+    },
     rest: {
       actions: {
         getWorkflowRun,
@@ -143,6 +155,43 @@ describe("ArtifactManager base lookup", () => {
     expect(listWorkflowRunArtifacts).not.toHaveBeenCalledWith(
       expect.objectContaining({ run_id: 7 }),
     );
+  });
+
+  it("finds the artifact past the first page of a run's artifacts", async () => {
+    const coverage = { lineRate: 50, files: [] };
+    givenBaseRuns([run(5)]);
+    const firstPage = Array.from({ length: 100 }, (_, i) => ({
+      id: i,
+      name: `other-${i}`,
+      expired: false,
+    }));
+    listWorkflowRunArtifacts
+      .mockResolvedValueOnce({ data: { artifacts: firstPage } })
+      .mockResolvedValueOnce({
+        data: {
+          artifacts: [{ id: 500, name: coverageArtifactName, expired: false }],
+        },
+      });
+    downloadArtifact.mockResolvedValue({
+      data: zipOf("coverage-results.json", coverage),
+    });
+
+    const result = await manager.downloadBaseCoverageResults("main");
+
+    expect(result).toEqual(coverage);
+    expect(downloadArtifact).toHaveBeenCalledWith(
+      expect.objectContaining({ artifact_id: 500 }),
+    );
+  });
+
+  it("looks up the base runs once for both test and coverage results", async () => {
+    givenBaseRuns([run(5)]);
+
+    await manager.downloadBaseResults("main");
+    await manager.downloadBaseCoverageResults("main");
+
+    expect(getWorkflowRun).toHaveBeenCalledOnce();
+    expect(listWorkflowRuns).toHaveBeenCalledOnce();
   });
 
   it("looks up base test results the same way", async () => {

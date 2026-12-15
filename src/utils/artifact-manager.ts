@@ -3,10 +3,10 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { DefaultArtifactClient } from "@actions/artifact";
 import * as core from "@actions/core";
-import { getOctokit } from "@actions/github";
 import AdmZip from "adm-zip";
 import type { AggregatedCoverageResults } from "../types/coverage.js";
 import type { AggregatedTestResults } from "../types/test-results.js";
+import { createOctokit } from "./octokit.js";
 
 /**
  * Workflow run conclusions we consider valid for downloading base artifacts.
@@ -23,11 +23,15 @@ const VALID_RUN_CONCLUSIONS = new Set(["success", "failure"]);
 export class ArtifactManager {
   private artifactClient = new DefaultArtifactClient();
   private octokit;
+  private baseRuns = new Map<
+    string,
+    ReturnType<ArtifactManager["fetchBaseRuns"]>
+  >();
   private owner: string;
   private repo: string;
 
   constructor(token: string) {
-    this.octokit = getOctokit(token);
+    this.octokit = createOctokit(token);
     // Get repository info from environment
     const repository = process.env.GITHUB_REPOSITORY || "";
     const [owner, repo] = repository.split("/");
@@ -203,7 +207,19 @@ export class ArtifactManager {
     }
   }
 
-  private async findBaseRuns(baseBranch: string) {
+  /**
+   * Test and coverage lookups both need the base runs, so fetch them once per branch.
+   */
+  private findBaseRuns(baseBranch: string) {
+    let runs = this.baseRuns.get(baseBranch);
+    if (!runs) {
+      runs = this.fetchBaseRuns(baseBranch);
+      this.baseRuns.set(baseBranch, runs);
+    }
+    return runs;
+  }
+
+  private async fetchBaseRuns(baseBranch: string) {
     const currentRun = await this.octokit.rest.actions.getWorkflowRun({
       owner: this.owner,
       repo: this.repo,
@@ -235,6 +251,17 @@ export class ArtifactManager {
         VALID_RUN_CONCLUSIONS.has(r.conclusion) &&
         // A fork's branch can have the base branch's name, and so its artifact names too.
         r.head_repository?.full_name === `${this.owner}/${this.repo}`,
+    );
+  }
+
+  /**
+   * List every artifact of a run. The API returns 30 per page by default,
+   * so runs with many matrix jobs would otherwise hide the one we need.
+   */
+  private listRunArtifacts(runId: number) {
+    return this.octokit.paginate(
+      this.octokit.rest.actions.listWorkflowRunArtifacts,
+      { owner: this.owner, repo: this.repo, run_id: runId, per_page: 100 },
     );
   }
 
@@ -288,15 +315,10 @@ export class ArtifactManager {
 
       // Look through recent runs for the artifact
       for (const run of validRuns) {
-        const artifacts =
-          await this.octokit.rest.actions.listWorkflowRunArtifacts({
-            owner: this.owner,
-            repo: this.repo,
-            run_id: run.id,
-          });
+        const artifacts = await this.listRunArtifacts(run.id);
 
         for (const nameToTry of artifactNamesToTry) {
-          const artifact = artifacts.data.artifacts.find(
+          const artifact = artifacts.find(
             (a) => a.name === nameToTry && !a.expired,
           );
 
@@ -414,16 +436,11 @@ export class ArtifactManager {
 
       // Look through recent runs for the artifact
       for (const run of validRuns) {
-        const artifacts =
-          await this.octokit.rest.actions.listWorkflowRunArtifacts({
-            owner: this.owner,
-            repo: this.repo,
-            run_id: run.id,
-          });
+        const artifacts = await this.listRunArtifacts(run.id);
 
         // Try to find artifact with each name in order of preference
         for (const artifactName of artifactNamesToTry) {
-          const artifact = artifacts.data.artifacts.find(
+          const artifact = artifacts.find(
             (a) => a.name === artifactName && !a.expired,
           );
 
