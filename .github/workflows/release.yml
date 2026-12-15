@@ -18,6 +18,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Lets Craft write AI changelog summaries with the workflow token.
+  copilot-requests: write
 
 jobs:
   release:
@@ -49,3 +51,6 @@ jobs:
           version: ${{ inputs.version }}
           force: ${{ inputs.force }}
           merge_target: ${{ inputs.merge_target }}
+          # GITHUB_TOKEN above is the release bot token for git and GitHub.
+          # AI summaries need the workflow token instead.
+          llm_api_key: ${{ github.token }}
