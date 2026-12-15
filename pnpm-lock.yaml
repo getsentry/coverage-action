@@ -38,9 +38,6 @@ importers:
       '@octokit/plugin-retry':
         specifier: ^8.1.1
         version: 8.1.1(@octokit/core@7.0.8)
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
       fast-xml-parser:
         specifier: ^5.12.1
         version: 5.12.1
@@ -84,6 +81,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: 4.1.12
         version: 4.1.12(vitest@4.1.12)
+      adm-zip:
+        specifier: ^0.6.1
+        version: 0.6.1
       husky:
         specifier: ^9.1.7
         version: 9.1.7
