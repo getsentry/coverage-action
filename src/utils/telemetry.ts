@@ -1,7 +1,8 @@
 import * as Sentry from "@sentry/node";
 
-// Placeholder until the coverage-action Sentry project exists.
-const DSN = "";
+// sentry/coverage-action project. DSNs only allow sending events, so they're safe to ship.
+const DSN =
+  "https://342159cc82c1846c0410f7b7d8dd5d1d@o1.ingest.us.sentry.io/4512604120678400";
 
 /** Expected failures on fork PRs or missing permissions, not bugs. */
 const IGNORED_HTTP_STATUSES = new Set([401, 403, 404]);
