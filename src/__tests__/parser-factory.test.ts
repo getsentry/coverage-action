@@ -348,6 +348,33 @@ github.com/user/project/file.go:1.1,3.2 1 1
       expect(aggregated.lineRate).toBe(60);
     });
 
+    it("should union repeated LCOV records for one file", async () => {
+      // Two records for the same file in one report, each hitting a
+      // different line. Both lines are hit, so 2 of 2, not 2 of 4.
+      const report = `SF:src/repeat.ts
+DA:1,1
+DA:2,0
+LF:2
+LH:1
+end_of_record
+SF:src/repeat.ts
+DA:1,0
+DA:2,1
+LF:2
+LH:1
+end_of_record
+`;
+
+      const result = await CoverageParserFactory.parseContent(report);
+      const aggregated = CoverageParserFactory.aggregateResults([result]);
+
+      expect(aggregated.files).toHaveLength(1);
+      expect(aggregated.totalStatements).toBe(2);
+      expect(aggregated.coveredStatements).toBe(2);
+      expect(aggregated.lineRate).toBe(100);
+      expect(aggregated.files[0].missingLines).toEqual([]);
+    });
+
     it("should union coveredStatements when Go reports exercise disjoint blocks", async () => {
       // Go reports statement count as semantic blocks, not physical lines:
       // `file.go:1.1,3.2 2 1` is one block covering lines 1-3 with 2

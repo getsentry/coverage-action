@@ -253,11 +253,14 @@ export const CoverageParserFactory = {
 /**
  * Merge FileCoverage entries that share a path in two phases:
  *
- *   1. Within each report, sum entries sharing a path. Some parsers emit
- *      multiple FileCoverage entries per source file (e.g., cobertura
+ *   1. Within each report, combine entries sharing a path. Some parsers
+ *      emit multiple FileCoverage entries per source file (e.g., cobertura
  *      produces one `<class>` per Java/C# type, and a single source file
- *      can contain multiple types or inner classes). These are disjoint
- *      parts of one file and must be summed, not unioned.
+ *      can contain multiple types or inner classes). When their lines
+ *      don't overlap, they're disjoint parts of one file and are summed.
+ *      When they do overlap (e.g., an LCOV file with repeated `SF`
+ *      records for the same file), they're the same lines measured more
+ *      than once and are unioned like separate reports.
  *   2. Across reports, union entries sharing a path — a line hit by any
  *      report counts as covered.
  */
@@ -292,18 +295,17 @@ function groupByPath(
 
 /**
  * Sum disjoint FileCoverage entries (e.g., inner classes within the same
- * source file). Counts are additive; line data is concatenated.
+ * source file). Counts are additive; line data is concatenated. Entries
+ * whose lines overlap are unioned instead.
  */
 function sumFileGroup(group: FileCoverage[]): FileCoverage {
   const lineMap = new Map<number, LineCoverage>();
   for (const file of group) {
     for (const line of file.lines) {
-      // Distinct classes in the same file normally occupy non-overlapping
-      // line ranges, but if they do overlap, take the max hit count.
-      const existing = lineMap.get(line.lineNumber);
-      if (!existing || line.count > existing.count) {
-        lineMap.set(line.lineNumber, { ...line });
+      if (lineMap.has(line.lineNumber)) {
+        return mergeFileGroup(group);
       }
+      lineMap.set(line.lineNumber, { ...line });
     }
   }
 
