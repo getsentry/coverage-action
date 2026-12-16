@@ -1,4 +1,4 @@
-name: Codecov Action
+name: Coverage Action
 description: Test results and coverage reporting for GitHub Actions with multi-format support
 branding:
   icon: activity
@@ -76,6 +76,14 @@ inputs:
     description: Post results as a PR comment (in addition to Job Summary)
     required: false
     default: "false"
+  comment-key:
+    description: Unique key to namespace this step's PR comment. Set a different key per step to post separate comments.
+    required: false
+    default: ""
+  title:
+    description: Heading of the PR comment and Job Summary. Defaults to "Coverage Results 📊".
+    required: false
+    default: ""
 
   # Threshold enforcement
   fail-on-error:
@@ -97,6 +105,16 @@ inputs:
   informational-patch:
     description: "When true, patch status check always reports success (advisory mode). Overrides config file."
     required: false
+  status-key:
+    description: Unique key to namespace this step's commit statuses, reported as e.g. `codecov/project (<key>)`. Set a different key per step to report separate statuses; setting one renames both statuses.
+    required: false
+    default: ""
+
+  # Telemetry
+  disable-telemetry:
+    description: The action sends crash reports to Sentry, so we can fix bugs we'd otherwise never hear about. Set to true to turn this off.
+    required: false
+    default: "false"
 
   # Legacy input (deprecated, use 'files' or 'directory' instead)
   coverage-xml-pattern:

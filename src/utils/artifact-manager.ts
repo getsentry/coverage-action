@@ -3,10 +3,10 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { DefaultArtifactClient } from "@actions/artifact";
 import * as core from "@actions/core";
-import { getOctokit } from "@actions/github";
-import AdmZip from "adm-zip";
 import type { AggregatedCoverageResults } from "../types/coverage.js";
 import type { AggregatedTestResults } from "../types/test-results.js";
+import { createOctokit } from "./octokit.js";
+import { captureError } from "./telemetry.js";
 
 /**
  * Workflow run conclusions we consider valid for downloading base artifacts.
@@ -17,17 +17,29 @@ import type { AggregatedTestResults } from "../types/test-results.js";
  */
 const VALID_RUN_CONCLUSIONS = new Set(["success", "failure"]);
 
+/** The JSON file each artifact type holds, as written by the upload methods. */
+const RESULTS_FILES = {
+  test: "test-results.json",
+  coverage: "coverage-results.json",
+};
+
 /**
  * Manages artifact upload and download for test results comparison
  */
 export class ArtifactManager {
   private artifactClient = new DefaultArtifactClient();
   private octokit;
+  private baseRuns = new Map<
+    string,
+    ReturnType<ArtifactManager["fetchBaseRuns"]>
+  >();
   private owner: string;
   private repo: string;
+  private token: string;
 
   constructor(token: string) {
-    this.octokit = getOctokit(token);
+    this.token = token;
+    this.octokit = createOctokit(token);
     // Get repository info from environment
     const repository = process.env.GITHUB_REPOSITORY || "";
     const [owner, repo] = repository.split("/");
@@ -118,7 +130,7 @@ export class ArtifactManager {
 
       // Create a temporary directory for the artifact
       const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "codecov-test-"));
-      const resultsFile = path.join(tmpDir, "test-results.json");
+      const resultsFile = path.join(tmpDir, RESULTS_FILES.test);
 
       // Write results to file (without the comparison field to avoid circular data)
       const { comparison: _comparison, ...resultsToSave } = results;
@@ -140,6 +152,7 @@ export class ArtifactManager {
       fs.rmdirSync(tmpDir);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
+      captureError(error, "upload-artifact");
       core.warning(`Failed to upload test artifact: ${message}`);
       // Don't throw - artifact upload failure shouldn't fail the action
     }
@@ -175,7 +188,7 @@ export class ArtifactManager {
       const tmpDir = fs.mkdtempSync(
         path.join(os.tmpdir(), "codecov-coverage-"),
       );
-      const resultsFile = path.join(tmpDir, "coverage-results.json");
+      const resultsFile = path.join(tmpDir, RESULTS_FILES.coverage);
 
       // Write results to file (without the comparison field to avoid circular data)
       // Include flags and name metadata in the saved results
@@ -198,9 +211,68 @@ export class ArtifactManager {
       fs.rmdirSync(tmpDir);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
+      captureError(error, "upload-artifact");
       core.warning(`Failed to upload coverage artifact: ${message}`);
       // Don't throw - artifact upload failure shouldn't fail the action
     }
+  }
+
+  /**
+   * Test and coverage lookups both need the base runs, so fetch them once per branch.
+   */
+  private findBaseRuns(baseBranch: string) {
+    let runs = this.baseRuns.get(baseBranch);
+    if (!runs) {
+      runs = this.fetchBaseRuns(baseBranch);
+      this.baseRuns.set(baseBranch, runs);
+    }
+    return runs;
+  }
+
+  private async fetchBaseRuns(baseBranch: string) {
+    const currentRun = await this.octokit.rest.actions.getWorkflowRun({
+      owner: this.owner,
+      repo: this.repo,
+      run_id: Number(process.env.GITHUB_RUN_ID),
+    });
+    core.info(
+      `   Searching completed runs of ${currentRun.data.path} on '${baseBranch}'`,
+    );
+
+    // Find the latest completed runs of the current workflow on the base branch.
+    // We use "completed" instead of "success" because the overall workflow
+    // conclusion may be "failure" due to unrelated jobs failing, even when
+    // the job that uploaded the coverage artifact succeeded.
+    const workflowRunsResponse =
+      await this.octokit.rest.actions.listWorkflowRuns({
+        owner: this.owner,
+        repo: this.repo,
+        workflow_id: currentRun.data.workflow_id,
+        branch: baseBranch,
+        status: "completed",
+        per_page: 10,
+      });
+
+    // Filter to runs with valid conclusions (success, failure) — exclude
+    // cancelled/timed_out runs that may have incomplete artifacts.
+    return workflowRunsResponse.data.workflow_runs.filter(
+      (r) =>
+        r.conclusion &&
+        VALID_RUN_CONCLUSIONS.has(r.conclusion) &&
+        // A fork's branch can have the base branch's name, and so its artifact names too.
+        r.head_repository?.full_name === `${this.owner}/${this.repo}`,
+    );
+  }
+
+  /**
+   * List every artifact of a run. The API returns 30 per page by default,
+   * so runs with many matrix jobs would otherwise hide the one we need.
+   */
+  private listRunArtifacts(runId: number) {
+    return this.octokit.paginate(
+      this.octokit.rest.actions.listWorkflowRunArtifacts,
+      { owner: this.owner, repo: this.repo, run_id: runId, per_page: 100 },
+    );
   }
 
   /**
@@ -210,124 +282,16 @@ export class ArtifactManager {
     baseBranch: string,
     name?: string,
   ): Promise<AggregatedTestResults | null> {
-    try {
-      const artifactName = this.getArtifactName(
-        baseBranch,
-        "test",
-        undefined,
-        name,
-      );
-      const legacyArtifactName = this.getLegacyArtifactName(
-        baseBranch,
-        "test",
-        undefined,
-        name,
-      );
-      const unflaggedArtifactName = this.getArtifactName(baseBranch, "test");
-      const legacyUnflaggedArtifactName = this.getLegacyArtifactName(
-        baseBranch,
-        "test",
-      );
-
-      const artifactNamesToTry = [
-        ...new Set([
-          artifactName,
-          unflaggedArtifactName,
-          legacyArtifactName,
-          legacyUnflaggedArtifactName,
-        ]),
-      ];
-
-      core.info(
-        `📥 Attempting to download base test results: ${artifactNamesToTry[0]}`,
-      );
-
-      // Find the latest completed workflow run on the base branch.
-      // We use "completed" instead of "success" because the overall workflow
-      // conclusion may be "failure" due to unrelated jobs failing, even when
-      // the job that uploaded the coverage artifact succeeded.
-      const workflowRunsResponse =
-        await this.octokit.rest.actions.listWorkflowRunsForRepo({
-          owner: this.owner,
-          repo: this.repo,
-          branch: baseBranch,
-          status: "completed",
-          per_page: 10,
-        });
-
-      // Filter to runs with valid conclusions (success, failure) — exclude
-      // cancelled/timed_out runs that may have incomplete artifacts.
-      const validRuns = workflowRunsResponse.data.workflow_runs.filter(
-        (r) => r.conclusion && VALID_RUN_CONCLUSIONS.has(r.conclusion),
-      );
-
-      if (validRuns.length === 0) {
-        core.info(
-          `ℹ️ No completed workflow runs found for branch '${baseBranch}'`,
-        );
-        return null;
-      }
-
-      // Look through recent runs for the artifact
-      for (const run of validRuns) {
-        const artifacts =
-          await this.octokit.rest.actions.listWorkflowRunArtifacts({
-            owner: this.owner,
-            repo: this.repo,
-            run_id: run.id,
-          });
-
-        for (const nameToTry of artifactNamesToTry) {
-          const artifact = artifacts.data.artifacts.find(
-            (a) => a.name === nameToTry && !a.expired,
-          );
-
-          if (artifact) {
-            core.info(
-              `Found test artifact '${nameToTry}' from run #${run.run_number}`,
-            );
-
-            // Download the artifact
-            const download = await this.octokit.rest.actions.downloadArtifact({
-              owner: this.owner,
-              repo: this.repo,
-              artifact_id: artifact.id,
-              archive_format: "zip",
-            });
-
-            // Create temp directory and save the zip
-            const tmpDir = fs.mkdtempSync(
-              path.join(os.tmpdir(), "codecov-base-test-"),
-            );
-            const zipPath = path.join(tmpDir, "artifact.zip");
-
-            // The download is a buffer, write it to file
-            fs.writeFileSync(
-              zipPath,
-              Buffer.from(download.data as ArrayBuffer),
-            );
-
-            // Extract and read the results
-            const results = this.extractAndReadResults(zipPath, tmpDir);
-
-            // Clean up
-            fs.unlinkSync(zipPath);
-            fs.rmSync(tmpDir, { recursive: true });
-
-            return results;
-          }
-        }
-      }
-
-      core.info(
-        `ℹ️ No artifact '${artifactNamesToTry[0]}' found in recent workflow runs`,
-      );
-      return null;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unknown error";
-      core.warning(`Failed to download base test artifact: ${message}`);
-      return null;
-    }
+    return this.downloadBase(
+      baseBranch,
+      [
+        this.getArtifactName(baseBranch, "test", undefined, name),
+        this.getArtifactName(baseBranch, "test"),
+        this.getLegacyArtifactName(baseBranch, "test", undefined, name),
+        this.getLegacyArtifactName(baseBranch, "test"),
+      ],
+      "test",
+    );
   }
 
   /**
@@ -341,68 +305,42 @@ export class ArtifactManager {
     flags?: string[],
     name?: string,
   ): Promise<AggregatedCoverageResults | null> {
+    if (flags && flags.length > 0) {
+      core.info(`   Looking for flags: ${flags.join(", ")}`);
+    }
+
+    // In order of preference: flagged/named with job ID (current format),
+    // unflagged with job ID, then the same two without job ID (legacy format).
+    return this.downloadBase(
+      baseBranch,
+      [
+        this.getArtifactName(baseBranch, "coverage", flags, name),
+        this.getArtifactName(baseBranch, "coverage"),
+        this.getLegacyArtifactName(baseBranch, "coverage", flags, name),
+        this.getLegacyArtifactName(baseBranch, "coverage"),
+      ],
+      "coverage",
+    );
+  }
+
+  /**
+   * Find the newest base run that has one of the given artifacts, and read
+   * the results file out of it. Names are tried in order within each run.
+   */
+  private async downloadBase<T>(
+    baseBranch: string,
+    names: string[],
+    type: "test" | "coverage",
+  ): Promise<T | null> {
+    const artifactNamesToTry = [...new Set(names)];
+    const resultsFileName = RESULTS_FILES[type];
+
     try {
-      // Build a list of artifact names to try, in order of preference:
-      // 1. Flagged/named with job ID (current format)
-      // 2. Unflagged with job ID
-      // 3. Flagged/named without job ID (legacy format)
-      // 4. Unflagged without job ID (legacy format)
-      const flaggedArtifactName = this.getArtifactName(
-        baseBranch,
-        "coverage",
-        flags,
-        name,
-      );
-      const unflaggedArtifactName = this.getArtifactName(
-        baseBranch,
-        "coverage",
-      );
-      const legacyFlaggedArtifactName = this.getLegacyArtifactName(
-        baseBranch,
-        "coverage",
-        flags,
-        name,
-      );
-      const legacyUnflaggedArtifactName = this.getLegacyArtifactName(
-        baseBranch,
-        "coverage",
-      );
-
-      const artifactNamesToTry = [
-        ...new Set([
-          flaggedArtifactName,
-          unflaggedArtifactName,
-          legacyFlaggedArtifactName,
-          legacyUnflaggedArtifactName,
-        ]),
-      ];
-
       core.info(
-        `📥 Attempting to download base coverage results: ${artifactNamesToTry[0]}`,
+        `📥 Attempting to download base ${type} results: ${artifactNamesToTry[0]}`,
       );
 
-      if (flags && flags.length > 0) {
-        core.info(`   Looking for flags: ${flags.join(", ")}`);
-      }
-
-      // Find the latest completed workflow run on the base branch.
-      // We use "completed" instead of "success" because the overall workflow
-      // conclusion may be "failure" due to unrelated jobs failing, even when
-      // the job that uploaded the coverage artifact succeeded.
-      const workflowRunsResponse =
-        await this.octokit.rest.actions.listWorkflowRunsForRepo({
-          owner: this.owner,
-          repo: this.repo,
-          branch: baseBranch,
-          status: "completed",
-          per_page: 10,
-        });
-
-      // Filter to runs with valid conclusions (success, failure) — exclude
-      // cancelled/timed_out runs that may have incomplete artifacts.
-      const validRuns = workflowRunsResponse.data.workflow_runs.filter(
-        (r) => r.conclusion && VALID_RUN_CONCLUSIONS.has(r.conclusion),
-      );
+      const validRuns = await this.findBaseRuns(baseBranch);
 
       if (validRuns.length === 0) {
         core.info(
@@ -411,54 +349,53 @@ export class ArtifactManager {
         return null;
       }
 
-      // Look through recent runs for the artifact
       for (const run of validRuns) {
-        const artifacts =
-          await this.octokit.rest.actions.listWorkflowRunArtifacts({
-            owner: this.owner,
-            repo: this.repo,
-            run_id: run.id,
-          });
+        const artifacts = await this.listRunArtifacts(run.id);
 
-        // Try to find artifact with each name in order of preference
-        for (const artifactName of artifactNamesToTry) {
-          const artifact = artifacts.data.artifacts.find(
-            (a) => a.name === artifactName && !a.expired,
+        for (const nameToTry of artifactNamesToTry) {
+          const artifact = artifacts.find(
+            (a) => a.name === nameToTry && !a.expired,
+          );
+          if (!artifact) {
+            continue;
+          }
+
+          core.info(
+            `Found ${type} artifact '${nameToTry}' from run #${run.run_number}`,
           );
 
-          if (artifact) {
-            core.info(
-              `Found coverage artifact '${artifactName}' from run #${run.run_number}`,
-            );
-
-            // Download the artifact
-            const download = await this.octokit.rest.actions.downloadArtifact({
-              owner: this.owner,
-              repo: this.repo,
-              artifact_id: artifact.id,
-              archive_format: "zip",
+          const tmpDir = fs.mkdtempSync(
+            path.join(os.tmpdir(), `codecov-base-${type}-`),
+          );
+          try {
+            // Streams the zip and extracts it in one go.
+            await this.artifactClient.downloadArtifact(artifact.id, {
+              path: tmpDir,
+              findBy: {
+                token: this.token,
+                workflowRunId: run.id,
+                repositoryOwner: this.owner,
+                repositoryName: this.repo,
+              },
             });
 
-            // Create temp directory and save the zip
-            const tmpDir = fs.mkdtempSync(
-              path.join(os.tmpdir(), "codecov-base-coverage-"),
+            const resultsFile = path.join(tmpDir, resultsFileName);
+            if (!fs.existsSync(resultsFile)) {
+              core.warning(
+                `Downloaded artifact does not contain ${resultsFileName}`,
+              );
+              return null;
+            }
+
+            const results = JSON.parse(
+              fs.readFileSync(resultsFile, "utf-8"),
+            ) as T;
+            core.info(
+              `✅ Base ${type} results downloaded and extracted successfully`,
             );
-            const zipPath = path.join(tmpDir, "artifact.zip");
-
-            // The download is a buffer, write it to file
-            fs.writeFileSync(
-              zipPath,
-              Buffer.from(download.data as ArrayBuffer),
-            );
-
-            // Extract and read the coverage results
-            const results = this.extractAndReadCoverageResults(zipPath, tmpDir);
-
-            // Clean up
-            fs.unlinkSync(zipPath);
-            fs.rmSync(tmpDir, { recursive: true });
-
             return results;
+          } finally {
+            fs.rmSync(tmpDir, { recursive: true, force: true });
           }
         }
       }
@@ -469,71 +406,8 @@ export class ArtifactManager {
       return null;
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
-      core.warning(`Failed to download base coverage artifact: ${message}`);
-      return null;
-    }
-  }
-
-  /**
-   * Extract zip and read test results
-   */
-  private extractAndReadResults(
-    zipPath: string,
-    extractDir: string,
-  ): AggregatedTestResults | null {
-    try {
-      const zip = new AdmZip(zipPath);
-      zip.extractAllTo(extractDir, true);
-
-      const resultsFile = path.join(extractDir, "test-results.json");
-
-      if (!fs.existsSync(resultsFile)) {
-        core.warning("Downloaded artifact does not contain test-results.json");
-        return null;
-      }
-
-      const resultsContent = fs.readFileSync(resultsFile, "utf-8");
-      const results = JSON.parse(resultsContent) as AggregatedTestResults;
-
-      core.info("✅ Base test results downloaded and extracted successfully");
-      return results;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unknown error";
-      core.warning(`Failed to extract test artifact: ${message}`);
-      return null;
-    }
-  }
-
-  /**
-   * Extract zip and read coverage results
-   */
-  private extractAndReadCoverageResults(
-    zipPath: string,
-    extractDir: string,
-  ): AggregatedCoverageResults | null {
-    try {
-      const zip = new AdmZip(zipPath);
-      zip.extractAllTo(extractDir, true);
-
-      const resultsFile = path.join(extractDir, "coverage-results.json");
-
-      if (!fs.existsSync(resultsFile)) {
-        core.warning(
-          "Downloaded artifact does not contain coverage-results.json",
-        );
-        return null;
-      }
-
-      const resultsContent = fs.readFileSync(resultsFile, "utf-8");
-      const results = JSON.parse(resultsContent) as AggregatedCoverageResults;
-
-      core.info(
-        "✅ Base coverage results downloaded and extracted successfully",
-      );
-      return results;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unknown error";
-      core.warning(`Failed to extract coverage artifact: ${message}`);
+      captureError(error, "download-base");
+      core.warning(`Failed to download base ${type} artifact: ${message}`);
       return null;
     }
   }

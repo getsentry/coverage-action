@@ -21,6 +21,11 @@ import { TestResultsComparator } from "./utils/comparison.js";
 import { CoverageComparator } from "./utils/coverage-comparison.js";
 import { FileFinder } from "./utils/file-finder.js";
 import { GitHubClient } from "./utils/github-client.js";
+import {
+  captureError,
+  flushTelemetry,
+  initTelemetry,
+} from "./utils/telemetry.js";
 
 /**
  * Coverage input configuration
@@ -173,6 +178,8 @@ function verboseLog(message: string, verbose: boolean): void {
 }
 
 async function run() {
+  initTelemetry(core.getInput("disable-telemetry").toLowerCase() !== "true");
+
   try {
     // Get inputs
     const junitPatternInput =
@@ -182,6 +189,9 @@ async function run() {
     const enableTests = core.getBooleanInput("enable-tests") !== false;
     const enableCoverage = core.getBooleanInput("enable-coverage") !== false;
     const postPrComment = core.getBooleanInput("post-pr-comment") === true;
+    const commentKey = core.getInput("comment-key") || undefined;
+    const title = core.getInput("title") || undefined;
+    const statusKey = core.getInput("status-key") || undefined;
 
     // Get coverage config
     const coverageConfig = await getCoverageConfig();
@@ -252,12 +262,13 @@ async function run() {
         artifactManager,
         currentBranch,
         baseBranch,
+        githubClient.getPullRequestCommitRefs(),
       );
 
       // Run threshold checks if coverage results are available
       if (aggregatedCoverageResults) {
         // Initialize status reporter
-        const statusReporter = new StatusReporter(token);
+        const statusReporter = new StatusReporter(token, statusKey);
 
         // Calculate patch coverage if in PR context
         if (githubClient.isPullRequest()) {
@@ -279,6 +290,7 @@ async function run() {
             aggregatedCoverageResults.patchCoverageRate =
               patchCoverage.percentage;
           } catch (error) {
+            captureError(error, "patch-coverage");
             core.warning(`Failed to calculate patch coverage: ${error}`);
           }
         }
@@ -423,6 +435,7 @@ async function run() {
         patchTarget: patchTargetForFormatter,
         patchFileBreakdown: patchCoverage?.fileBreakdown,
         githubContext,
+        title,
       };
 
     const summaryReportBody = formatter.formatReport(
@@ -444,18 +457,22 @@ async function run() {
         reportOptions,
       );
       core.info("📝 Posting results to PR comment...");
-      await githubClient.postOrUpdateComment(prCommentBody);
+      await githubClient.postOrUpdateComment(prCommentBody, commentKey);
     }
 
-    core.info("✅ Codecov Action completed successfully!");
+    core.info("✅ Coverage Action completed successfully!");
 
-    // Fail if thresholds met and fail-on-error is true
+    // Fail if thresholds met and fail-on-error is true.
+    // Not thrown, since a missed threshold is the user's result, not an error to report.
     if (coverageChecksFailed && coverageConfig.failOnError) {
-      throw new Error("Coverage thresholds were not met.");
+      core.setFailed("Action failed: Coverage thresholds were not met.");
     }
   } catch (error) {
+    captureError(error, "run");
     const message = error instanceof Error ? error.message : "Unknown error";
     core.setFailed(`Action failed: ${message}`);
+  } finally {
+    await flushTelemetry();
   }
 }
 
@@ -509,6 +526,7 @@ async function processTestResults(
       const result = parser.parseFile(file);
       allResults.push(result);
     } catch (error) {
+      captureError(error, "parse-junit");
       const message = error instanceof Error ? error.message : "Unknown error";
       core.error(`Failed to parse ${file}: ${message}`);
       // Continue with other files
@@ -668,6 +686,10 @@ async function processCoverage(
   artifactManager: ArtifactManager,
   currentBranch: string,
   baseBranch: string,
+  pullRequestCommitRefs: {
+    baseCommit?: string;
+    headCommit?: string;
+  },
 ) {
   const { format, failCiIfError, handleNoReportsFound, verbose, flags, name } =
     config;
@@ -763,6 +785,7 @@ async function processCoverage(
       if (failCiIfError) {
         throw new Error(`Failed to parse ${file}: ${message}`);
       }
+      captureError(error, "parse-coverage");
       core.error(`Failed to parse ${file}: ${message}`);
       // Continue with other files
     }
@@ -827,6 +850,10 @@ async function processCoverage(
     const comparison = CoverageComparator.compareResults(
       baseCoverage,
       aggregatedResults,
+      {
+        baseBranch,
+        ...pullRequestCommitRefs,
+      },
     );
     aggregatedResults.comparison = comparison;
 

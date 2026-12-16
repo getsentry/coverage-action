@@ -13,10 +13,13 @@ on:
       merge_target:
         description: Merge target branch
         required: false
+        default: main
 
 permissions:
   contents: write
   pull-requests: write
+  # Lets Craft write AI changelog summaries with the workflow token.
+  copilot-requests: write
 
 jobs:
   release:
@@ -41,10 +44,13 @@ jobs:
           node-version: 24
 
       - name: Prepare release
-        uses: getsentry/craft@v2
+        uses: getsentry/craft@v3
         env:
           GITHUB_TOKEN: ${{ steps.token.outputs.token }}
         with:
           version: ${{ inputs.version }}
           force: ${{ inputs.force }}
           merge_target: ${{ inputs.merge_target }}
+          # GITHUB_TOKEN above is the release bot token for git and GitHub.
+          # AI summaries need the workflow token instead.
+          llm_api_key: ${{ github.token }}

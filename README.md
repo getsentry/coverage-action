@@ -1,6 +1,6 @@
-# Codecov Action
+# Coverage Action
 
-![build](https://github.com/getsentry/codecov-action/actions/workflows/build.yml/badge.svg)
+![build](https://github.com/getsentry/coverage-action/actions/workflows/build.yml/badge.svg)
 
 Self-hosted coverage and test reporting with GitHub Actions. Uses GitHub Artifacts for storage — no external service or Codecov token required.
 
@@ -23,8 +23,8 @@ jobs:
       - name: Run tests with coverage
         run: npm test -- --coverage
       
-      - name: Codecov Action
-        uses: getsentry/codecov-action@v1
+      - name: Coverage Action
+        uses: getsentry/coverage-action@0.3.8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -52,6 +52,9 @@ jobs:
 | `enable-tests` | Enable test results reporting | No | `true` |
 | `enable-coverage` | Enable coverage reporting | No | `true` |
 | `post-pr-comment` | Post results as a PR comment | No | `false` |
+| `comment-key` | Namespace the PR comment per step so steps sharing this action post separate comments instead of overwriting each other | No | — |
+| `title` | Heading of the PR comment and Job Summary | No | `Coverage Results 📊` |
+| `disable-telemetry` | Stop sending crash reports to Sentry (see [Telemetry](#telemetry)) | No | `false` |
 
 ### Coverage File Discovery (Codecov-style)
 
@@ -79,6 +82,7 @@ jobs:
 | `threshold-project` | Allowed project coverage drop % (only used when target is `auto`) | No | — |
 | `target-patch` | Target patch coverage % for changed lines | No | `80` |
 | `fail-on-error` | Fail CI if coverage thresholds are not met (distinct from `fail-ci-if-error`) | No | `false` |
+| `status-key` | Namespace the commit statuses per step, as `codecov/project (<key>)` and `codecov/patch (<key>)`, so steps sharing this action report separate statuses instead of overwriting each other | No | — |
 
 When thresholds are not configured, status checks report coverage metrics without enforcing pass/fail.
 
@@ -126,8 +130,8 @@ When thresholds are not configured, status checks report coverage metrics withou
 ### Basic Usage (Auto-detect)
 
 ```yaml
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -135,8 +139,8 @@ When thresholds are not configured, status checks report coverage metrics withou
 ### Explicit Files (Codecov-style)
 
 ```yaml
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     files: ./coverage/lcov.info,./backend/coverage.xml
@@ -152,8 +156,8 @@ When thresholds are not configured, status checks report coverage metrics withou
 - name: Run tests
   run: pytest --cov=src --cov-report=xml
 
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     directory: ./
@@ -167,8 +171,8 @@ When thresholds are not configured, status checks report coverage metrics withou
 - name: Build and test
   run: ./gradlew test jacocoTestReport
 
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     files: ./build/reports/jacoco/test/jacocoTestReport.xml
@@ -181,8 +185,8 @@ When thresholds are not configured, status checks report coverage metrics withou
 - name: Run tests
   run: go test -coverprofile=coverage.out ./...
 
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     files: ./coverage.out
@@ -198,8 +202,8 @@ When thresholds are not configured, status checks report coverage metrics withou
 - name: Run tests with coverage
   run: cargo llvm-cov --codecov --output-path codecov.json
 
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     files: ./codecov.json
@@ -212,8 +216,8 @@ When thresholds are not configured, status checks report coverage metrics withou
 - name: Run tests
   run: npm test -- --coverage --coverageReporters=lcov
 
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     directory: ./coverage
@@ -222,27 +226,31 @@ When thresholds are not configured, status checks report coverage metrics withou
 
 ### Monorepo with Flags
 
+These monorepo and matrix examples pin a commit that supports `status-key`, which is not included in releases through `0.4.3`.
+
 ```yaml
 - name: Frontend Coverage
-  uses: getsentry/codecov-action@v1
+  uses: getsentry/coverage-action@69d8a426d282aba2ed4e6b2d78c6a9782f81b6fb
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     directory: ./frontend/coverage
     flags: frontend
     name: frontend-coverage
+    status-key: frontend
 
 - name: Backend Coverage
-  uses: getsentry/codecov-action@v1
+  uses: getsentry/coverage-action@69d8a426d282aba2ed4e6b2d78c6a9782f81b6fb
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     directory: ./backend/coverage
     flags: backend
     name: backend-coverage
+    status-key: backend
 ```
 
 ### Matrix Builds
 
-When running coverage in a matrix strategy (e.g., multiple Python versions), use the `name` input to give each matrix entry a unique artifact name and avoid upload conflicts:
+When running coverage in a matrix strategy (e.g., multiple Python versions), use the `name` input to give each matrix entry a unique artifact name and avoid upload conflicts, and `status-key` to give each entry its own status checks:
 
 ```yaml
 jobs:
@@ -261,12 +269,13 @@ jobs:
       - name: Run tests
         run: pytest --cov=src --cov-report=xml
 
-      - name: Codecov Action
-        uses: getsentry/codecov-action@v1
+      - name: Coverage Action
+        uses: getsentry/coverage-action@69d8a426d282aba2ed4e6b2d78c6a9782f81b6fb
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           files: coverage.xml
           name: py${{ matrix.python-version }}
+          status-key: py${{ matrix.python-version }}
 ```
 
 ### Coverage Thresholds with Status Checks
@@ -274,8 +283,8 @@ jobs:
 Use built-in threshold enforcement with GitHub status checks:
 
 ```yaml
-- name: Codecov Action
-  uses: getsentry/codecov-action@v1
+- name: Coverage Action
+  uses: getsentry/coverage-action@0.3.8
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
     target-project: auto          # Use base branch coverage as target
@@ -316,7 +325,7 @@ When using the `name` input, it is appended to the artifact name to avoid confli
 
 On PRs or feature branches:
 1. Auto-detects the repository's default branch (or uses the explicit `base-branch` input)
-2. Downloads latest results from base branch
+2. Downloads results from the latest completed run of the same workflow on the base branch
 3. Compares current vs baseline
 4. Calculates deltas
 
@@ -338,6 +347,23 @@ These status checks:
 - Show as green checkmarks or red X marks on commits and PRs
 - Can be used in **branch protection rules** to require coverage thresholds
 - Provide immediate feedback on coverage quality
+
+When several steps report coverage on the same commit, for example one per package in a monorepo, give each a `status-key`. The statuses become `codecov/project (<key>)` and `codecov/patch (<key>)`, so each step keeps its own pair and a branch protection rule can require one package's status. Setting a key renames both statuses, so update any branch protection rule that requires the unkeyed names.
+
+GitHub treats status contexts as case-insensitive, so keys such as `frontend` and `Frontend` still overwrite each other's statuses. Keep each key stable across runs and distinct ignoring case. Use `name` to identify artifacts and `comment-key` to separate PR comments; `status-key` only separates commit statuses.
+
+## Telemetry
+
+The action sends crash reports to Sentry when something breaks inside it, like a failed artifact download or a report it couldn't parse. That's how we hear about bugs without waiting for an issue.
+
+A report holds the error, its stack trace, the step it happened in, the action version, and the event name, runner OS and Node version. Your workspace path is replaced with `<workspace>`, and no tokens, environment variables, request data or coverage contents are sent. Permission errors, like a fork PR that can't post a comment, are left out, and so is missing a coverage threshold.
+
+To turn it off:
+
+```yaml
+with:
+  disable-telemetry: true
+```
 
 ## Status Badges
 
