@@ -361,28 +361,30 @@ function mergeFileGroup(group: FileCoverage[]): FileCoverage {
     }
   }
 
-  // Parsers differ on how statements map to lines: cobertura/lcov/jacoco/
-  // istanbul emit one "statement" per line entry, but Go counts semantic
-  // blocks where one block can span many lines. To stay correct for both:
+  // Parsers differ on how statements map to lines: cobertura/lcov/jacoco
+  // emit one "statement" per line entry, but istanbul can have several
+  // statements on one line, clover lists method entries as lines, and Go
+  // counts blocks that span many lines. So:
   //
-  //   - `statements` uses max() across reports (same file ⇒ same count).
-  //   - When statements align 1:1 with lines, derive `coveredStatements`
-  //     from the merged line union exactly.
-  //   - Otherwise, approximate the union by summing per-report covered
-  //     counts and clamping to `statements`. This is more accurate than
-  //     max() when reports exercise different blocks (the common case
-  //     for Go, where different suites cover different paths), at the
-  //     cost of overestimating when reports cover overlapping blocks.
-  //     Exact reconstruction would require preserving block structure
-  //     through FileCoverage.
-  const statements = Math.max(...group.map((f) => f.statements));
+  //   - When statements align 1:1 with lines in every report, both counts
+  //     come from the merged line union exactly.
+  //   - Otherwise, the statement count uses max() across reports (same
+  //     file ⇒ same count), and the covered count is estimated from the
+  //     covered share of the merged lines. The estimate is kept between
+  //     the best single report (the union covers at least that much) and
+  //     the sum of all reports (it can't cover more). Exact merging would
+  //     need statement or block identity in FileCoverage.
+  const unionLines = lineMap.size;
+  const unionCoveredLines = [...lineMap.values()].filter(
+    (l) => l.count > 0,
+  ).length;
   const lineAligned = group.every((f) => f.statements === f.lines.length);
+  const statements = lineAligned
+    ? unionLines
+    : Math.max(...group.map((f) => f.statements));
   const coveredStatements = lineAligned
-    ? [...lineMap.values()].filter((l) => l.count > 0).length
-    : Math.min(
-        statements,
-        group.reduce((s, f) => s + f.coveredStatements, 0),
-      );
+    ? unionCoveredLines
+    : estimateUnionCovered(group, statements, unionCoveredLines, unionLines);
 
   // LineCoverage doesn't carry per-branch hit state, so we can't reliably
   // union branch hits across reports. Same file ⇒ same branch count across
@@ -402,6 +404,24 @@ function mergeFileGroup(group: FileCoverage[]): FileCoverage {
     methods,
     coveredMethods,
   });
+}
+
+function estimateUnionCovered(
+  group: FileCoverage[],
+  statements: number,
+  unionCoveredLines: number,
+  unionLines: number,
+): number {
+  const lower = Math.max(...group.map((f) => f.coveredStatements));
+  const upper = Math.min(
+    statements,
+    group.reduce((sum, f) => sum + f.coveredStatements, 0),
+  );
+  if (unionLines === 0) {
+    return lower;
+  }
+  const estimate = Math.round((statements * unionCoveredLines) / unionLines);
+  return Math.min(upper, Math.max(lower, estimate));
 }
 
 interface MergedFileMetrics {

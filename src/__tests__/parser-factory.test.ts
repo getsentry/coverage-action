@@ -375,5 +375,77 @@ github.com/x/p/f.go:5.1,7.2 2 1
       expect(aggregated.coveredStatements).toBe(4);
       expect(aggregated.lineRate).toBe(100);
     });
+
+    it("should not overstate Istanbul coverage when reports overlap", async () => {
+      // Two statements per line, so statements don't line up 1:1 with
+      // lines. A hits lines 1-2, B hits lines 2-3: the union covers 3 of
+      // 4 lines, so 6 of 8 statements, not the 8 a plain sum gives.
+      const istanbulReport = (hitLines: number[]) => {
+        const statementMap: Record<string, object> = {};
+        const s: Record<string, number> = {};
+        for (let line = 1; line <= 4; line++) {
+          for (const half of [0, 1]) {
+            const id = String((line - 1) * 2 + half);
+            statementMap[id] = {
+              start: { line, column: half * 10 },
+              end: { line, column: half * 10 + 5 },
+            };
+            s[id] = hitLines.includes(line) ? 1 : 0;
+          }
+        }
+        return JSON.stringify({
+          "/src/a.ts": {
+            path: "/src/a.ts",
+            statementMap,
+            fnMap: {},
+            branchMap: {},
+            s,
+            f: {},
+            b: {},
+          },
+        });
+      };
+
+      const a = await CoverageParserFactory.parseContent(
+        istanbulReport([1, 2]),
+      );
+      const b = await CoverageParserFactory.parseContent(
+        istanbulReport([2, 3]),
+      );
+
+      const overlapping = CoverageParserFactory.aggregateResults([a, b]);
+      expect(overlapping.totalStatements).toBe(8);
+      expect(overlapping.coveredStatements).toBe(6);
+      expect(overlapping.lineRate).toBe(75);
+
+      // The same report twice must not change the result.
+      const duplicate = CoverageParserFactory.aggregateResults([a, a]);
+      expect(duplicate.coveredStatements).toBe(4);
+      expect(duplicate.lineRate).toBe(50);
+    });
+
+    it("should count every line when reports list different lines", async () => {
+      // A lists lines 1-2, B lists lines 3-4, all hit. The file has 4
+      // statements, so the rate is 100%, not 4 of 2.
+      const report = (lines: number[]) => `<?xml version="1.0"?>
+<coverage line-rate="1">
+  <packages><package name="p"><classes>
+    <class filename="src/split.py">
+      <lines>
+${lines.map((n) => `        <line number="${n}" hits="1"/>`).join("\n")}
+      </lines>
+    </class>
+  </classes></package></packages>
+</coverage>`;
+
+      const a = await CoverageParserFactory.parseContent(report([1, 2]));
+      const b = await CoverageParserFactory.parseContent(report([3, 4]));
+      const aggregated = CoverageParserFactory.aggregateResults([a, b]);
+
+      expect(aggregated.totalStatements).toBe(4);
+      expect(aggregated.coveredStatements).toBe(4);
+      expect(aggregated.lineRate).toBe(100);
+      expect(aggregated.files[0].lineRate).toBe(100);
+    });
   });
 });
