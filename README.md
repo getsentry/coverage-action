@@ -312,6 +312,7 @@ The action searches for coverage files using:
 Multiple coverage files are parsed and aggregated:
 - Supports mixing formats (e.g., frontend LCOV + backend Cobertura)
 - Calculates unified line, branch, and method coverage
+- Merges reports that cover the same file, so a line hit in any report counts as covered and the file is counted once. Files are matched by the path in the report, so make sure every report uses paths relative to the repo root. If two packages both report `src/index.ts` relative to their own folder, they're treated as the same file.
 
 ### 3. Artifact Storage
 
