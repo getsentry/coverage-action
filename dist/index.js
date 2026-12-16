@@ -52988,11 +52988,11 @@ function mergeFileGroup(group) {
     //   - When statements align 1:1 with lines in every report, both counts
     //     come from the merged line union exactly.
     //   - Otherwise, the statement count uses max() across reports (same
-    //     file ⇒ same count), and the covered count is estimated from the
-    //     covered share of the merged lines. The estimate is kept between
-    //     the best single report (the union covers at least that much) and
-    //     the sum of all reports (it can't cover more). Exact merging would
-    //     need statement or block identity in FileCoverage.
+    //     file ⇒ same count), and the covered count starts from the best
+    //     single report. Lines that only other reports cover add that
+    //     report's average statements per uncovered line. The result is kept
+    //     at or below the sum of all reports. Exact merging would need
+    //     statement or block identity in FileCoverage.
     const unionLines = lineMap.size;
     const unionCoveredLines = [...lineMap.values()].filter((l) => l.count > 0).length;
     const lineAligned = group.every((f) => f.statements === f.lines.length);
@@ -53019,13 +53019,17 @@ function mergeFileGroup(group) {
     });
 }
 function estimateUnionCovered(group, statements, unionCoveredLines, unionLines) {
-    const lower = Math.max(...group.map((f) => f.coveredStatements));
-    const upper = Math.min(statements, group.reduce((sum, f) => sum + f.coveredStatements, 0));
-    if (unionLines === 0) {
-        return lower;
+    const best = group.reduce((a, b) => b.coveredStatements > a.coveredStatements ? b : a);
+    const bestCoveredLines = best.lines.filter((l) => l.count > 0).length;
+    const extraLines = unionCoveredLines - bestCoveredLines;
+    const openLines = unionLines - bestCoveredLines;
+    if (extraLines <= 0 || openLines <= 0) {
+        return best.coveredStatements;
     }
-    const estimate = Math.round((statements * unionCoveredLines) / unionLines);
-    return Math.min(upper, Math.max(lower, estimate));
+    const perOpenLine = (statements - best.coveredStatements) / openLines;
+    const estimate = Math.round(best.coveredStatements + extraLines * perOpenLine);
+    const sum = group.reduce((total, f) => total + f.coveredStatements, 0);
+    return Math.min(statements, sum, estimate);
 }
 /**
  * Assemble the final FileCoverage from a pre-populated lineMap and the

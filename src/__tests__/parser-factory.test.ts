@@ -424,6 +424,39 @@ github.com/x/p/f.go:5.1,7.2 2 1
       expect(duplicate.lineRate).toBe(50);
     });
 
+    it("should not inflate a duplicate Istanbul report with uneven lines", async () => {
+      // Line 1 has 5 statements, lines 2-4 have 1 each. Only lines 2-4 are
+      // hit, so 3 of 8 statements. Uploading it twice must stay 3 of 8.
+      const statementMap: Record<string, object> = {};
+      const s: Record<string, number> = {};
+      const lineOf = [1, 1, 1, 1, 1, 2, 3, 4];
+      lineOf.forEach((line, i) => {
+        statementMap[String(i)] = {
+          start: { line, column: i },
+          end: { line, column: i + 1 },
+        };
+        s[String(i)] = line === 1 ? 0 : 1;
+      });
+      const report = JSON.stringify({
+        "/src/b.ts": {
+          path: "/src/b.ts",
+          statementMap,
+          fnMap: {},
+          branchMap: {},
+          s,
+          f: {},
+          b: {},
+        },
+      });
+
+      const a = await CoverageParserFactory.parseContent(report);
+      const aggregated = CoverageParserFactory.aggregateResults([a, a]);
+
+      expect(aggregated.totalStatements).toBe(8);
+      expect(aggregated.coveredStatements).toBe(3);
+      expect(aggregated.lineRate).toBe(37.5);
+    });
+
     it("should count every line when reports list different lines", async () => {
       // A lists lines 1-2, B lists lines 3-4, all hit. The file has 4
       // statements, so the rate is 100%, not 4 of 2.
