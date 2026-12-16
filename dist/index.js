@@ -53045,12 +53045,18 @@ function finalizeMergedFile(group, lineMap, metrics) {
     const missingLines = mergedLines
         .filter((l) => l.count === 0)
         .map((l) => l.lineNumber);
-    // A partial line remains partial only if it still has hits after merge;
-    // lines that ended up fully missed are no longer partial.
+    // A line stays partial only if some report marks it partial and no
+    // report covers it fully (hit and not marked partial).
+    const fullyCovered = new Set(group.flatMap((f) => {
+        const partial = new Set(f.partialLines ?? []);
+        return f.lines
+            .filter((l) => l.count > 0 && !partial.has(l.lineNumber))
+            .map((l) => l.lineNumber);
+    }));
     const partialLines = [
         ...new Set(group.flatMap((f) => f.partialLines ?? [])),
     ]
-        .filter((ln) => (lineMap.get(ln)?.count ?? 0) > 0)
+        .filter((ln) => !fullyCovered.has(ln))
         .sort((a, b) => a - b);
     return {
         name: group[0].name,

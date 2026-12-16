@@ -348,6 +348,36 @@ github.com/user/project/file.go:1.1,3.2 1 1
       expect(aggregated.lineRate).toBe(60);
     });
 
+    it("should drop a partial mark when another report covers the line fully", async () => {
+      const report = (coverage: string) => `<?xml version="1.0"?>
+<coverage line-rate="1">
+  <packages><package name="p"><classes>
+    <class filename="src/branch.py">
+      <lines>
+        <line number="1" hits="1" branch="true" condition-coverage="${coverage}"/>
+      </lines>
+    </class>
+  </classes></package></packages>
+</coverage>`;
+
+      const partial = await CoverageParserFactory.parseContent(
+        report("50% (1/2)"),
+      );
+      const full = await CoverageParserFactory.parseContent(
+        report("100% (2/2)"),
+      );
+
+      const merged = CoverageParserFactory.aggregateResults([partial, full]);
+      expect(merged.files[0].partialLines).toEqual([]);
+      expect(merged.coveredConditionals).toBe(2);
+
+      const bothPartial = CoverageParserFactory.aggregateResults([
+        partial,
+        partial,
+      ]);
+      expect(bothPartial.files[0].partialLines).toEqual([1]);
+    });
+
     it("should union repeated LCOV records for one file", async () => {
       // Two records for the same file in one report, each hitting a
       // different line. Both lines are hit, so 2 of 2, not 2 of 4.
