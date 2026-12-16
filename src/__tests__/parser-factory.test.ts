@@ -266,6 +266,30 @@ github.com/user/project/file.go:1.1,3.2 1 1
       expect(aggregated.files).toHaveLength(0);
     });
 
+    it("should keep report totals for files the file list leaves out", async () => {
+      // The clover parser only lists files directly under <project>, so
+      // files inside <package> are missing from the list. The project
+      // totals still count them.
+      const clover = `<?xml version="1.0"?>
+<coverage generated="1" clover="4.4.1">
+  <project timestamp="1">
+    <metrics statements="10" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+    <package name="src">
+      <file name="a.js" path="/repo/src/a.js">
+        <metrics statements="10" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+    </package>
+  </project>
+</coverage>`;
+
+      const result = await CoverageParserFactory.parseContent(clover);
+      const aggregated = CoverageParserFactory.aggregateResults([result]);
+
+      expect(aggregated.totalStatements).toBe(10);
+      expect(aggregated.coveredStatements).toBe(7);
+      expect(aggregated.lineRate).toBe(70);
+    });
+
     it("should merge same file across reports with union of line hits", async () => {
       // Multiple reports covering the same file. Lines 1,2 hit by report
       // A, lines 2,3 hit by report B. Union should report 3/4 covered,

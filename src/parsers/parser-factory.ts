@@ -174,16 +174,37 @@ export const CoverageParserFactory = {
    * semantics: per-line hit counts are combined via max(), so a line hit
    * by any report counts as covered. Without this, overlapping files
    * would be double-counted in the denominator, deflating the rate.
+   *
+   * Project totals start from each report's own totals, which can include
+   * code the file list leaves out (e.g., clover files nested in packages,
+   * or jacoco classes without a source file). Only the change from merging
+   * files is applied on top, so files that weren't merged keep the
+   * report's numbers.
    */
   aggregateResults(results: CoverageResults[]): AggregatedCoverageResults {
     const mergedFiles = mergeFilesByPath(results);
+    const reportTotals = sumMetrics(results.map((r) => r.metrics));
+    const mergeChange = subtractMetrics(
+      sumMetrics(mergedFiles),
+      sumMetrics(results.flatMap((r) => r.files)),
+    );
 
-    let totalStatements = 0;
-    let coveredStatements = 0;
-    let totalConditionals = 0;
-    let coveredConditionals = 0;
-    let totalMethods = 0;
-    let coveredMethods = 0;
+    const totalStatements = reportTotals.statements + mergeChange.statements;
+    const coveredStatements = clamp(
+      reportTotals.coveredStatements + mergeChange.coveredStatements,
+      totalStatements,
+    );
+    const totalConditionals =
+      reportTotals.conditionals + mergeChange.conditionals;
+    const coveredConditionals = clamp(
+      reportTotals.coveredConditionals + mergeChange.coveredConditionals,
+      totalConditionals,
+    );
+    const totalMethods = reportTotals.methods + mergeChange.methods;
+    const coveredMethods = clamp(
+      reportTotals.coveredMethods + mergeChange.coveredMethods,
+      totalMethods,
+    );
 
     // Detailed metrics for reporting
     let totalHits = 0;
@@ -193,13 +214,6 @@ export const CoverageParserFactory = {
     let totalLines = 0;
 
     for (const file of mergedFiles) {
-      totalStatements += file.statements;
-      coveredStatements += file.coveredStatements;
-      totalConditionals += file.conditionals;
-      coveredConditionals += file.coveredConditionals;
-      totalMethods += file.methods;
-      coveredMethods += file.coveredMethods;
-
       for (const line of file.lines) {
         totalLines++;
         if (line.count > 0) {
@@ -249,6 +263,51 @@ export const CoverageParserFactory = {
     };
   },
 };
+
+type Totals = Pick<
+  FileCoverage,
+  | "statements"
+  | "coveredStatements"
+  | "conditionals"
+  | "coveredConditionals"
+  | "methods"
+  | "coveredMethods"
+>;
+
+function sumMetrics(items: Totals[]): Totals {
+  const total: Totals = {
+    statements: 0,
+    coveredStatements: 0,
+    conditionals: 0,
+    coveredConditionals: 0,
+    methods: 0,
+    coveredMethods: 0,
+  };
+  for (const item of items) {
+    total.statements += item.statements;
+    total.coveredStatements += item.coveredStatements;
+    total.conditionals += item.conditionals;
+    total.coveredConditionals += item.coveredConditionals;
+    total.methods += item.methods;
+    total.coveredMethods += item.coveredMethods;
+  }
+  return total;
+}
+
+function subtractMetrics(a: Totals, b: Totals): Totals {
+  return {
+    statements: a.statements - b.statements,
+    coveredStatements: a.coveredStatements - b.coveredStatements,
+    conditionals: a.conditionals - b.conditionals,
+    coveredConditionals: a.coveredConditionals - b.coveredConditionals,
+    methods: a.methods - b.methods,
+    coveredMethods: a.coveredMethods - b.coveredMethods,
+  };
+}
+
+function clamp(covered: number, total: number): number {
+  return Math.min(Math.max(covered, 0), Math.max(total, 0));
+}
 
 /**
  * Merge FileCoverage entries that share a path in two phases:
