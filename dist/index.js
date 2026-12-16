@@ -53021,8 +53021,8 @@ function mergeFileGroup(group) {
     // statements on one line, clover lists method entries as lines, and Go
     // counts blocks that span many lines. So:
     //
-    //   - When statements align 1:1 with lines in every report, both counts
-    //     come from the merged line union exactly.
+    //   - When statements align 1:1 with lines in every report (same total
+    //     and same covered count), both counts come from the merged lines.
     //   - Otherwise, the statement count uses max() across reports (same
     //     file ⇒ same count), and the covered count starts from the best
     //     single report. Lines that only other reports cover add that
@@ -53031,7 +53031,10 @@ function mergeFileGroup(group) {
     //     statement or block identity in FileCoverage.
     const unionLines = lineMap.size;
     const unionCoveredLines = [...lineMap.values()].filter((l) => l.count > 0).length;
-    const lineAligned = group.every((f) => f.statements === f.lines.length);
+    // Equal totals alone can be a coincidence (a Go file with 3 statements
+    // over 3 lines, spread unevenly), so the covered counts must match too.
+    const lineAligned = group.every((f) => f.statements === f.lines.length &&
+        f.coveredStatements === f.lines.filter((l) => l.count > 0).length);
     const statements = lineAligned
         ? unionLines
         : Math.max(...group.map((f) => f.statements));

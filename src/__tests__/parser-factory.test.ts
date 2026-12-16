@@ -457,6 +457,21 @@ github.com/x/p/f.go:5.1,7.2 2 1
       expect(aggregated.lineRate).toBe(100);
     });
 
+    it("should not treat Go as line-aligned when counts match by chance", async () => {
+      // 3 statements over 3 lines, but 2 of them sit on the covered line 1.
+      // The same report twice must stay 2 of 3, not 1 of 3.
+      const report = `mode: set
+github.com/x/p/f.go:1.1,1.10 2 1
+github.com/x/p/f.go:2.1,3.10 1 0
+`;
+
+      const a = await CoverageParserFactory.parseContent(report);
+      const aggregated = CoverageParserFactory.aggregateResults([a, a]);
+
+      expect(aggregated.totalStatements).toBe(3);
+      expect(aggregated.coveredStatements).toBe(2);
+    });
+
     it("should not overstate Istanbul coverage when reports overlap", async () => {
       // Two statements per line, so statements don't line up 1:1 with
       // lines. A hits lines 1-2, B hits lines 2-3: the union covers 3 of
