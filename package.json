@@ -39,6 +39,7 @@
     "@sentry/node": "^11.27.0",
     "fast-xml-parser": "^5.12.1",
     "js-yaml": "^4.3.2",
+    "minimatch": "^10.2.6",
     "parse-diff": "^0.11.1",
     "xml2js": "^0.6.2"
   },

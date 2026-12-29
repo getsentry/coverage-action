@@ -47,6 +47,9 @@ importers:
       js-yaml:
         specifier: ^4.3.2
         version: 4.3.2
+      minimatch:
+        specifier: ^10.2.6
+        version: 10.2.6
       parse-diff:
         specifier: ^0.11.1
         version: 0.11.1
