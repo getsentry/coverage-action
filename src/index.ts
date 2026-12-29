@@ -820,6 +820,11 @@ async function processCoverage(
   if (ignoredPaths.size > 0) {
     core.info(`Ignored ${ignoredPaths.size} source file(s)`);
     verboseLog(`Ignored: ${[...ignoredPaths].join(", ")}`, verbose);
+  } else if (config.ignore.length > 0 && reportedPaths.size > 0) {
+    const [samplePath] = reportedPaths;
+    core.warning(
+      `No source file matches the ignore patterns. They must match the paths in the coverage report, for example: ${samplePath}`,
+    );
   }
 
   // Aggregate results
@@ -829,7 +834,11 @@ async function processCoverage(
   );
 
   if (ignoredPaths.size > 0 && aggregatedResults.totalStatements === 0) {
-    core.warning("No coverage left: every source file is ignored");
+    const message = "No coverage left: every source file is ignored";
+    if (failCiIfError) {
+      throw new Error(message);
+    }
+    core.warning(message);
     setNoCoverageOutputs();
     return null;
   }
