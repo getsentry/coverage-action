@@ -56,8 +56,8 @@ describe("ignore in the config file", () => {
     workspace = fs.mkdtempSync(path.join(os.tmpdir(), "coverage-ignore-"));
     vi.stubEnv("GITHUB_WORKSPACE", workspace);
     vi.stubEnv("GITHUB_OUTPUT", "");
-    vi.stubEnv("GITHUB_STEP_SUMMARY", path.join(workspace, "summary.md"));
-    write("summary.md", "");
+    // why: @actions/core keeps the first path, so it must outlive the workspace
+    vi.stubEnv("GITHUB_STEP_SUMMARY", os.devNull);
     vi.resetModules();
     vi.resetAllMocks();
     vi.spyOn(process.stdout, "write").mockReturnValue(true);
@@ -97,6 +97,10 @@ describe("ignore in the config file", () => {
     await import("../index.js");
     // The action flushes telemetry as its very last step
     await vi.waitFor(() => expect(mocks.flushTelemetry).toHaveBeenCalled());
+  }
+
+  function actionOutput(): string {
+    return vi.mocked(process.stdout.write).mock.calls.join("");
   }
 
   function reportedCoverage(): AggregatedCoverageResults {
@@ -160,5 +164,37 @@ describe("ignore in the config file", () => {
 
     expect(mocks.uploadCoverageResults).not.toHaveBeenCalled();
     expect(mocks.createCommitStatus).not.toHaveBeenCalled();
+  });
+
+  it("fails when every file is ignored and fail-ci-if-error is on", async () => {
+    write("lcov.info", LCOV);
+    write(".github/coverage.yml", 'ignore:\n  - "src/**"\n');
+
+    await runAction({
+      files: path.join(workspace, "lcov.info"),
+      "fail-ci-if-error": "true",
+    });
+    const { exitCode } = process;
+    // why: the test runner would exit with the action's code
+    process.exitCode = undefined;
+
+    expect(exitCode).toBe(1);
+    expect(actionOutput()).toContain(
+      "::error::Action failed: No coverage left: every source file is ignored",
+    );
+  });
+
+  it.each([
+    ["warns when no source file matches", "packages/x/src/gen/**", true],
+    ["doesn't warn when a source file matches", "src/gen/**", false],
+  ])("%s", async (_name, pattern, expected) => {
+    write("lcov.info", LCOV);
+    write(".github/coverage.yml", `ignore:\n  - "${pattern}"\n`);
+
+    await runAction({ files: path.join(workspace, "lcov.info") });
+
+    const warning = /::warning::.*ignore.*src\/a\.ts/;
+    expect(warning.test(actionOutput())).toBe(expected);
+    expect(actionOutput()).not.toContain("::error::");
   });
 });
