@@ -135,6 +135,16 @@ export class ConfigLoader {
   }
 
   /**
+   * Codecov documents `ignore` as a top-level key and also accepts it under
+   * `coverage`, so combine both.
+   */
+  private normalizeIgnore(...values: unknown[]): string[] {
+    return values
+      .flat()
+      .filter((value): value is string => typeof value === "string");
+  }
+
+  /**
    * Normalize configuration with defaults
    */
   private normalizeFullConfig(config: CodecovConfig): NormalizedConfig {
@@ -161,7 +171,7 @@ export class ConfigLoader {
           enabled: patch.enabled ?? true,
         },
       },
-      ignore: coverage.ignore || [],
+      ignore: this.normalizeIgnore(config.ignore, coverage.ignore),
       comment: this.normalizeComment(config.comment),
       config: {
         files: this.parseFilesMode(config.config?.files),
