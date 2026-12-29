@@ -62,7 +62,7 @@ jobs:
 |-------|-------------|----------|---------|
 | `files` | Comma-separated list of coverage files | No | — |
 | `directory` | Folder to search for coverage files | No | `.` |
-| `exclude` | Comma-separated patterns to exclude | No | — |
+| `exclude` | Comma-separated patterns to exclude from the search for coverage reports | No | — |
 | `coverage-format` | Format hint: `auto`, `clover`, `cobertura`, `jacoco`, `lcov`, `istanbul`, `go`, `codecov` | No | `auto` |
 | `disable-search` | Disable auto-search, use only explicit `files` | No | `false` |
 
@@ -465,7 +465,7 @@ coverage:
       target: 90        # Target coverage for changed lines
       informational: false
   ignore:
-    - "**/*.test.ts"    # Patterns to exclude from coverage
+    - "**/*.test.ts"    # Patterns for source files to exclude from coverage
     - "**/fixtures/**"
 
 # Enable PR comments from config (alternative to post-pr-comment input)
@@ -483,7 +483,7 @@ config:
 | `status.project.informational` | When `true`, status check reports but never fails the build (advisory mode) |
 | `status.patch.target` | Target coverage % for changed lines |
 | `status.patch.informational` | When `true`, patch status check is advisory-only |
-| `ignore` | Glob patterns to exclude from coverage calculations |
+| `ignore` | Glob patterns for source files to exclude from coverage, relative to the repository root. To skip coverage reports, use the `exclude` input |
 | `comment` | Enable PR comments. Set to `true` or `false` |
 | `config.files` | Control file table scope in reports (Job Summary + PR comments). Values: `all` (default), `changed`, `none` |
 
