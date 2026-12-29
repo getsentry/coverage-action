@@ -11,6 +11,7 @@ import { JUnitParser } from "./parsers/junit-parser.js";
 import {
   type CoverageFormat,
   CoverageParserFactory,
+  getReportedPath,
 } from "./parsers/parser-factory.js";
 import { StatusReporter } from "./reporters/status-check.js";
 import type { NormalizedConfig } from "./types/config.js";
@@ -21,6 +22,7 @@ import { TestResultsComparator } from "./utils/comparison.js";
 import { CoverageComparator } from "./utils/coverage-comparison.js";
 import { FileFinder } from "./utils/file-finder.js";
 import { GitHubClient } from "./utils/github-client.js";
+import { createIgnoreMatcher } from "./utils/ignore-matcher.js";
 import {
   captureError,
   flushTelemetry,
@@ -34,6 +36,7 @@ interface CoverageConfig {
   files: string[];
   directory: string;
   exclude: string[];
+  ignore: string[];
   format: CoverageFormat | "auto";
   disableSearch: boolean;
   failCiIfError: boolean;
@@ -74,7 +77,7 @@ async function getCoverageConfig(): Promise<CoverageConfig> {
   // Get directory
   const directory = core.getInput("directory") || ".";
 
-  // Get exclude patterns (comma-separated) and merge with YAML ignore
+  // Get exclude patterns (comma-separated) for the report search
   const excludeInput = core.getInput("exclude");
   const exclude = excludeInput
     ? excludeInput
@@ -82,11 +85,6 @@ async function getCoverageConfig(): Promise<CoverageConfig> {
         .map((e) => e.trim())
         .filter(Boolean)
     : [];
-
-  // Merge YAML ignore patterns
-  if (yamlConfig.ignore && yamlConfig.ignore.length > 0) {
-    exclude.push(...yamlConfig.ignore);
-  }
 
   // Get format
   const formatInput = core.getInput("coverage-format") || "auto";
@@ -149,6 +147,7 @@ async function getCoverageConfig(): Promise<CoverageConfig> {
     files,
     directory,
     exclude,
+    ignore: yamlConfig.ignore,
     format,
     disableSearch,
     failCiIfError,
@@ -257,8 +256,13 @@ async function run() {
       coverageConfig.targetPatch ?? coverageConfig.status?.patch.target ?? 80;
 
     if (enableCoverage) {
+      const isIgnored = createIgnoreMatcher(
+        coverageConfig.ignore,
+        process.env.GITHUB_WORKSPACE || process.cwd(),
+      );
       aggregatedCoverageResults = await processCoverage(
         coverageConfig,
+        isIgnored,
         artifactManager,
         currentBranch,
         baseBranch,
@@ -278,6 +282,7 @@ async function run() {
             patchCoverage = PatchAnalyzer.analyzePatchCoverage(
               diffContent,
               aggregatedCoverageResults,
+              isIgnored,
             );
 
             // Set patch coverage output
@@ -679,10 +684,21 @@ async function findCoverageFiles(config: CoverageConfig): Promise<string[]> {
 }
 
 /**
+ * Set the outputs for a run without coverage results
+ */
+function setNoCoverageOutputs(): void {
+  core.setOutput("line-coverage", "0");
+  core.setOutput("branch-coverage", "0");
+  core.setOutput("coverage-change", "0");
+  core.setOutput("coverage-format", "none");
+}
+
+/**
  * Process coverage results with multi-format support
  */
 async function processCoverage(
   config: CoverageConfig,
+  isIgnored: (filePath: string) => boolean,
   artifactManager: ArtifactManager,
   currentBranch: string,
   baseBranch: string,
@@ -721,11 +737,7 @@ async function processCoverage(
         )}`,
       );
     }
-    // Set default outputs for no reports case
-    core.setOutput("line-coverage", "0");
-    core.setOutput("branch-coverage", "0");
-    core.setOutput("coverage-change", "0");
-    core.setOutput("coverage-format", "none");
+    setNoCoverageOutputs();
     return null;
   }
 
@@ -800,8 +812,36 @@ async function processCoverage(
     return null;
   }
 
+  // Find the source files to leave out
+  const reportedPaths = new Set(
+    allResults.flatMap((r) => r.files.map(getReportedPath)),
+  );
+  const ignoredPaths = new Set([...reportedPaths].filter(isIgnored));
+  if (ignoredPaths.size > 0) {
+    core.info(`Ignored ${ignoredPaths.size} source file(s)`);
+    verboseLog(`Ignored: ${[...ignoredPaths].join(", ")}`, verbose);
+  } else if (config.ignore.length > 0 && reportedPaths.size > 0) {
+    const [samplePath] = reportedPaths;
+    core.warning(
+      `No source file matches the ignore patterns. They must match the paths in the coverage report, for example: ${samplePath}`,
+    );
+  }
+
   // Aggregate results
-  const aggregatedResults = CoverageParserFactory.aggregateResults(allResults);
+  const aggregatedResults = CoverageParserFactory.aggregateResults(
+    allResults,
+    ignoredPaths,
+  );
+
+  if (ignoredPaths.size > 0 && aggregatedResults.totalStatements === 0) {
+    const message = "No coverage left: every source file is ignored";
+    if (failCiIfError) {
+      throw new Error(message);
+    }
+    core.warning(message);
+    setNoCoverageOutputs();
+    return null;
+  }
 
   // Add flags and name metadata to the results
   if (flags.length > 0) {

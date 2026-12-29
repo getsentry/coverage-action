@@ -26,8 +26,9 @@ export interface CodecovConfig {
       project?: CoverageStatusConfig | { default?: CoverageStatusConfig };
       patch?: CoverageStatusConfig | { default?: CoverageStatusConfig };
     };
-    ignore?: string[];
+    ignore?: string[] | string;
   };
+  ignore?: string[] | string;
   comment?: boolean;
   config?: {
     files?: CommentFilesMode | string;

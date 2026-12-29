@@ -114,10 +114,14 @@ function findCoverageFile(
 export const PatchAnalyzer = {
   /**
    * Calculate patch coverage by intersecting coverage results with git diff
+   *
+   * @param isIgnored Tells which changed files to skip. They have no coverage
+   *   data, so the suffix match could pick another file's data for them.
    */
   analyzePatchCoverage(
     diffContent: string,
     coverageResults: AggregatedCoverageResults,
+    isIgnored: (filePath: string) => boolean = () => false,
   ): PatchCoverageResults {
     const diffFiles = parseDiff(diffContent);
     const fileBreakdown: PatchFileCoverage[] = [];
@@ -138,6 +142,9 @@ export const PatchAnalyzer = {
     for (const diffFile of diffFiles) {
       // Skip files that were deleted or have no changes
       if (diffFile.deleted || !diffFile.to) {
+        continue;
+      }
+      if (isIgnored(diffFile.to)) {
         continue;
       }
       changedFiles.add(diffFile.to);

@@ -118,7 +118,7 @@ export const CoverageParserFactory = {
    */
   async parseFile(
     filePath: string,
-    format?: CoverageFormat | "auto"
+    format?: CoverageFormat | "auto",
   ): Promise<CoverageResults> {
     const content = await fs.readFile(filePath, "utf-8");
     return CoverageParserFactory.parseContent(content, filePath, format);
@@ -134,7 +134,7 @@ export const CoverageParserFactory = {
   async parseContent(
     content: string,
     filePath?: string,
-    format?: CoverageFormat | "auto"
+    format?: CoverageFormat | "auto",
   ): Promise<CoverageResults> {
     let parser: ICoverageParser | null = null;
 
@@ -152,8 +152,8 @@ export const CoverageParserFactory = {
         `Unable to detect coverage format${hint}. ` +
           "Please specify format explicitly or ensure the file is in a supported format. " +
           `Supported formats: ${CoverageParserFactory.getSupportedFormats().join(
-            ", "
-          )}`
+            ", ",
+          )}`,
       );
     }
 
@@ -178,11 +178,21 @@ export const CoverageParserFactory = {
    * Project totals start from each report's own totals, which can include
    * code the file list leaves out (e.g., clover files nested in packages,
    * or jacoco classes without a source file). Only the change from merging
-   * files is applied on top, so files that weren't merged keep the
+   * and ignoring files is applied on top, so files that weren't merged keep the
    * report's numbers.
+   *
+   * @param ignoredPaths Reported file paths to leave out of the files and totals
    */
-  aggregateResults(results: CoverageResults[]): AggregatedCoverageResults {
-    const mergedFiles = mergeFilesByPath(results);
+  aggregateResults(
+    results: CoverageResults[],
+    ignoredPaths: ReadonlySet<string> = new Set(),
+  ): AggregatedCoverageResults {
+    const mergedFiles = mergeFilesByPath(
+      results.map((r) => ({
+        ...r,
+        files: r.files.filter((f) => !ignoredPaths.has(getReportedPath(f))),
+      })),
+    );
     const reportTotals = sumMetrics(results.map((r) => r.metrics));
     const mergeChange = subtractMetrics(
       sumMetrics(mergedFiles),
@@ -233,13 +243,13 @@ export const CoverageParserFactory = {
     const lineRate =
       totalStatements > 0
         ? Number.parseFloat(
-            ((coveredStatements / totalStatements) * 100).toFixed(2)
+            ((coveredStatements / totalStatements) * 100).toFixed(2),
           )
         : 0;
     const branchRate =
       totalConditionals > 0
         ? Number.parseFloat(
-            ((coveredConditionals / totalConditionals) * 100).toFixed(2)
+            ((coveredConditionals / totalConditionals) * 100).toFixed(2),
           )
         : 0;
 
@@ -263,6 +273,11 @@ export const CoverageParserFactory = {
     };
   },
 };
+
+/** Some reports (e.g., PHPUnit's clover) only fill in the file name. */
+export function getReportedPath(file: FileCoverage): string {
+  return file.path || file.name;
+}
 
 type Totals = Pick<
   FileCoverage,
@@ -336,7 +351,7 @@ function groupByPath(
 ): FileCoverage[] {
   const byPath = new Map<string, FileCoverage[]>();
   for (const file of files) {
-    const key = file.path || file.name;
+    const key = getReportedPath(file);
     const group = byPath.get(key);
     if (group) {
       group.push(file);
@@ -534,9 +549,7 @@ function finalizeMergedFile(
         .map((l) => l.lineNumber);
     }),
   );
-  const partialLines = [
-    ...new Set(group.flatMap((f) => f.partialLines ?? [])),
-  ]
+  const partialLines = [...new Set(group.flatMap((f) => f.partialLines ?? []))]
     .filter((ln) => !fullyCovered.has(ln))
     .sort((a, b) => a - b);
 

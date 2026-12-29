@@ -33469,8 +33469,11 @@ function findCoverageFile(diffPath, coverageMap, resolvedPaths) {
 const PatchAnalyzer = {
     /**
      * Calculate patch coverage by intersecting coverage results with git diff
+     *
+     * @param isIgnored Tells which changed files to skip. They have no coverage
+     *   data, so the suffix match could pick another file's data for them.
      */
-    analyzePatchCoverage(diffContent, coverageResults) {
+    analyzePatchCoverage(diffContent, coverageResults, isIgnored = () => false) {
         const diffFiles = parseDiff(diffContent);
         const fileBreakdown = [];
         const changedFiles = new Set();
@@ -33484,6 +33487,9 @@ const PatchAnalyzer = {
         for (const diffFile of diffFiles) {
             // Skip files that were deleted or have no changes
             if (diffFile.deleted || !diffFile.to) {
+                continue;
+            }
+            if (isIgnored(diffFile.to)) {
                 continue;
             }
             changedFiles.add(diffFile.to);
@@ -36823,6 +36829,15 @@ class ConfigLoader {
         return "changed";
     }
     /**
+     * Codecov documents `ignore` as a top-level key and also accepts it under
+     * `coverage`, so combine both.
+     */
+    normalizeIgnore(...values) {
+        return values
+            .flat()
+            .filter((value) => typeof value === "string");
+    }
+    /**
      * Normalize configuration with defaults
      */
     normalizeFullConfig(config) {
@@ -36847,7 +36862,7 @@ class ConfigLoader {
                     enabled: patch.enabled ?? true,
                 },
             },
-            ignore: coverage.ignore || [],
+            ignore: this.normalizeIgnore(config.ignore, coverage.ignore),
             comment: this.normalizeComment(config.comment),
             config: {
                 files: this.parseFilesMode(config.config?.files),
@@ -52824,11 +52839,16 @@ const CoverageParserFactory = {
      * Project totals start from each report's own totals, which can include
      * code the file list leaves out (e.g., clover files nested in packages,
      * or jacoco classes without a source file). Only the change from merging
-     * files is applied on top, so files that weren't merged keep the
+     * and ignoring files is applied on top, so files that weren't merged keep the
      * report's numbers.
+     *
+     * @param ignoredPaths Reported file paths to leave out of the files and totals
      */
-    aggregateResults(results) {
-        const mergedFiles = mergeFilesByPath(results);
+    aggregateResults(results, ignoredPaths = new Set()) {
+        const mergedFiles = mergeFilesByPath(results.map((r) => ({
+            ...r,
+            files: r.files.filter((f) => !ignoredPaths.has(getReportedPath(f))),
+        })));
         const reportTotals = sumMetrics(results.map((r) => r.metrics));
         const mergeChange = subtractMetrics(sumMetrics(mergedFiles), sumMetrics(results.flatMap((r) => r.files)));
         const totalStatements = reportTotals.statements + mergeChange.statements;
@@ -52884,6 +52904,10 @@ const CoverageParserFactory = {
         };
     },
 };
+/** Some reports (e.g., PHPUnit's clover) only fill in the file name. */
+function getReportedPath(file) {
+    return file.path || file.name;
+}
 function sumMetrics(items) {
     const total = {
         statements: 0,
@@ -52937,7 +52961,7 @@ function mergeFilesByPath(results) {
 function groupByPath(files, combine) {
     const byPath = new Map();
     for (const file of files) {
-        const key = file.path || file.name;
+        const key = getReportedPath(file);
         const group = byPath.get(key);
         if (group) {
             group.push(file);
@@ -53090,9 +53114,7 @@ function finalizeMergedFile(group, lineMap, metrics) {
             .filter((l) => l.count > 0 && !partial.has(l.lineNumber))
             .map((l) => l.lineNumber);
     }));
-    const partialLines = [
-        ...new Set(group.flatMap((f) => f.partialLines ?? [])),
-    ]
+    const partialLines = [...new Set(group.flatMap((f) => f.partialLines ?? []))]
         .filter((ln) => !fullyCovered.has(ln))
         .sort((a, b) => a - b);
     return {
@@ -149715,6 +149737,56 @@ class FileFinder {
 }
 
 /**
+ * Create a function that tells whether a source file from a coverage report
+ * matches one of the `ignore` patterns. Patterns are globs relative to the
+ * workspace. A plain path also matches everything inside that folder.
+ */
+function createIgnoreMatcher(patterns, workspace, fileExists = fs$1.existsSync) {
+    const matchers = patterns.flatMap(compilePattern);
+    if (matchers.length === 0)
+        return () => false;
+    return (filePath) => {
+        const candidates = toRepoPaths(filePath, workspace, fileExists);
+        return matchers.some((matcher) => candidates.some((c) => matcher.match(c)));
+    };
+}
+function compilePattern(pattern) {
+    const options = {
+        dot: true,
+        nocomment: true,
+        // why: a negated pattern would otherwise ignore every other file
+        nonegate: true,
+    };
+    const normalized = pattern.replace(/^\.?\//, "").replace(/\/+$/, "");
+    const matcher = new Minimatch(normalized, options);
+    return matcher.hasMagic()
+        ? [matcher]
+        : [matcher, new Minimatch(`${normalized}/**`, options)];
+}
+/**
+ * Reports can hold absolute paths or Go import paths
+ * (github.com/owner/repo/pkg/file.go). Drop leading folders until the rest
+ * is a file in the workspace. Return the reported path too: a generated file
+ * may not be in the checkout, and the search can then find an unrelated file
+ * with the same name.
+ */
+function toRepoPaths(filePath, workspace, fileExists) {
+    const toPosix = (p) => p.replace(/\\/g, "/");
+    const root = `${toPosix(workspace).replace(/\/+$/, "")}/`;
+    const posixPath = toPosix(filePath);
+    const relative = posixPath.startsWith(root)
+        ? posixPath.slice(root.length)
+        : posixPath;
+    const segments = path$3.posix
+        .normalize(relative)
+        .split("/")
+        .filter((segment) => segment && segment !== "..");
+    const suffixes = segments.map((_, i) => segments.slice(i).join("/"));
+    const existing = suffixes.find((suffix) => fileExists(path$3.join(workspace, suffix)));
+    return existing ? [segments.join("/"), existing] : [segments.join("/")];
+}
+
+/**
  * Parse coverage configuration from action inputs and YAML config
  */
 async function getCoverageConfig() {
@@ -149731,7 +149803,7 @@ async function getCoverageConfig() {
         : [];
     // Get directory
     const directory = getInput("directory") || ".";
-    // Get exclude patterns (comma-separated) and merge with YAML ignore
+    // Get exclude patterns (comma-separated) for the report search
     const excludeInput = getInput("exclude");
     const exclude = excludeInput
         ? excludeInput
@@ -149739,10 +149811,6 @@ async function getCoverageConfig() {
             .map((e) => e.trim())
             .filter(Boolean)
         : [];
-    // Merge YAML ignore patterns
-    if (yamlConfig.ignore && yamlConfig.ignore.length > 0) {
-        exclude.push(...yamlConfig.ignore);
-    }
     // Get format
     const formatInput = getInput("coverage-format") || "auto";
     const format = formatInput;
@@ -149793,6 +149861,7 @@ async function getCoverageConfig() {
         files,
         directory,
         exclude,
+        ignore: yamlConfig.ignore,
         format,
         disableSearch,
         failCiIfError,
@@ -149873,7 +149942,8 @@ async function run() {
         let coverageChecksFailed = false;
         const patchTargetForFormatter = coverageConfig.targetPatch ?? coverageConfig.status?.patch.target ?? 80;
         if (enableCoverage) {
-            aggregatedCoverageResults = await processCoverage(coverageConfig, artifactManager, currentBranch, baseBranch, githubClient.getPullRequestCommitRefs());
+            const isIgnored = createIgnoreMatcher(coverageConfig.ignore, process.env.GITHUB_WORKSPACE || process.cwd());
+            aggregatedCoverageResults = await processCoverage(coverageConfig, isIgnored, artifactManager, currentBranch, baseBranch, githubClient.getPullRequestCommitRefs());
             // Run threshold checks if coverage results are available
             if (aggregatedCoverageResults) {
                 // Initialize status reporter
@@ -149883,7 +149953,7 @@ async function run() {
                     try {
                         info("🔍 Calculating patch coverage...");
                         const diffContent = await githubClient.getPrDiff();
-                        patchCoverage = PatchAnalyzer.analyzePatchCoverage(diffContent, aggregatedCoverageResults);
+                        patchCoverage = PatchAnalyzer.analyzePatchCoverage(diffContent, aggregatedCoverageResults, isIgnored);
                         // Set patch coverage output
                         setOutput("patch-coverage", patchCoverage.percentage.toString());
                         // Enrich aggregated results with patch coverage for the formatter
@@ -150167,9 +150237,18 @@ async function findCoverageFiles(config) {
     return foundFiles;
 }
 /**
+ * Set the outputs for a run without coverage results
+ */
+function setNoCoverageOutputs() {
+    setOutput("line-coverage", "0");
+    setOutput("branch-coverage", "0");
+    setOutput("coverage-change", "0");
+    setOutput("coverage-format", "none");
+}
+/**
  * Process coverage results with multi-format support
  */
-async function processCoverage(config, artifactManager, currentBranch, baseBranch, pullRequestCommitRefs) {
+async function processCoverage(config, isIgnored, artifactManager, currentBranch, baseBranch, pullRequestCommitRefs) {
     const { format, failCiIfError, handleNoReportsFound, verbose, flags, name } = config;
     info("🎯 Processing coverage results...");
     if (name) {
@@ -150192,11 +150271,7 @@ async function processCoverage(config, artifactManager, currentBranch, baseBranc
         if (!handleNoReportsFound) {
             warning(`Supported formats: ${CoverageParserFactory.getSupportedFormats().join(", ")}`);
         }
-        // Set default outputs for no reports case
-        setOutput("line-coverage", "0");
-        setOutput("branch-coverage", "0");
-        setOutput("coverage-change", "0");
-        setOutput("coverage-format", "none");
+        setNoCoverageOutputs();
         return null;
     }
     // Validate files exist
@@ -150259,8 +150334,28 @@ async function processCoverage(config, artifactManager, currentBranch, baseBranc
         warning(message);
         return null;
     }
+    // Find the source files to leave out
+    const reportedPaths = new Set(allResults.flatMap((r) => r.files.map(getReportedPath)));
+    const ignoredPaths = new Set([...reportedPaths].filter(isIgnored));
+    if (ignoredPaths.size > 0) {
+        info(`Ignored ${ignoredPaths.size} source file(s)`);
+        verboseLog(`Ignored: ${[...ignoredPaths].join(", ")}`, verbose);
+    }
+    else if (config.ignore.length > 0 && reportedPaths.size > 0) {
+        const [samplePath] = reportedPaths;
+        warning(`No source file matches the ignore patterns. They must match the paths in the coverage report, for example: ${samplePath}`);
+    }
     // Aggregate results
-    const aggregatedResults = CoverageParserFactory.aggregateResults(allResults);
+    const aggregatedResults = CoverageParserFactory.aggregateResults(allResults, ignoredPaths);
+    if (ignoredPaths.size > 0 && aggregatedResults.totalStatements === 0) {
+        const message = "No coverage left: every source file is ignored";
+        if (failCiIfError) {
+            throw new Error(message);
+        }
+        warning(message);
+        setNoCoverageOutputs();
+        return null;
+    }
     // Add flags and name metadata to the results
     if (flags.length > 0) {
         aggregatedResults.flags = flags;

@@ -72,6 +72,26 @@ coverage:
     expect(config.status.patch.target).toBe(80); // Default preserved
   });
 
+  describe("ignore", () => {
+    it.each([
+      ["top-level", 'ignore:\n  - "gen/**"\n', ["gen/**"]],
+      [
+        "top-level and under coverage",
+        'ignore:\n  - "a/**"\ncoverage:\n  ignore:\n    - "b/**"\n',
+        ["a/**", "b/**"],
+      ],
+      ["a single string", 'ignore: "gen/**"\n', ["gen/**"]],
+      ["empty", "ignore:\n", []],
+    ])("should parse ignore: %s", async (_name, yaml, expected) => {
+      vi.spyOn(fs, "existsSync").mockReturnValue(true);
+      vi.spyOn(fs, "readFileSync").mockReturnValue(yaml);
+
+      const config = await loader.loadConfig();
+
+      expect(config.ignore).toEqual(expected);
+    });
+  });
+
   describe("informational flag", () => {
     it("should parse informational: true for project", async () => {
       const yaml = `

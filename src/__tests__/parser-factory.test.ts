@@ -114,61 +114,61 @@ github.com/user/project/file.go:1.1,3.2 1 1
   describe("detectFormatFromPath", () => {
     it("should detect Clover from path", () => {
       expect(CoverageParserFactory.detectFormatFromPath("clover.xml")).toBe(
-        "clover"
+        "clover",
       );
       expect(
-        CoverageParserFactory.detectFormatFromPath("coverage/clover.xml")
+        CoverageParserFactory.detectFormatFromPath("coverage/clover.xml"),
       ).toBe("clover");
     });
 
     it("should detect Cobertura from path", () => {
       expect(CoverageParserFactory.detectFormatFromPath("cobertura.xml")).toBe(
-        "cobertura"
+        "cobertura",
       );
       expect(
-        CoverageParserFactory.detectFormatFromPath("cobertura-coverage.xml")
+        CoverageParserFactory.detectFormatFromPath("cobertura-coverage.xml"),
       ).toBe("cobertura");
       expect(
-        CoverageParserFactory.detectFormatFromPath("coverage.cobertura.xml")
+        CoverageParserFactory.detectFormatFromPath("coverage.cobertura.xml"),
       ).toBe("cobertura");
     });
 
     it("should detect JaCoCo from path", () => {
       expect(CoverageParserFactory.detectFormatFromPath("jacoco.xml")).toBe(
-        "jacoco"
+        "jacoco",
       );
       expect(
-        CoverageParserFactory.detectFormatFromPath("build/jacoco/test.xml")
+        CoverageParserFactory.detectFormatFromPath("build/jacoco/test.xml"),
       ).toBe("jacoco");
     });
 
     it("should detect LCOV from path", () => {
       expect(CoverageParserFactory.detectFormatFromPath("lcov.info")).toBe(
-        "lcov"
+        "lcov",
       );
-      expect(
-        CoverageParserFactory.detectFormatFromPath("coverage.lcov")
-      ).toBe("lcov");
+      expect(CoverageParserFactory.detectFormatFromPath("coverage.lcov")).toBe(
+        "lcov",
+      );
     });
 
     it("should detect Istanbul from path", () => {
       expect(
-        CoverageParserFactory.detectFormatFromPath("coverage-final.json")
+        CoverageParserFactory.detectFormatFromPath("coverage-final.json"),
       ).toBe("istanbul");
     });
 
     it("should detect Go from path", () => {
       expect(CoverageParserFactory.detectFormatFromPath("coverage.out")).toBe(
-        "go"
+        "go",
       );
       expect(CoverageParserFactory.detectFormatFromPath("cover.out")).toBe(
-        "go"
+        "go",
       );
     });
 
     it("should return null for unknown paths", () => {
       expect(
-        CoverageParserFactory.detectFormatFromPath("unknown.txt")
+        CoverageParserFactory.detectFormatFromPath("unknown.txt"),
       ).toBeNull();
     });
   });
@@ -177,20 +177,20 @@ github.com/user/project/file.go:1.1,3.2 1 1
     it("should return correct parser for each format", () => {
       expect(CoverageParserFactory.getParser("clover").format).toBe("clover");
       expect(CoverageParserFactory.getParser("cobertura").format).toBe(
-        "cobertura"
+        "cobertura",
       );
       expect(CoverageParserFactory.getParser("jacoco").format).toBe("jacoco");
       expect(CoverageParserFactory.getParser("lcov").format).toBe("lcov");
       expect(CoverageParserFactory.getParser("istanbul").format).toBe(
-        "istanbul"
+        "istanbul",
       );
       expect(CoverageParserFactory.getParser("go").format).toBe("go");
     });
 
     it("should throw for unknown format", () => {
-      expect(() =>
-        CoverageParserFactory.getParser("unknown" as never)
-      ).toThrow("Unsupported coverage format");
+      expect(() => CoverageParserFactory.getParser("unknown" as never)).toThrow(
+        "Unsupported coverage format",
+      );
     });
   });
 
@@ -204,7 +204,7 @@ github.com/user/project/file.go:1.1,3.2 1 1
       const result = await CoverageParserFactory.parseContent(
         lcovContent,
         undefined,
-        "lcov"
+        "lcov",
       );
       expect(result.files).toHaveLength(1);
     });
@@ -213,14 +213,14 @@ github.com/user/project/file.go:1.1,3.2 1 1
       const result = await CoverageParserFactory.parseContent(
         lcovContent,
         "lcov.info",
-        "auto"
+        "auto",
       );
       expect(result.files).toHaveLength(1);
     });
 
     it("should throw for undetectable format", async () => {
       await expect(
-        CoverageParserFactory.parseContent("unknown content")
+        CoverageParserFactory.parseContent("unknown content"),
       ).rejects.toThrow("Unable to detect coverage format");
     });
   });
@@ -254,7 +254,7 @@ github.com/user/project/file.go:1.1,3.2 1 1
 
       // Combined metrics
       expect(aggregated.totalStatements).toBe(
-        result1.metrics.statements + result2.metrics.statements
+        result1.metrics.statements + result2.metrics.statements,
       );
     });
 
@@ -288,6 +288,60 @@ github.com/user/project/file.go:1.1,3.2 1 1
       expect(aggregated.totalStatements).toBe(10);
       expect(aggregated.coveredStatements).toBe(7);
       expect(aggregated.lineRate).toBe(70);
+    });
+
+    it("should subtract ignored files from the report totals", async () => {
+      // 4 statements aren't in the file list (see the test above), so they
+      // stay. The ignored file has no path attribute, as in PHPUnit reports.
+      const clover = `<?xml version="1.0"?>
+<coverage generated="1" clover="4.4.1">
+  <project timestamp="1">
+    <metrics statements="10" coveredstatements="6" conditionals="6" coveredconditionals="3" methods="3" coveredmethods="2"/>
+    <file name="/repo/src/A.php">
+      <metrics statements="4" coveredstatements="3" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+    </file>
+    <file name="/repo/gen/B.php">
+      <metrics statements="2" coveredstatements="0" conditionals="4" coveredconditionals="1" methods="1" coveredmethods="0"/>
+    </file>
+  </project>
+</coverage>`;
+
+      const result = await CoverageParserFactory.parseContent(clover);
+      const aggregated = CoverageParserFactory.aggregateResults(
+        [result],
+        new Set(["/repo/gen/B.php"]),
+      );
+
+      expect(aggregated.files.map((f) => f.name)).toEqual(["/repo/src/A.php"]);
+      expect(aggregated).toMatchObject({
+        totalStatements: 8,
+        coveredStatements: 6,
+        totalConditionals: 2,
+        coveredConditionals: 2,
+        totalMethods: 2,
+        coveredMethods: 2,
+        lineRate: 75,
+        branchRate: 100,
+        totalFiles: 1,
+      });
+    });
+
+    it("should drop an ignored file from every report that has it", async () => {
+      const report = (hits: number) =>
+        `SF:src/a.ts\nDA:1,1\nend_of_record\nSF:gen/b.ts\nDA:1,${hits}\nDA:2,0\nend_of_record\n`;
+      const results = await Promise.all(
+        [report(0), report(1)].map((r) =>
+          CoverageParserFactory.parseContent(r),
+        ),
+      );
+
+      const aggregated = CoverageParserFactory.aggregateResults(
+        results,
+        new Set(["gen/b.ts"]),
+      );
+
+      expect(aggregated.totalStatements).toBe(1);
+      expect(aggregated.lineRate).toBe(100);
     });
 
     it("should merge same file across reports with union of line hits", async () => {
